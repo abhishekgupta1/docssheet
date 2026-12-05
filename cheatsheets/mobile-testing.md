@@ -22,7 +22,6 @@ The mobile-web tests here pass on emulated iPhone, Pixel and iPad. Want the
 longer story? The web, mobile and desktop guide
 covers the service, and the [Appium guide](/docs/sdet-skills/appium/appium-guide) goes deep on native automation.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/web-mobile-desktop-testing">📖 Full guide: Web, mobile & desktop →</a>
 
 <LevelBadge level="intermediate" />
 

@@ -21,7 +21,6 @@ Every test on this page was run and passes (axe-core 4.13). Want the longer
 story? The accessibility testing guide
 covers the laws and the audit service.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/accessibility-testing">📖 Full guide: Accessibility testing →</a>
 
 <LevelBadge level="beginner" />
 

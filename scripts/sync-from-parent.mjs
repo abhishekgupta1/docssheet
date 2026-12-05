@@ -168,6 +168,13 @@ if (!DRY) {
       // blog isn't imported: drop whole lines that only exist to point at it
       .split('\n')
       .filter((l) => !(/\/articles\//.test(l) && (/^<a class="topic-crosslink"/.test(l) || /^Also on the blog:/.test(l))))
+      // raw-HTML "Full guide" crosslinks aren't checked by the build: drop dead ones
+      .filter((l) => {
+        const m = l.match(/^<a class="topic-crosslink" href="(\/(?:docs|cheatsheets)\/[^"]*)"/);
+        if (!m || docExists(m[1])) return true;
+        delinked++;
+        return false;
+      })
       .join('\n')
       .replace(/\[([^\]]+)\]\((\/(?:docs|cheatsheets)\/[^)\s]*)\)/g, (all, text, url) => {
         if (docExists(url)) return all;

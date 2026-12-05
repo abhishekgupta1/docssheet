@@ -1,0 +1,47 @@
+name: Site health
+
+# Scheduled checks against production. A failed run emails the repo owner
+# (GitHub's default notification for failed scheduled workflows) — that is the
+# alert. Free: no external monitoring service.
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours: production uptime
+    - cron: '41 5 * * 1' # Mondays 05:41 UTC: external link check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uptime:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 */6 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Key production URLs return 200
+        run: |
+          fail=0
+          for path in / /docs/intro /cheatsheets /cheatsheets/playwright /library /privacy /sitemap.xml /robots.txt /ads.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "https://docssheet.com$path")
+            echo "$code  $path"
+            [ "$code" = "200" ] || fail=1
+          done
+          exit $fail
+
+      - name: ads.txt still carries the publisher line
+        run: curl -sf https://docssheet.com/ads.txt | grep -q 'pub-1394375154476572, DIRECT'
+
+  external-links:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 5 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Link check including external links
+        run: npm run linkcheck:external

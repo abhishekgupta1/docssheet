@@ -1,4 +1,6 @@
 ---
+title: "Claude Cheatsheet"
+description: "Quick reference for using Claude effectively — model tiers, where to access it, core capabilities, prompting basics, and best practices."
 level: beginner
 image: /img/social/claude-cheatsheet.png
 ---

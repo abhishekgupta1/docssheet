@@ -22,7 +22,6 @@ framework implementation guide
 builds a complete framework, and the [Playwright cheat sheet](/cheatsheets/playwright)
 covers the tool's API.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/automation-framework-implementation">📖 Full guide: Framework implementation →</a>
 
 <LevelBadge level="beginner" />
 

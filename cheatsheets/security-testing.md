@@ -27,7 +27,6 @@ good intentions. The examples target [OWASP Juice Shop](https://owasp.org/www-pr
 
 :::
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/security-testing">📖 Full guide: Security testing →</a>
 
 <LevelBadge level="intermediate" />
 

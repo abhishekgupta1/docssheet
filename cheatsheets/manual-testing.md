@@ -20,7 +20,6 @@ Want the longer story? The
 manual and functional testing guide
 explains each testing type in more depth.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/manual-and-functional-testing">📖 Full guide: Manual & functional testing →</a>
 
 <LevelBadge level="beginner" />
 
