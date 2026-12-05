@@ -22,7 +22,6 @@ Every test on this page was run (pytest 13/13, promptfoo 5/5). Want the longer
 story? The AI product and LLM testing guide
 covers the service and AI-augmented QA in depth.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/ai-product-and-llm-testing">📖 Full guide: AI product & LLM testing →</a>
 
 <LevelBadge level="intermediate" />
 

@@ -88,6 +88,17 @@ navbar — because AdSense requires them.
 - `onBrokenLinks: 'throw'` — any broken internal link fails the build. When
   importing content, de-link references to pages you didn't import.
 
+### Quality gates
+
+`npm run verify` = what CI's **Verify** workflow runs on every PR: content
+lint (`scripts/lint-content.mjs`) → build → build-output checks
+(`scripts/check-build.mjs`: sitemap, canonical, JSON-LD) → internal link check
+(`scripts/linkcheck.mjs`, crawls every sitemap URL — catches raw `<a href>`
+links the build can't) → Playwright smoke + axe (`tests/e2e/`) → Lighthouse
+(`lighthouserc.json`). New cheat sheets need a tile in `cheatsheets/intro.md`
+and an entry in `src/data/topics.js` or the linter complains. Rollback and
+recovery: `Plan/RECOVERY.md`. Agents open PRs only; a human merges.
+
 ## Working agreement
 
 - Default to adding/organizing **content** (docs, cheat sheets) by importing

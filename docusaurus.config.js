@@ -123,6 +123,10 @@ const config = {
           path: './docs',
           routeBasePath: 'docs',
           sidebarPath: './sidebars.js',
+          // "Edit this page" + "Last updated" footer on every doc. Dates come
+          // from git history, so CI checks out with fetch-depth: 0.
+          editUrl: 'https://github.com/abhishekgupta1/docssheet/edit/main/',
+          showLastUpdateTime: true,
         },
         blog: false,
         theme: {
@@ -153,6 +157,8 @@ const config = {
         path: 'cheatsheets',
         routeBasePath: 'cheatsheets',
         sidebarPath: './sidebarsCheatsheets.js',
+        editUrl: 'https://github.com/abhishekgupta1/docssheet/edit/main/',
+        showLastUpdateTime: true,
       }),
     ],
     [

@@ -22,7 +22,6 @@ those runs (yours will differ a little). Want the longer story? The
 performance testing guide
 covers the service end to end.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/performance-testing">📖 Full guide: Performance testing →</a>
 
 <LevelBadge level="beginner" />
 

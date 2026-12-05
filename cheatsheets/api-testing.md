@@ -21,7 +21,6 @@ Every command and test on this page was run against the
 story? The API testing guide
 covers the service end to end.
 
-<a class="topic-crosslink" href="/docs/sdet-skills/qa-services-delivery/api-testing">📖 Full guide: API testing →</a>
 
 <LevelBadge level="beginner" />
 
