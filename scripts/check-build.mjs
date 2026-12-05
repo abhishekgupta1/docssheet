@@ -93,7 +93,9 @@ for (const file of pages) {
   );
   if (!isRedirect) {
     if (canon.length !== 1) err(rel, 'canonical', `expected 1 canonical link, found ${canon.length}`);
-    else if (!canon[0].startsWith(SITE)) err(rel, 'canonical', `canonical ${canon[0]} is not on ${SITE}`);
+    else if (canon[0] !== SITE && !canon[0].startsWith(`${SITE}/`)) {
+      err(rel, 'canonical', `canonical ${canon[0]} is not on ${SITE}`);
+    }
   }
 
   for (const m of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
