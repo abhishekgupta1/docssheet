@@ -112,6 +112,11 @@ for (const file of pages) {
     }
   }
 
+  // Exactly one og:image (a second one means a postBuild rewrite missed the
+  // tag Docusaurus emitted, and crawlers may pick the wrong image).
+  const ogImages = (html.match(/<meta[^>]+property=["']?og:image["'\s\/>]/g) || []).length;
+  if (!isRedirect && ogImages > 1) err(rel, 'og-image', `expected 1 og:image, found ${ogImages}`);
+
   if (/^(docs|cheatsheets)\//.test(rel) && !/\/tags(\/|\.html$)/.test(rel) && !/<meta[^>]+name=["']?description["'\s][^>]*content=(?:"[^"]+"|'[^']+'|[^\s"'>]+)/.test(html)) {
     warn(rel, 'description', 'no meta description');
   }

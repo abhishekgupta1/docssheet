@@ -98,19 +98,32 @@ function titleFromHtml(html, siteTitle) {
 
 // A page whose front matter sets `image` gets an og:image different from the
 // site-wide default; leave those alone so hand-made/generated images win.
+//
+// Attribute values may be quoted or not: the Docusaurus Faster (Rspack) HTML
+// minifier drops quotes where HTML allows it, so every matcher below accepts
+// both forms.
+const CONTENT_RE = /\bcontent=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+
+function findMeta(html, attr, val) {
+  const v = val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return html.match(new RegExp(`<meta\\b[^>]*\\b${attr}=["']?${v}(?=["'\\s/>])[^>]*>`, 'i'));
+}
+
 function hasCustomImage(html, defaultImage) {
-  const m = html.match(/<meta[^>]*property="og:image"[^>]*content="([^"]*)"/i);
-  if (!m) return false;
+  const tag = findMeta(html, 'property', 'og:image');
+  const c = tag && tag[0].match(CONTENT_RE);
+  if (!c) return false;
+  const current = c[1] ?? c[2] ?? c[3];
   const base = path.basename(defaultImage || '');
-  return !!base && !m[1].endsWith(base);
+  return !!base && !current.endsWith(base);
 }
 
 function rewriteMeta(html, imageUrl, title) {
   let out = html;
   const setOrInject = (attr, val, content) => {
-    const re = new RegExp(`(<meta[^>]*${attr}="${val}"[^>]*content=")[^"]*(")`, 'i');
-    if (re.test(out)) {
-      out = out.replace(re, `$1${content}$2`);
+    const tag = findMeta(out, attr, val);
+    if (tag && CONTENT_RE.test(tag[0])) {
+      out = out.replace(tag[0], tag[0].replace(CONTENT_RE, `content="${content}"`));
     } else {
       out = out.replace(
         /<\/head>/i,
