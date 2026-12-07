@@ -13,6 +13,7 @@ This page lists good habits for performance testing. They make your numbers
 your findings lead to fixes. They apply to SDETs, SREs and developers alike.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example, where it helps, from the [practice lab](/cheatsheets/performance-testing#practice-lab).

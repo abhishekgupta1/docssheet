@@ -8,6 +8,7 @@ image: /img/mental-model-share.png
 ---
 
 # Comprehensive Python Syllabus
+
 ## For SRE, SDET, and SDE Professionals
 
 **In short:** what to learn in each milestone, with examples, a small project to
@@ -33,6 +34,7 @@ shows how this page fits with the others.
 ---
 
 ## Phase 1: Core Python {#phase-1}
+
 *Milestones 1–7 · everyone*
 
 ---
@@ -42,6 +44,7 @@ shows how this page fits with the others.
 **In short:** set up Python properly, then learn values, types, and type hints.
 
 ### You will learn
+
 - Understand Python philosophy and design decisions
 - Setup production-grade development environment
 - Learn variables, data types, and basic operations
@@ -50,6 +53,7 @@ shows how this page fits with the others.
 ### Topics
 
 #### 1.1 Python Basics & Environment
+
 ```text
 ├─ Python philosophy (PEP 20 - The Zen of Python)
 ├─ Installation & virtual environments (venv, poetry)
@@ -60,6 +64,7 @@ shows how this page fits with the others.
 ```
 
 #### 1.2 Data Types & Variables
+
 ```text
 ├─ Basic types: int (whole number), float (decimal), str (text), bool (True/False)
 ├─ Type hints, e.g.  timeout: int = 30  or  name: str
@@ -83,18 +88,21 @@ class Config:
 ```
 
 ### Build this (1.1): Setup Assessment
+
 - [ ] Create virtual environment
 - [ ] Install Python 3.11+ and required tools
 - [ ] Run your first type-hinted script
 - [ ] Create .gitignore for Python projects
 
 ### Check yourself
+
 - Can create/activate venv
 - Understand difference between `int` and `float`
 - Know when to use type hints
 - Can read Python error messages
 
 ### Key Gotchas (For SDET/SDE)
+
 - Import errors from circular imports
 - Mutable default arguments: `def func(list=[]):`  ❌
 - Use `list=None; if list is None: list = []` ✅
@@ -107,6 +115,7 @@ class Config:
 **In short:** learn the four collection types — `list`, `tuple`, `set`, `dict` — and when each one is the right choice.
 
 ### You will learn
+
 - Master list, dict, set, and tuple usage
 - Understand performance characteristics
 - Learn comprehensions (list, dict, set)
@@ -115,6 +124,7 @@ class Config:
 ### Topics
 
 #### 2.1 Lists, Tuples, Sets
+
 ```python
 # Core patterns professionals use:
 
@@ -142,6 +152,7 @@ has_user = "alice" in active_users  # O(1) lookup
 ```
 
 #### 2.2 Dictionaries
+
 ```python
 # Dictionaries are the bread and butter:
 
@@ -180,6 +191,7 @@ class User:
 ```
 
 #### 2.3 Comprehensions
+
 ```python
 # List comprehension
 numbers = [1, 2, 3, 4, 5]
@@ -201,6 +213,7 @@ sum_squares = sum(x**2 for x in range(1000000))
 ```
 
 ### Build this (2.1): Collection Mastery Project
+
 - [ ] Parse JSON config file into nested dicts/lists
 - [ ] Find duplicates using sets
 - [ ] Create dict lookup table for fast searches
@@ -223,12 +236,14 @@ for r in results:
 ```
 
 ### Check yourself
+
 - [ ] Know which collection to use for what problem
 - [ ] Can explain why `x in my_set` is faster than `x in my_list`
 - [ ] Can use comprehensions fluently
 - [ ] Know mutable vs immutable implications
 
 ### Key Gotchas
+
 - Lists are mutable: `a = [1, 2]; b = a; b.append(3)` → a is also changed
 - Dict keys must be values that can't change: a `tuple` works as a key, a `list` doesn't
 - Set operations: `&` (intersection), `|` (union), `-` (difference)
@@ -240,6 +255,7 @@ for r in results:
 **In short:** make decisions with `if`, repeat work with loops, and handle errors without crashing.
 
 ### You will learn
+
 - Master if/elif/else patterns
 - Understand loops (for, while)
 - Learn comprehensions and generators
@@ -248,6 +264,7 @@ for r in results:
 ### Topics
 
 #### 3.1 Conditionals
+
 ```python
 # 1. Basic if/elif/else
 status = check_service()
@@ -285,6 +302,7 @@ def process_user(user):
 ```
 
 #### 3.2 Loops
+
 ```python
 # 1. For loops (most common)
 for user in users:
@@ -324,6 +342,7 @@ else:
 ```
 
 #### 3.3 Error Handling Basics
+
 ```python
 # 1. Try/except
 try:
@@ -352,11 +371,13 @@ if age < 0:
 ```
 
 ### Build this (3.1): Control Flow Project
+
 - [ ] Build a simple form validator
 - [ ] Implement retry logic with exponential backoff
 - [ ] Create a filtering/sorting utility
 
 ### Check yourself
+
 - [ ] Can write guard clauses
 - [ ] Understand Pythonic truthiness
 - [ ] Know when to use for vs while
@@ -369,6 +390,7 @@ if age < 0:
 **In short:** write reusable functions, then learn closures and decorators — functions that build or wrap other functions.
 
 ### You will learn
+
 - Master function definition and parameters
 - Understand scope and closures
 - Learn lambda and functional patterns
@@ -377,6 +399,7 @@ if age < 0:
 ### Topics
 
 #### 4.1 Function Basics
+
 ```python
 # 1. Simple function
 def greet(name):
@@ -417,6 +440,7 @@ def is_valid_email(email: str) -> bool:
 ```
 
 #### 4.2 Scope & Closures
+
 ```python
 # 1. Global scope
 DEBUG = True
@@ -467,6 +491,7 @@ user_limiter = rate_limiter(10)  # 10 calls per period
 ```
 
 #### 4.3 Lambda & Functional Programming
+
 ```python
 # 1. Lambda (anonymous functions)
 square = lambda x: x ** 2
@@ -501,6 +526,7 @@ emails_list = list(user_emails.values())
 ```
 
 #### 4.4 Decorators (Introduction)
+
 ```python
 # 1. Basic decorator pattern
 def log_calls(func):
@@ -552,12 +578,14 @@ def timing(func):
 ```
 
 ### Build this (4.1): Functions & Decorators Project
+
 - [ ] Write pure functions with type hints
 - [ ] Implement closure-based factory
 - [ ] Create a simple decorator (retry or logging)
 - [ ] Use map/filter/reduce appropriately
 
 ### Check yourself
+
 - [ ] Understand scope rules
 - [ ] Can write decorators
 - [ ] Know when to use lambdas vs named functions
@@ -570,6 +598,7 @@ def timing(func):
 **In short:** group data and behaviour into classes, and reuse code through inheritance.
 
 ### You will learn
+
 - Master class definition and instance creation
 - Understand inheritance and polymorphism
 - Learn special methods (`__init__`, `__str__`, etc.)
@@ -578,6 +607,7 @@ def timing(func):
 ### Topics
 
 #### 5.1 Classes & Objects
+
 ```python
 # 1. Basic class definition
 class User:
@@ -643,6 +673,7 @@ print(len(u1))  # 5 (length of "Alice")
 ```
 
 #### 5.2 Inheritance & Polymorphism
+
 ```python
 # 1. Basic inheritance
 class Animal:
@@ -724,6 +755,7 @@ class FileStore(DataStore):
 ```
 
 #### 5.3 Properties & Advanced Patterns
+
 ```python
 # 1. Properties (getters/setters)
 class User:
@@ -790,12 +822,14 @@ user = User(1, "Alice")
 ```
 
 ### Build this (5.1): OOP Design Project
+
 - [ ] Create class hierarchy with inheritance
 - [ ] Implement special methods (`__init__`, `__str__`, `__eq__`)
 - [ ] Use abstract base classes for interfaces
 - [ ] Compare dataclasses vs regular classes
 
 ### Check yourself
+
 - [ ] Understand when to use OOP vs functions
 - [ ] Can design class hierarchies
 - [ ] Know special methods and their purpose
@@ -808,6 +842,7 @@ user = User(1, "Alice")
 **In short:** split code into modules, and use generators and context managers for big data and safe clean-up.
 
 ### You will learn
+
 - Understand Python's module system
 - Master exception handling patterns
 - Learn generators and iterators
@@ -816,6 +851,7 @@ user = User(1, "Alice")
 ### Topics
 
 #### 6.1 Modules & Packages
+
 ```python
 # 1. Importing modules
 import math  # Whole module
@@ -850,6 +886,7 @@ if __name__ == "__main__":
 ```
 
 #### 6.2 Exception Handling (Advanced)
+
 ```python
 # 1. Custom exceptions
 class ValidationError(Exception):
@@ -898,6 +935,7 @@ except FileNotFoundError:
 ```
 
 #### 6.3 Generators & Iterators
+
 ```python
 # 1. Generator function (yields values one at a time)
 def count_up_to(max):
@@ -968,6 +1006,7 @@ for log_entry in parse_logs('app.log'):
 ```
 
 #### 6.4 Context Managers
+
 ```python
 # 1. With statement (automatic resource management)
 with open("file.txt") as f:
@@ -1034,12 +1073,14 @@ with redirect_stdout(f):
 ```
 
 ### Build this (6.1): Modules & Advanced Constructs
+
 - [ ] Create a package with multiple modules
 - [ ] Write custom exceptions for your domain
 - [ ] Implement a generator for large data processing
 - [ ] Create a context manager for resource management
 
 ### Check yourself
+
 - [ ] Understand module import system
 - [ ] Can write custom exceptions
 - [ ] Know when to use generators (memory efficiency)
@@ -1052,6 +1093,7 @@ with redirect_stdout(f):
 **In short:** read and write files, find text patterns with regex, log what happens, and measure speed.
 
 ### You will learn
+
 - Master file operations and path handling
 - Understand regular expressions
 - Learn performance profiling
@@ -1060,6 +1102,7 @@ with redirect_stdout(f):
 ### Topics
 
 #### 7.1 File I/O & Path Handling
+
 ```python
 # 1. Modern path handling (pathlib)
 from pathlib import Path
@@ -1126,6 +1169,7 @@ with open("data.json", "w") as f:
 ```
 
 #### 7.2 Regular Expressions
+
 ```python
 import re
 
@@ -1171,6 +1215,7 @@ print(match.group('month'))  # 01
 ```
 
 #### 7.3 Logging & Debugging
+
 ```python
 import logging
 from pathlib import Path
@@ -1230,6 +1275,7 @@ p.sort_stats('cumulative').print_stats(10)  # Top 10 functions
 ```
 
 #### 7.4 Performance Profiling
+
 ```python
 import time
 import timeit
@@ -1299,12 +1345,14 @@ def process_data(data):
 ```
 
 ### Build this (7.1): Real-World Data Processing
+
 - [ ] Write file I/O code for CSV/JSON processing
 - [ ] Use regex to parse/validate data
 - [ ] Implement structured logging
 - [ ] Profile and optimize a function
 
 ### Check yourself
+
 - [ ] Can use pathlib fluently
 - [ ] Understand regex patterns and groups
 - [ ] Know logging levels and formats
@@ -1315,9 +1363,11 @@ def process_data(data):
 ## After Milestone 7: check your core skills {#core-checkpoint}
 
 ### Cumulative Skills Checkpoint
+
 After Milestone 7, you should be able to:
 
 **Programming Fundamentals:**
+
 - Write type-hinted Python code
 - Use all collection types appropriately
 - Write functions with good design
@@ -1326,6 +1376,7 @@ After Milestone 7, you should be able to:
 - Handle exceptions properly
 
 **Real-World Applications:**
+
 - Read/write files (text, JSON, CSV)
 - Use regular expressions for validation/parsing
 - Profile code performance
@@ -1333,6 +1384,7 @@ After Milestone 7, you should be able to:
 - Organize code in modules/packages
 
 **Professional Code Quality:**
+
 - Write unit tests
 - Use decorators effectively
 - Understand generators for memory efficiency
@@ -1342,6 +1394,7 @@ After Milestone 7, you should be able to:
 ---
 
 ## Phase 2: Role tracks {#phase-2}
+
 *Milestone 8 onwards · pick one track*
 
 **In short:** after Milestone 7, choose the role you're aiming for. The SDET
@@ -1350,6 +1403,7 @@ track is written out in full below; the SDE and SRE tracks live in the role guid
 ---
 
 ## SDET track: Advanced Testing & Test Automation {#sdet-track}
+
 *Milestones 8–13*
 
 ---
@@ -1359,6 +1413,7 @@ track is written out in full below; the SDE and SRE tracks live in the role guid
 **In short:** use pytest's fixtures, parametrisation, and markers to write tests that are short and easy to maintain.
 
 ### You will learn
+
 - Master pytest framework and plugins
 - Understand fixtures and conftest
 - Learn parametrization for data-driven testing
@@ -1367,6 +1422,7 @@ track is written out in full below; the SDE and SRE tracks live in the role guid
 ### Topics
 
 #### 8.1 Pytest Fundamentals & Fixtures
+
 ```python
 # conftest.py (shared fixtures across tests)
 import pytest
@@ -1427,6 +1483,7 @@ def test_file_operations(temp_file):
 ```
 
 #### 8.2 Parametrization & Data-Driven Testing
+
 ```python
 import pytest
 
@@ -1504,6 +1561,7 @@ def test_from_csv(data):
 ```
 
 #### 8.3 Test Markers & Filtering
+
 ```python
 import pytest
 
@@ -1558,6 +1616,7 @@ markers =
 ```
 
 #### 8.4 Test Organization & Best Practices
+
 ```python
 # Good test organization
 
@@ -1617,12 +1676,14 @@ class TestAPIIntegration:
 ```
 
 ### Build this (8.1): Pytest Mastery
+
 - [ ] Create comprehensive test suite with fixtures
 - [ ] Use parametrization for data-driven tests
 - [ ] Organize tests into unit/integration/e2e
 - [ ] Create shared conftest.py
 
 ### Check yourself
+
 - [ ] Can design fixture hierarchy
 - [ ] Understand parametrization patterns
 - [ ] Know test organization best practices
@@ -1635,6 +1696,7 @@ class TestAPIIntegration:
 **In short:** replace slow or external parts with mocks so tests are fast and reliable.
 
 ### You will learn
+
 - Master unittest.mock library
 - Understand patch, MagicMock, and side_effect
 - Learn when to mock vs integrate
@@ -1643,6 +1705,7 @@ class TestAPIIntegration:
 ### Topics
 
 #### 9.1 Mock Basics & Patch
+
 ```python
 from unittest.mock import Mock, MagicMock, patch
 
@@ -1687,6 +1750,7 @@ def test_get_user(mock_query):
 ```
 
 #### 9.2 Advanced Mock Patterns
+
 ```python
 from unittest.mock import Mock, MagicMock, patch, call
 
@@ -1759,6 +1823,7 @@ def test_retry_logic(mock_request):
 ```
 
 #### 9.3 Testing with External Dependencies
+
 ```python
 import pytest
 from unittest.mock import patch, MagicMock
@@ -1824,6 +1889,7 @@ def test_with_spy(mock_logger):
 ```
 
 #### 9.4 Test Isolation & Strategies
+
 ```python
 # Strategy 1: Isolation by dependency injection
 class UserService:
@@ -1898,12 +1964,14 @@ def test_user_workflow_e2e():  # Use real DB, real cache
 ```
 
 ### Build this (9.1): Mock Mastery Project
+
 - [ ] Test retry logic with mocked failures
 - [ ] Mock HTTP requests and verify calls
 - [ ] Test database operations with mocks
 - [ ] Identify and fix over-mocked tests
 
 ### Check yourself
+
 - [ ] Understand when to mock vs integrate
 - [ ] Can configure complex mock behaviors
 - [ ] Know call tracking and assertions
@@ -1916,6 +1984,7 @@ def test_user_workflow_e2e():  # Use real DB, real cache
 **In short:** run your tests automatically on every change and publish readable reports.
 
 ### You will learn
+
 - Setup GitHub Actions for Python testing
 - Understand CI/CD best practices
 - Create test reports and dashboards
@@ -1926,6 +1995,7 @@ def test_user_workflow_e2e():  # Use real DB, real cache
 Covered with a full GitHub Actions example in [Advanced Python for SDET → Running tests automatically](/docs/role-guides/sdet/advanced-python-for-sdet#ci-cd), and step by step in [Python for SDET → Run Tests in CI/CD](/docs/role-guides/sdet/python-for-sdet#14-use-case-run-tests-in-cicd).
 
 ### Build this (10.1): CI/CD Pipeline
+
 - [ ] Create .github/workflows/test.yml
 - [ ] Setup matrix testing (multiple Python versions)
 - [ ] Integrate coverage reporting
@@ -1938,6 +2008,7 @@ Covered with a full GitHub Actions example in [Advanced Python for SDET → Runn
 **In short:** automate a web browser and organise UI tests with page objects.
 
 ### You will learn
+
 - Master Selenium WebDriver
 - Implement Page Object Model (POM)
 - Handle waits and synchronization
@@ -1948,6 +2019,7 @@ Covered with a full GitHub Actions example in [Advanced Python for SDET → Runn
 Covered in [Advanced Python for SDET → Automation frameworks](/docs/role-guides/sdet/advanced-python-for-sdet#frameworks), with a full Page Object example in [Python for SDET → Page Objects](/docs/role-guides/sdet/python-for-sdet#8-use-case-build-a-ui-framework-with-page-objects) and waits in [use case 9](/docs/role-guides/sdet/python-for-sdet#9-use-case-wait-for-slow-pages-avoid-flaky-tests).
 
 ### Build this (11.1): Web Automation Framework
+
 - [ ] Create POM-based test suite
 - [ ] Implement explicit/implicit waits
 - [ ] Build cross-browser test matrix
@@ -1960,6 +2032,7 @@ Covered in [Advanced Python for SDET → Automation frameworks](/docs/role-guide
 **In short:** test async code, measure performance, and keep a big test suite fast.
 
 ### You will learn
+
 - Understand async testing
 - Learn performance testing
 - Master test coverage analysis
@@ -1970,6 +2043,7 @@ Covered in [Advanced Python for SDET → Automation frameworks](/docs/role-guide
 Covered in [Advanced Python for SDET → Testing async code](/docs/role-guides/sdet/advanced-python-for-sdet#async-testing) and [Types of tests](/docs/role-guides/sdet/advanced-python-for-sdet#test-types) (coverage, slow tests, parallel runs).
 
 ### Build this (12.1): Performance & Async Testing
+
 - [ ] Write async/await tests
 - [ ] Create load test scenario
 - [ ] Achieve >90% coverage
@@ -1982,6 +2056,7 @@ Covered in [Advanced Python for SDET → Testing async code](/docs/role-guides/s
 **In short:** combine everything into a full test strategy and build your capstone project.
 
 ### You will learn
+
 - Integrate testing with deployment
 - Implement smoke tests
 - Build comprehensive test strategy
@@ -1990,19 +2065,23 @@ Covered in [Advanced Python for SDET → Testing async code](/docs/role-guides/s
 ### Topics
 
 #### 13.1 Testing in Production
+
 - [ ] Smoke tests after deployment
 - [ ] Canary testing strategy
 - [ ] Feature flag testing
 - [ ] Production incident testing
 
 #### 13.2 Test Strategy & Organization
+
 - [ ] Test pyramid (unit/integration/e2e ratio)
 - [ ] Test data management
 - [ ] Test flakiness elimination
 - [ ] Test metrics and dashboards
 
 ### Build this (13.1): SDET Capstone Project
+
 Build a complete test automation suite for a real application:
+
 - Unit tests (>80% coverage)
 - Integration tests (key workflows)
 - E2E tests (critical paths)
@@ -2042,18 +2121,21 @@ Work through [Python for SRE](/docs/role-guides/sre/python-for-sre) (15 use case
 ## Next steps after the syllabus {#next-steps}
 
 ### For SDET:
+
 1. Contribute to open-source test automation projects
 2. Build comprehensive test suite for side project
 3. Study design patterns specific to testing
 4. Specialize in API testing or performance testing
 
 ### For SDE:
+
 1. Ship a production package to PyPI
 2. Deploy application with all studied patterns
 3. Contribute to open-source Python projects
 4. Build microservice with async patterns
 
 ### For SRE:
+
 1. Design monitoring/alerting for production system
 2. Implement infrastructure as code
 3. Conduct chaos engineering experiments

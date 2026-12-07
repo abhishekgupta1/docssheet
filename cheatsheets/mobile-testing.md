@@ -22,13 +22,14 @@ The mobile-web tests here pass on emulated iPhone, Pixel and iPad. Want the
 longer story? The web, mobile and desktop guide
 covers the service, and the [Appium guide](/docs/sdet-skills/appium/appium-guide) goes deep on native automation.
 
-
 <LevelBadge level="intermediate" />
 
 <nav class="cheat-jump-nav" aria-label="Mobile testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/mobile-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/mobile-testing/mobile-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/mobile-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page

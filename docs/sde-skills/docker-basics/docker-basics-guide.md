@@ -64,54 +64,83 @@ first, then practise with the [Docker learning path](/docs/learning-path/docker/
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 320" role="img" aria-labelledby="mm-docker-title mm-docker-desc">
+
 <title id="mm-docker-title">How a Docker image becomes a running container</title>
+
 <desc id="mm-docker-desc">A Dockerfile builds a stack of cached, read-only image layers; running that image adds a writable layer on top to create a container; and images move to and from a registry through push and pull, reusing shared layers.</desc>
+
 <defs>
+
   <marker id="mm-docker-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="105" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="95" y="135" text-anchor="middle">Dockerfile</text>
+
 <text class="mm-node-sub" x="95" y="152" text-anchor="middle">build instructions</text>
 
 <path class="mm-arrow" d="M170,140 L206,140" marker-end="url(#mm-docker-arrow)"/>
+
 <text class="mm-flow-label" x="188" y="128" text-anchor="middle">docker build</text>
 
 <rect class="mm-n5" x="210" y="50" width="190" height="180" rx="10"/>
+
 <text class="mm-node-title" x="305" y="75" text-anchor="middle">Image</text>
+
 <rect class="mm-n1" x="230" y="88" width="150" height="26" rx="6"/>
+
 <text class="mm-node-sub" x="305" y="105" text-anchor="middle">CMD</text>
+
 <rect class="mm-n2" x="230" y="118" width="150" height="26" rx="6"/>
+
 <text class="mm-node-sub" x="305" y="135" text-anchor="middle">COPY . .</text>
+
 <rect class="mm-n3" x="230" y="148" width="150" height="26" rx="6"/>
+
 <text class="mm-node-sub" x="305" y="165" text-anchor="middle">RUN npm install</text>
+
 <rect class="mm-n4" x="230" y="178" width="150" height="26" rx="6"/>
+
 <text class="mm-node-sub" x="305" y="195" text-anchor="middle">FROM node:20 (base)</text>
 
 <path class="mm-arrow" d="M400,140 L436,140" marker-end="url(#mm-docker-arrow)"/>
+
 <text class="mm-flow-label" x="418" y="128" text-anchor="middle">docker run</text>
 
 <rect class="mm-n2" x="430" y="105" width="160" height="70" rx="10"/>
+
 <text class="mm-node-title" x="510" y="135" text-anchor="middle">Container</text>
+
 <text class="mm-node-sub" x="510" y="152" text-anchor="middle">writable layer, running</text>
 
 <path class="mm-arrow" d="M515,175 L528,246" marker-end="url(#mm-docker-arrow)"/>
+
 <text class="mm-flow-label" x="565" y="210" text-anchor="middle">docker push</text>
 
 <rect class="mm-n6" x="450" y="250" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="535" y="273" text-anchor="middle">Registry</text>
+
 <text class="mm-node-sub" x="535" y="290" text-anchor="middle">push / pull</text>
 
 <path class="mm-arrow" d="M450,270 C320,300 260,290 300,234" marker-end="url(#mm-docker-arrow)"/>
+
 <text class="mm-flow-label" x="345" y="305" text-anchor="middle">docker pull — reuses cached layers</text>
+
 </svg>
 
 <p class="mental-model__caption">A Dockerfile builds cached, read-only layers into an image; running that image adds one writable layer on top as a container; and pushing or pulling through a registry moves that same image around while reusing its shared layers instead of re-copying everything.</p>
+
 </div>
 
 ## 1. Containers vs. Virtual Machines
@@ -849,6 +878,7 @@ overridable default flags.
 
 **Q: How do two containers talk to each other, and what has to be true for
 it to work?**
+
 A: They need to be on the same Docker network — a user-defined bridge
 network (not the default bridge) provides built-in DNS so containers can
 resolve each other by container/service name instead of IP. Port mapping
@@ -857,6 +887,7 @@ it's only needed for traffic originating from outside Docker (your host
 machine or the internet) reaching into a container.
 
 **Q: Volumes vs. bind mounts — when would you use each?**
+
 A: A volume is managed by Docker itself, portable by name, and the right
 choice for data the application needs to persist across container restarts
 — databases, uploaded files. A bind mount maps a specific host directory
@@ -883,6 +914,7 @@ content digest (`@sha256:...`) makes deploys reproducible and rollbacks
 unambiguous.
 
 **Q: Mechanically, what does `-p 8080:80` actually do?**
+
 A: On Linux it programs an iptables DNAT rule in the `nat` table that
 rewrites the destination of packets arriving on the host's port 8080 to the
 container's internal IP on port 80, then routes them onto the bridge
@@ -894,6 +926,7 @@ traffic redirected in by DNAT even though the port shows as published.
 
 **Q: You published a container's port with `-p`, but you still can't
 connect. What do you check, in order?**
+
 A: First, whether the process inside the container is actually listening on
 `0.0.0.0` rather than `127.0.0.1` — a loopback-bound process is invisible to
 the DNAT-redirected traffic even with the port published. Then confirm the
@@ -905,6 +938,7 @@ network — port publishing is irrelevant for that hop entirely.
 **Q: A container works fine when you build and run it locally, but fails
 after you push it and pull it on another machine. What's a likely cause
 that has nothing to do with your application code?**
+
 A: A CPU-architecture mismatch — the image was built for one platform (e.g.
 `arm64` on Apple Silicon) and is being run on another (`amd64`). The fix is
 building a multi-architecture image with `docker buildx build --platform
@@ -915,6 +949,7 @@ bind mount used during the build, which won't exist on the new host.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Prove that copying dependencies first keeps the cache" level="intermediate" stretch="Add a .dockerignore that excludes log files and confirm a changed log file no longer invalidates the COPY layer.">
 
 Create two files, `deps.txt` (containing `libfoo==1.0`) and `app.txt` (containing `v1`), plus two Dockerfiles. The install step is a deliberate 3-second sleep so the difference is visible:
@@ -941,6 +976,7 @@ For each Dockerfile: build it once, edit `app.txt`, then build it again with `do
 **Done when:** on the second build of `Dockerfile.bad` the install step runs again and takes about 4 seconds, and on the second build of `Dockerfile.good` the install step is reported as `CACHED` and the whole build takes under a second.
 
 </Exercises.Task>
+
 <Exercises.Task title="Shrink an image with a multi-stage build" level="advanced">
 
 Build the same content two ways. In the single-stage version a 100 MB file used during the build stays in the image; in the multi-stage version only the small artifact is copied out:
@@ -972,24 +1008,29 @@ docker run --rm size-multi
 **Done when:** `size-multi` is roughly 100 MB smaller than `size-single` (about 14 MB against about 119 MB when I ran it), and both images still print `hello`.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The database that lost its data on upgrade">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team runs a database in a container for a staging environment and stores its data in the container's own filesystem. To upgrade the image, they remove the container and start a new one.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Everything written at runtime lived in the container's thin writable layer, which is discarded when the container is removed. The new container started with an empty database, and the staging data was gone.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Anything that must outlive a container belongs in a named volume, not the writable layer. Use bind mounts for local development source, and remember that removing a container removes its writable layer with it.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

@@ -30,6 +30,7 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1–4 are the core: what OpenTelemetry is, the concepts for each signal, the API, SDK and Collector architecture, and instrumentation. Sections 5–9 go deeper into sampling, the Collector, correlating signals, backends, and common pitfalls. Section 10 is interview practice and section 11 is a one-line summary. New to OpenTelemetry? Read the [OpenTelemetry cheat sheet](/cheatsheets/opentelemetry) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,45 +60,67 @@ Sections 1–4 are the core: what OpenTelemetry is, the concepts for each signal
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-otel-title mm-otel-desc">
+
 <title id="mm-otel-title">How the three signals flow through OpenTelemetry</title>
+
 <desc id="mm-otel-desc">Traces, metrics, and logs are emitted by an instrumented app, converge on a Collector that receives, processes, and exports them, which forwards the data to a backend for storage and querying.</desc>
+
 <defs>
+
   <marker id="mm-otel-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="50" y="20" width="150" height="60" rx="10"/>
+
 <text class="mm-node-title" x="125" y="46" text-anchor="middle">Traces</text>
+
 <text class="mm-node-sub" x="125" y="62" text-anchor="middle">request path, spans</text>
 
 <rect class="mm-n2" x="315" y="20" width="150" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="46" text-anchor="middle">Metrics</text>
+
 <text class="mm-node-sub" x="390" y="62" text-anchor="middle">counters, histograms</text>
 
 <rect class="mm-n4" x="580" y="20" width="150" height="60" rx="10"/>
+
 <text class="mm-node-title" x="655" y="46" text-anchor="middle">Logs</text>
+
 <text class="mm-node-sub" x="655" y="62" text-anchor="middle">structured events</text>
 
 <path class="mm-arrow" d="M140,80 L320,138" marker-end="url(#mm-otel-arrow)"/>
+
 <path class="mm-arrow" d="M390,80 L390,138" marker-end="url(#mm-otel-arrow)"/>
+
 <path class="mm-arrow" d="M640,80 L460,138" marker-end="url(#mm-otel-arrow)"/>
 
 <rect class="mm-n5" x="280" y="140" width="220" height="70" rx="10"/>
+
 <text class="mm-node-title" x="390" y="170" text-anchor="middle">Collector</text>
+
 <text class="mm-node-sub" x="390" y="187" text-anchor="middle">receive → process → export</text>
 
 <path class="mm-arrow" d="M390,210 L390,238" marker-end="url(#mm-otel-arrow)"/>
 
 <rect class="mm-n6" x="290" y="240" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="266" text-anchor="middle">Backend</text>
+
 <text class="mm-node-sub" x="390" y="282" text-anchor="middle">Jaeger / Prometheus / etc.</text>
+
 </svg>
 
 <p class="mental-model__caption">The app never talks to a backend directly — it emits three signal types that all funnel through the Collector, which batches, filters, and re-exports them so the storage backend can change underneath the app without touching a single line of instrumentation code.</p>
+
 </div>
 
 ## 1. What OpenTelemetry Is and Why It Exists
@@ -331,6 +354,7 @@ In practice there are three approaches, and a recommended hybrid:
 | **Hybrid** (recommended default) | Mix of all three | Full where it matters | — | Auto for framework coverage, manual only where it leaves a real blind spot |
 
 ### Auto-instrumentation
+
 Language agents/packages that patch common libraries (HTTP frameworks, DB
 drivers, message queues) to emit spans/metrics with zero code changes.
 
@@ -392,6 +416,7 @@ server.js` (as above) or as the literal first `require`/`import` in your
 entrypoint.
 
 ### Manual instrumentation
+
 For business-meaningful spans/attributes auto-instrumentation can't know
 about:
 
@@ -610,6 +635,7 @@ disconnected tools.
 ## 10. Interview-Ready Q&A
 
 **Q: What problem does OpenTelemetry actually solve?**
+
 A: It decouples instrumentation from the observability backend. Before OTel,
 adopting Datadog vs. Jaeger vs. New Relic meant instrumenting your code
 against that vendor's SDK; switching vendors meant re-instrumenting
@@ -617,6 +643,7 @@ everything. OTel gives one vendor-neutral API/SDK, and the destination is a
 Collector config decision.
 
 **Q: Explain the difference between the OTel API and SDK.**
+
 A: The API is the stable interface application code and libraries call
 (`start_span`, `create_counter`); it's a no-op until an SDK is registered.
 The SDK is the actual implementation — sampling, batching, exporters,
@@ -632,6 +659,7 @@ gateway until the outcome is known — but it's the only way to sample
 intelligently by outcome rather than randomly.
 
 **Q: Why not put `user_id` as a metric label?**
+
 A: High-cardinality labels multiply the number of unique time series a
 metrics backend has to store and index — with millions of users this can
 explode storage/query cost and even crash the backend. High-cardinality data
@@ -640,6 +668,7 @@ can then be correlated to metrics via exemplars/trace IDs instead.
 
 **Q: A trace is missing a hop — one service's spans aren't connecting to the
 caller's trace. What's your first hypothesis?**
+
 A: Context propagation is broken at that hop — most commonly, the
 intermediate call is async (background job, message queue) and isn't
 injecting/extracting trace headers, or two services disagree on propagation
@@ -648,6 +677,7 @@ headers first, then confirm both sides use the same propagator.
 
 **Q: Why deploy an OpenTelemetry Collector instead of exporting directly from
 each app to the backend?**
+
 A: Centralizes cross-cutting concerns — batching, retries, PII scrubbing,
 tail-based sampling, and backend fan-out — in one place instead of
 duplicating that logic per service/language, and it decouples "where
@@ -656,6 +686,7 @@ redeploying every service.
 
 **Q: How do metrics, traces, and logs work together in practice during an
 incident?**
+
 A: A metric dashboard/alert shows *that* something's wrong (e.g., p99
 latency spike); an exemplar or dashboard drill-down surfaces a representative
 slow *trace* showing *where* time was spent across services; the trace's
@@ -665,6 +696,7 @@ manually correlating timestamps across three separate tools.
 
 **Q: What's the difference between what monitoring improves and what
 observability improves, in reliability terms?**
+
 A: Monitoring — alerts and dashboards telling you something broke — mainly
 shortens **MTTD** (mean time to detect). Observability — the ability to
 correlate traces/logs/metrics and ask arbitrary questions of the data — is
@@ -696,6 +728,7 @@ of the entrypoint.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Record an error on a span" level="intermediate" stretch="Count the exception events on the span and work out why there may be more than one.">
 
 In a Python virtual environment, run `pip install opentelemetry-sdk`, then create a span that fails and print it to the console:
@@ -724,6 +757,7 @@ except ValueError:
 **Done when:** the printed span has a `status_code` of `ERROR` and at least one `exception` event carrying the message.
 
 </Exercises.Task>
+
 <Exercises.Task title="See what head sampling throws away" level="advanced">
 
 Sample 10% of traces at the start and count what survives, including one deliberately failing request:
@@ -754,24 +788,29 @@ Run it several times.
 **Done when:** it keeps roughly 10% each run (expect somewhere around 80 to 120 of 1000), the failing request is missing in most runs, and you can explain why tail-based sampling in the Collector is what keeps errors, and why you never sample errors away to save cost.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The trace that split in two">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* Checkout traces look healthy from the gateway through the order service, but the payment step appears as a separate, unrelated trace. Nobody can follow a slow order end to end.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The order service handed the payment work to a message queue, and the trace context was not passed along in the message headers. The consumer started a brand-new trace, so the request fragmented at the async boundary.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Context has to be propagated across every hop, including queues and background jobs. To verify, follow a single trace ID through every service and treat any point where a new trace begins as a propagation bug.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

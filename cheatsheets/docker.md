@@ -25,8 +25,10 @@ walks through it in more depth.
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Docker learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/docker/docker-learning-path">Learning Path</a>
   <a class="button button--primary" href="/docs/sde-skills/docker-basics/docker-basics-guide">Complete Guide</a>
+
 </nav>
 
 :::tip How to use this page
@@ -82,7 +84,6 @@ Put these two files in an empty folder called `hello-docker`.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         body = f"Hello from {os.environ.get('APP_NAME', 'docker')}!\n".encode()
@@ -90,7 +91,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
         self.wfile.write(body)
-
 
 print("listening on port 8000", flush=True)
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
@@ -275,6 +275,7 @@ docker top hello                         # processes running inside it
 
 `exec` works only on a *running* container. If it keeps crashing, read
 `docker logs` first, or start it with a shell instead:
+
 `docker run --rm -it hello:1.0 sh`.
 
 **Try it:** slim images don't include `ps`. Find out which program is
@@ -752,18 +753,15 @@ import signal
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"ok\n")
 
-
 def stop(signum, frame):
     print("SIGTERM received, shutting down", flush=True)
     sys.exit(0)
-
 
 signal.signal(signal.SIGTERM, stop)
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()

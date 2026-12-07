@@ -14,12 +14,14 @@ matter — wrong facts, leaks, unsafe actions — and keep confidence as models 
 prompts change. They apply to SDETs, ML engineers and product teams.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 
 :::tip How to use this page
 Read it once after Part 2 of the [AI/LLM testing cheat sheet](/cheatsheets/ai-llm-testing),
 then use [the checklist at the end](#11-checklist-before-release) before shipping an AI feature.
+
 :::
 
 ---

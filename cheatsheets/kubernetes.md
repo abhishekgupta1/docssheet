@@ -25,9 +25,11 @@ walks through it in more depth.
 <LevelBadge level="intermediate" />
 
 <nav class="cheat-jump-nav" aria-label="Kubernetes learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/kubernetes/kubernetes-learning-path">Learning Path</a>
   <a class="button button--primary" href="/docs/sre-skills/kubernetes/kubernetes-guide">Complete Guide</a>
   <a class="button button--primary" href="/cheatsheets/docker">Docker first</a>
+
 </nav>
 
 :::tip How to use this page

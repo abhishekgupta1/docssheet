@@ -30,6 +30,7 @@ as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 This guide is organised as thirteen numbered sections. Sections 1-4 are the core: why chaos engineering exists, the steady-state hypothesis, the experiment lifecycle, and the types of failure you can inject. Sections 5-7 cover tools, Game Days, and safety controls. Sections 8-9 are worked examples, and sections 10-12 cover common mistakes, advanced usage, and interview Q&A. New to this topic? Start with the [Chaos Engineering cheat sheet](/cheatsheets/chaos-engineering), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,47 +60,71 @@ This guide is organised as thirteen numbered sections. Sections 1-4 are the core
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 340" role="img" aria-labelledby="mm-chaos-title mm-chaos-desc">
+
 <title id="mm-chaos-title">The chaos engineering experiment loop</title>
+
 <desc id="mm-chaos-desc">A repeating five-step loop: define steady state, form a hypothesis, run an experiment, measure the result, and fix the gap, then repeat.</desc>
+
 <defs>
+
   <marker id="mm-chaos-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="310" y="23" width="160" height="64" rx="10"/>
+
 <text class="mm-node-title" x="390" y="50" text-anchor="middle">Steady State</text>
+
 <text class="mm-node-sub" x="390" y="67" text-anchor="middle">healthy, measurable signal</text>
 
 <rect class="mm-n2" x="419" y="103" width="160" height="64" rx="10"/>
+
 <text class="mm-node-title" x="499" y="130" text-anchor="middle">Hypothesis</text>
+
 <text class="mm-node-sub" x="499" y="147" text-anchor="middle">falsifiable, tied to a mechanism</text>
 
 <rect class="mm-n3" x="378" y="231" width="160" height="64" rx="10"/>
+
 <text class="mm-node-title" x="458" y="258" text-anchor="middle">Experiment</text>
+
 <text class="mm-node-sub" x="458" y="275" text-anchor="middle">smallest safe blast radius</text>
 
 <rect class="mm-n4" x="242" y="231" width="160" height="64" rx="10"/>
+
 <text class="mm-node-title" x="322" y="258" text-anchor="middle">Measure</text>
+
 <text class="mm-node-sub" x="322" y="275" text-anchor="middle">did steady state hold?</text>
 
 <rect class="mm-n5" x="201" y="103" width="160" height="64" rx="10"/>
+
 <text class="mm-node-title" x="281" y="130" text-anchor="middle">Fix the Gap</text>
+
 <text class="mm-node-sub" x="281" y="147" text-anchor="middle">close the resilience gap</text>
 
 <path class="mm-arrow" d="M422,79 L467,111" marker-end="url(#mm-chaos-arrow)"/>
+
 <path class="mm-arrow" d="M487,173 L470,225" marker-end="url(#mm-chaos-arrow)"/>
+
 <path class="mm-arrow" d="M418,263 L362,263" marker-end="url(#mm-chaos-arrow)"/>
+
 <path class="mm-arrow" d="M310,225 L293,173" marker-end="url(#mm-chaos-arrow)"/>
+
 <path class="mm-arrow" d="M313,111 L358,79" marker-end="url(#mm-chaos-arrow)"/>
 
 <text class="mm-flow-label" x="390" y="180" text-anchor="middle">repeat continuously</text>
+
 </svg>
 
 <p class="mental-model__caption">Chaos engineering is one loop run over and over: define what healthy looks like, guess what should happen when something breaks, break it on purpose at a contained scale, check whether the guess held, fix whatever gap the experiment exposed, and start the loop again.</p>
+
 </div>
 
 ## 1. What Chaos Engineering Is and Why It Exists
@@ -454,6 +479,7 @@ experimentation against a measurable steady-state metric, run under real
 conditions — real traffic, real infrastructure — not a mock.
 
 **Q: Walk me through the chaos engineering lifecycle.**
+
 A: Define a steady-state metric at the business or SLO level, form a
 hypothesis tied to a specific resilience mechanism, design the smallest
 experiment that tests it, minimize blast radius, run it attended, measure
@@ -462,6 +488,7 @@ experiment reveals — then re-run to confirm the fix.
 
 **Q: Why does the abort condition need to exist before the experiment runs,
 and what happens if you skip it?**
+
 A: The abort condition is the automated kill switch — an AWS FIS stop
 condition on a CloudWatch alarm, or a LitmusChaos probe with
 `stopOnFailure: true` — that halts the experiment the instant steady state
@@ -471,6 +498,7 @@ experiment instead of waiting for a real failure.
 
 **Q: How do you decide which failure injection type to use for a given
 hypothesis?**
+
 A: Match the fault to the resilience mechanism under test. Instance or pod
 termination tests failover and health checks; network latency tests
 timeouts and retries; CPU/memory pressure tests autoscaling and resource
@@ -481,6 +509,7 @@ hypothesis just produces noise.
 
 **Q: What's the difference between a Game Day and continuous automated
 chaos, and why do you need both?**
+
 A: A Game Day is a planned, attended, cross-team exercise that validates
 not just the system but the humans and runbooks — whether the right people
 get paged, whether the runbook is accurate. Continuous automated chaos
@@ -491,6 +520,7 @@ regressions Game Days are too infrequent to catch quickly.
 
 **Q: How does AWS FIS's stopCondition mechanism work, and why is a
 CloudWatch alarm a good choice for it?**
+
 A: A `stopCondition` in an FIS experiment template references a CloudWatch
 alarm ARN; if that alarm transitions to `ALARM` state at any point during
 the run, FIS automatically halts the experiment — no further queued actions
@@ -501,6 +531,7 @@ so you don't need separate infrastructure for "stop the blast radius" and
 
 **Q: What's wrong with running your first pod-delete experiment against
 100% of production traffic?**
+
 A: Even a well-understood fault type behaves differently the first time
 against a specific service's actual retry, timeout, and readiness-probe
 configuration — you don't yet know if the hypothesis is correct. Blast
@@ -510,6 +541,7 @@ experiment passes cleanly.
 
 **Q: Why is a disproved hypothesis considered a good outcome in chaos
 engineering, not a failed experiment?**
+
 A: Because the entire point of the discipline is finding resilience gaps
 under controlled conditions, with an abort switch and people watching,
 instead of discovering them during a real incident at 3am. A disproved
@@ -520,6 +552,7 @@ trips), and re-run to confirm the fix actually closed the gap.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Write a falsifiable hypothesis" level="intermediate" stretch="Name the smallest experiment that tests it, its blast radius, and the alarm that would stop it.">
 
 A product-page service reads from a cache and has a latency SLO of 300 ms for 99% of requests. Write a hypothesis, in the guide's format, about what happens when the cache becomes unavailable for five minutes.
@@ -527,6 +560,7 @@ A product-page service reads from a cache and has a latency SLO of 300 ms for 99
 **Done when:** your steady state is a business or SLO metric (not CPU), the hypothesis names a specific resilience mechanism such as a fallback to the database behind a circuit breaker, it includes a numeric threshold and a time window, and someone could clearly disprove it.
 
 </Exercises.Task>
+
 <Exercises.Task title="Plan a Game Day that is not a demo" level="advanced">
 
 Your hypothesis is that losing one availability zone keeps you inside your SLO. Write a one-page Game Day plan covering who is notified, who acts as incident commander, the automated stop condition, and what the retro must produce.
@@ -534,24 +568,29 @@ Your hypothesis is that losing one availability zone keeps you inside your SLO. 
 **Done when:** the plan names an abort condition tied to a real alarm (not someone watching a dashboard), keeps the exact timing from the responding on-call so they diagnose for real, and ends with tracked action items that have owners.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The experiment with no abort button">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team runs a pod-kill experiment against a payments service. Because it is just a test, there is no automated stop condition. One engineer is meant to watch a dashboard and pull the plug by hand.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The hypothesis was wrong. Retries piled up and the error rate climbed, while the engineer who was supposed to be watching was pulled into another meeting. Without an automated halt, the failed experiment turned into a real outage.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Every experiment needs a stop condition wired to a monitoring signal, not a person's attention. The same alarm can serve as both the abort trigger and the pass or fail measurement, and the first run of any new experiment should hit a single instance or canary.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

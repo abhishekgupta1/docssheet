@@ -31,6 +31,7 @@ lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 The sections are numbered and build on each other. Sections 1–4 are the core: what JMeter is, test plan structure, thread groups, and the types of load testing. Sections 5–8 go deeper into correlation, distributed testing, metrics, and non-GUI mode for CI. Section 9 lists common pitfalls and section 10 is interview practice. New to JMeter? Read the [JMeter cheat sheet](/cheatsheets/jmeter) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -62,46 +63,69 @@ The sections are numbered and build on each other. Sections 1–4 are the core: 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 320" role="img" aria-labelledby="mm-jmeter-title mm-jmeter-desc">
+
 <title id="mm-jmeter-title">A JMeter Test Plan is a tree of load-generating elements</title>
+
 <desc id="mm-jmeter-desc">A Test Plan is composed of a Thread Group defining virtual users, Samplers that fire requests, Config Elements holding shared defaults, and Listeners that collect results.</desc>
+
 <defs>
+
   <marker id="mm-jmeter-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="310" y="110" width="160" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="137" text-anchor="middle">Test Plan</text>
+
 <text class="mm-node-sub" x="390" y="153" text-anchor="middle">tree of elements</text>
 
 <path class="mm-arrow" d="M330,120 L150,60" marker-end="url(#mm-jmeter-arrow)"/>
+
 <path class="mm-arrow" d="M450,120 L630,60" marker-end="url(#mm-jmeter-arrow)"/>
+
 <path class="mm-arrow" d="M330,160 L150,235" marker-end="url(#mm-jmeter-arrow)"/>
+
 <path class="mm-arrow" d="M450,160 L630,235" marker-end="url(#mm-jmeter-arrow)"/>
 
 <rect class="mm-n3" x="20" y="20" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="110" y="47" text-anchor="middle">Thread Group</text>
+
 <text class="mm-node-sub" x="110" y="63" text-anchor="middle">virtual users, ramp-up</text>
 
 <rect class="mm-n4" x="580" y="20" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="670" y="47" text-anchor="middle">Sampler</text>
+
 <text class="mm-node-sub" x="670" y="63" text-anchor="middle">HTTP / JDBC / ... request</text>
 
 <rect class="mm-n2" x="20" y="220" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="110" y="247" text-anchor="middle">Config Element</text>
+
 <text class="mm-node-sub" x="110" y="263" text-anchor="middle">defaults &amp; variables</text>
 
 <rect class="mm-n6" x="580" y="220" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="670" y="247" text-anchor="middle">Listener</text>
+
 <text class="mm-node-sub" x="670" y="263" text-anchor="middle">collects results</text>
 
 <text class="mm-flow-label" x="390" y="300" text-anchor="middle">built in GUI, run headless</text>
+
 </svg>
 
 <p class="mental-model__caption">A JMeter Test Plan is a tree, not a script: the Thread Group defines how many virtual users ramp up, Samplers fire the actual requests, Config Elements hold shared defaults and variables, and Listeners collect the results — you build and debug this tree in the GUI, but real load always runs headless from the command line or CI.</p>
+
 </div>
 
 ## 1. What JMeter Is, in Practical Terms
@@ -201,6 +225,7 @@ independent of iteration count — useful for soak tests.
 | **Soak testing (endurance)** | Moderate load sustained over a long duration (hours) | Memory leaks, connection pool exhaustion, disk fill-up, degradation that only shows up over time |
 
 Each maps to a different Thread Group configuration:
+
 - **Load** → realistic user count, generous ramp-up, run for representative duration.
 - **Stress** → step up thread count in stages (Ultimate Thread Group / stepping thread group plugin) until error rate or latency crosses a threshold.
 - **Spike** → near-zero ramp-up, short duration, then back to baseline — look at recovery time as much as the spike itself.
@@ -224,6 +249,7 @@ carol,pass789
 ```
 
 CSV Data Set Config settings:
+
 | Setting | Meaning |
 |---|---|
 | Filename | Path to the CSV |
@@ -411,6 +437,7 @@ tree position — an element applies to everything at or below its level.
 
 **Q: What's the difference between load testing, stress testing, spike
 testing, and soak testing?**
+
 A: Load testing runs expected, realistic concurrent user levels to
 establish a baseline. Stress testing pushes concurrency progressively
 beyond expected levels to find the actual breaking point and how the
@@ -423,6 +450,7 @@ especially ramp-up time and duration.
 
 **Q: What is correlation in JMeter, and why does a script fail at real
 concurrency without it?**
+
 A: Correlation is extracting dynamic values — session tokens, auth tokens,
 CSRF tokens, generated IDs — from one response and feeding them into
 subsequent requests via a Post-Processor (JSON Extractor, Regex Extractor,
@@ -444,6 +472,7 @@ afterward.
 
 **Q: A test shows a 200ms average response time but users are complaining
 about slowness. What might you be missing?**
+
 A: The average hides tail latency — a small percentage of very slow
 requests can be masked by a majority of fast ones in a mean calculation.
 Look at percentiles instead: p95 and especially p99 show what the slowest
@@ -453,6 +482,7 @@ report and alert on p95/p99, not the average, for exactly this reason.
 
 **Q: How do you scale a JMeter test beyond what a single machine can
 generate?**
+
 A: Distributed (remote) testing — run `jmeter-server` on multiple load-
 generator machines and drive them from a single controller via `jmeter -n
 -t plan.jmx -R host1,host2,host3`, which aggregates results from all
@@ -463,6 +493,7 @@ to know when you've hit that point.
 
 **Q: How would you parametrize the same JMeter test plan to run as a quick
 smoke test locally and a full-scale run in nightly CI?**
+
 A: Use JMeter properties instead of hardcoded values in the plan — e.g.,
 Thread Group user count set to `${__P(users,50)}`, which defaults to 50 but
 can be overridden at runtime with `-Jusers=500` on the command line.
@@ -473,6 +504,7 @@ editing of the test plan itself.
 
 **Q: What's the risk of leaving `View Results Tree` enabled during an
 actual load run, and what should you use instead?**
+
 A: `View Results Tree` stores the full request and response for every
 single sample in memory for display, which at real load-test scale (tens
 of thousands of samples) causes severe memory pressure and can OOM the
@@ -485,6 +517,7 @@ generate the HTML dashboard report from that file after the run completes.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Run a plan headless and override it from the command line" level="intermediate" stretch="Re-run with a ramp-up of 0 and compare the maximum response time with the gentle ramp.">
 
 You need Java and Apache JMeter 5.6.x. Start the small server from the Postman guide's exercise (port 4010). Save this test plan as `login.jmx`. Its thread count, ramp-up, and loops come from properties, using the `${__P(users,5)}` pattern the guide describes:
@@ -538,6 +571,7 @@ jmeter -n -t login.jmx -Jusers=5 -Jloops=2 -Jrampup=2 -l results.jtl -e -o repor
 **Done when:** the summary line shows 10 samples with `Err: 0 (0.00%)`, `results.jtl` has 10 data rows (users times loops), and `report/index.html` exists. Then run with `-Jusers=10 -Jloops=3` and confirm 30 samples without editing the plan.
 
 </Exercises.Task>
+
 <Exercises.Task title="Write the CI gate that fails on a high error rate" level="advanced">
 
 The guide's pipeline calls `python scripts/check_error_rate.py results.jtl --max-error-pct 1.0`. Write that script. It should read the results file (a CSV with `success` and `elapsed` columns), print the number of samples, the error percentage, and the 95th-percentile response time, and exit non-zero when the error percentage is above the limit.
@@ -547,24 +581,29 @@ Test it on two runs of the plan above: once with the server running, and once wi
 **Done when:** the healthy run prints `error%=0.0` and the script exits `0`, and the run with the server stopped reports `error%=100.0` and the script exits `1`. You can also say why a single average would hide the tail that the 95th percentile shows.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The load test that measured the test tool">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* An engineer wants to see failures as they happen, so they add a results-tree listener and start a load run with thousands of threads from the JMeter GUI.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The listener kept every request and response in memory and the GUI spent its effort redrawing. The tool ran out of memory and, before that, could not generate the load it was configured for, so the latency numbers described JMeter's own overhead instead of the system under test.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Use the GUI only to build and debug a plan with a handful of threads. Run real load in non-GUI mode, remove memory-hungry listeners, and write results to a `.jtl` file, then generate the report from that file.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

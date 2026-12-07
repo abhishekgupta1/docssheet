@@ -34,6 +34,7 @@ you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1–2 are the core: the USE method and the standard toolkit in the order to run it. Sections 3–6 look at CPU, memory, disk and network in turn. Section 7 is a worked "the server is slow" example, section 8 lists common mistakes, and section 9 covers advanced usage. Section 10 is interview practice and section 11 is a one-line summary. New to performance debugging? Read the [System Performance cheat sheet](/cheatsheets/system-performance) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -63,51 +64,77 @@ Sections 1–2 are the core: the USE method and the standard toolkit in the orde
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 290" role="img" aria-labelledby="mm-usered-title mm-usered-desc">
+
 <title id="mm-usered-title">USE for resources, RED for services</title>
+
 <desc id="mm-usered-desc">The USE method checks utilization, saturation, and errors for hardware resources, while the RED method checks rate, errors, and duration for request-driven services.</desc>
+
 <defs>
+
   <marker id="mm-usered-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="40" y="20" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="200" y="41" text-anchor="middle">USE Method</text>
+
 <text class="mm-node-sub" x="200" y="57" text-anchor="middle">for hardware resources</text>
 
 <path class="mm-arrow" d="M200,70 L200,88" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n1" x="40" y="90" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="200" y="120" text-anchor="middle">Utilization</text>
 
 <path class="mm-arrow" d="M200,140 L200,148" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n1" x="40" y="150" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="200" y="180" text-anchor="middle">Saturation</text>
 
 <path class="mm-arrow" d="M200,200 L200,208" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n1" x="40" y="210" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="200" y="240" text-anchor="middle">Errors</text>
 
 <rect class="mm-n5" x="420" y="20" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="580" y="41" text-anchor="middle">RED Method</text>
+
 <text class="mm-node-sub" x="580" y="57" text-anchor="middle">for request-driven services</text>
 
 <path class="mm-arrow" d="M580,70 L580,88" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n2" x="420" y="90" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="580" y="120" text-anchor="middle">Rate</text>
 
 <path class="mm-arrow" d="M580,140 L580,148" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n2" x="420" y="150" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="580" y="180" text-anchor="middle">Errors</text>
 
 <path class="mm-arrow" d="M580,200 L580,208" marker-end="url(#mm-usered-arrow)"/>
+
 <rect class="mm-n2" x="420" y="210" width="320" height="50" rx="10"/>
+
 <text class="mm-node-title" x="580" y="240" text-anchor="middle">Duration</text>
+
 </svg>
 
 <p class="mental-model__caption">USE and RED are the same checklist idea applied to two different things: walk every physical resource through utilization, saturation, and errors, and walk every service through rate, errors, and duration — between the two you can find almost any bottleneck without guessing.</p>
+
 </div>
 
 ## 1. The USE Method
@@ -629,6 +656,7 @@ far closer to when users are actually affected.
 
 **Q: What's the difference between the USE Method and the RED Method, and
 when would you use each?**
+
 A: USE (Utilization, Saturation, Errors) checks physical resources — CPU,
 memory, disk, network — for whether each one is a bottleneck. RED (Rate,
 Errors, Duration) checks services/request paths for whether users are
@@ -648,6 +676,7 @@ translates into rising latency for every consumer of that resource.
 
 **Q: A load average of 40 on an 8-core box, but CPUs are mostly idle in
 `top`. What's going on?**
+
 A: Load average counts processes in the `R` (runnable) *and* `D`
 (uninterruptible sleep, usually disk wait) states — it is not a pure CPU
 metric. A load average far above core count with low `us`/`sy` in `vmstat`
@@ -666,6 +695,7 @@ queue, not just being serviced, and that's the real saturation signal.
 
 **Q: Why should you always look at latency percentiles instead of the
 average?**
+
 A: Averages are dragged down by the bulk of fast requests and hide the tail
 that's actually causing pain — a service can show `avg: 45ms` while `p99:
 2400ms`, meaning 1% of requests are timing users out even though the
@@ -684,6 +714,7 @@ at the infrastructure level.
 
 **Q: Why does `free`'s "free" column often look alarmingly low even on a
 healthy system?**
+
 A: Linux aggressively uses otherwise-idle RAM for page cache, which shows
 up as "used" memory but is instantly reclaimable the moment an application
 needs it. The number that actually matters is `available` — the kernel's
@@ -693,6 +724,7 @@ pressure alarms.
 
 **Q: Walk through how you'd diagnose "the server is slow" with no other
 information, purely using USE.**
+
 A: Start cheap and broad, narrow down: `uptime` to see if load is high and
 rising relative to core count; `dmesg -T` for kernel-level red flags (OOM
 kills, I/O timeouts); `vmstat 1` to split CPU time into user/system/iowait
@@ -706,6 +738,7 @@ struggling system.
 
 **Q: Why is running `perf record` immediately, before checking `vmstat` or
 `iostat`, usually the wrong first move?**
+
 A: `perf` is a CPU profiler — it only helps once you've established that
 CPU, specifically, is the bottleneck. If the real problem is disk
 saturation or swapping, `perf` burns diagnostic time profiling the wrong
@@ -717,6 +750,7 @@ reaching for expensive, narrow tools like `perf`, `strace`, or `bpftrace`.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Catch a single pinned core" level="intermediate" stretch="Start a second yes process and see how the per-CPU picture changes.">
 
 On a multi-core Linux machine or VM, load exactly one core, then compare the aggregate view with the per-CPU view:
@@ -731,6 +765,7 @@ kill %1
 **Done when:** `vmstat` shows the overall CPU still mostly idle (`id` high), while `mpstat -P ALL` shows one core near 100% busy. That is the situation the guide says an aggregate average hides.
 
 </Exercises.Task>
+
 <Exercises.Task title="Run USE over a table of readings" level="advanced">
 
 Classify each resource as utilization, saturation, or errors, and decide whether it is the bottleneck:
@@ -743,24 +778,29 @@ Classify each resource as utilization, saturation, or errors, and decide whether
 **Done when:** you name the disk as the bottleneck, explain why the busy CPU is fine (high utilization without saturation), and report the network errors as a separate finding rather than the cause.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The disk that looked healthy on average">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* An application's p99 latency spikes intermittently. `iostat` reports an `await` of about 2 ms, which looks perfectly healthy, and every dashboard is green.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 An engineer took a block-I/O latency histogram with a low-overhead tracing tool. Most I/O finished in 1 to 2 ms, but a distinct second cluster sat at 16 to 32 ms. That two-peaked shape is invisible in a single averaged number, and it lined up with the latency spikes. Tracing every call with `strace -T` would have slowed the process enough to distort the result.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Averages hide multi-modal behaviour. When the average looks fine but the tail hurts, look at the distribution, and use low-overhead tracing to get it.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

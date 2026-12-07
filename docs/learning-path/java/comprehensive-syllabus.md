@@ -28,6 +28,7 @@ Each milestone has the same parts:
 The [Learning Path overview](/docs/learning-path/java/implementation-roadmap)
 shows how this page fits with the others. For full explanations and code, use
 the [Java Comprehensive Guide](/docs/learning-path/java/java-comprehensive-guide).
+
 :::
 
 ## Contents
@@ -76,6 +77,7 @@ the [Java Comprehensive Guide](/docs/learning-path/java/java-comprehensive-guide
 
 **Temperature converter**: a class with `celsiusToFahrenheit` and back, plus
 tests for freezing, boiling, and negative values.
+
 → [Milestone 1 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-1)
 
 ### Check yourself
@@ -151,6 +153,7 @@ tests for freezing, boiling, and negative values.
 
 **Password validator**: rules (length, digits, symbols), clear error messages,
 tests for each rule.
+
 → [Milestone 3 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-3)
 
 ### Check yourself
@@ -189,6 +192,7 @@ tests for each rule.
 
 **Retry helper**: `Retry.withBackoff(attempts, delay, Callable<T>)` with tests that
 use a fake action that fails a set number of times.
+
 → [Milestone 4 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-4)
 
 ### Check yourself
@@ -229,6 +233,7 @@ valid.
 
 **Bank accounts**: `Account` with deposit, withdraw, transfer; overdraft rules;
 immutable `Money` record; tests for every rule.
+
 → [Milestone 5 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-5)
 
 ### Check yourself
@@ -269,6 +274,7 @@ immutable `Money` record; tests for every rule.
 
 **Log analyzer**: read a log file, count errors per hour, top ten messages, and
 the slowest requests.
+
 → [Milestone 6 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-6)
 
 ### Check yourself
@@ -309,6 +315,7 @@ the slowest requests.
 
 **Concurrent health checker**: check a list of URLs in parallel through an
 interface, with timeouts, tested with a fake.
+
 → [Milestone 7 project](/docs/learning-path/java/milestones-and-mini-projects#milestone-7)
 
 ### Check yourself

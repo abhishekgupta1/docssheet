@@ -24,6 +24,7 @@ mindset → practice → structured learning → reference.
 
 :::tip How to use this page
 This page is an index, not a lesson. The chapters run from process, to mindset and practice, to a structured 90-day path, to reference deep-dives. Read in this order: [Incident Management Setup](./incident-management-setup), [Incident Response Mindset](./incident-response-mindset), [Incident Simulation Labs](./incident-simulation-labs), then the [90-Day Linux/SRE Roadmap](./linux-sre-90-day-roadmap). The Linux debugging, process, filesystem, interview and kernel pages are reference material to look things up in. New to incident response? Start with the [Incident Response cheat sheet](/cheatsheets/incident-response-mastery).
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -43,48 +44,75 @@ This page is an index, not a lesson. The chapters run from process, to mindset a
 | **USE method** | Check Utilisation, Saturation and Errors for each resource to find a bottleneck. |
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 240" role="img" aria-labelledby="mm-irmoverview-title mm-irmoverview-desc">
+
 <title id="mm-irmoverview-title">How this series is organized, by depth</title>
+
 <desc id="mm-irmoverview-desc">The series fans out from one overview into four tracks: process and organization, mindset and practice, structured learning, and reference deep-dives.</desc>
+
 <defs>
+
   <marker id="mm-irmoverview-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="290" y="16" width="200" height="56" rx="10"/>
+
 <text class="mm-node-title" x="390" y="40" text-anchor="middle">Incident Response Mastery</text>
+
 <text class="mm-node-sub" x="390" y="56" text-anchor="middle">mindset &#8594; practice &#8594; reference</text>
 
 <path class="mm-arrow" d="M340,72 L110,138" marker-end="url(#mm-irmoverview-arrow)"/>
+
 <path class="mm-arrow" d="M375,72 L295,138" marker-end="url(#mm-irmoverview-arrow)"/>
+
 <path class="mm-arrow" d="M410,72 L485,138" marker-end="url(#mm-irmoverview-arrow)"/>
+
 <path class="mm-arrow" d="M445,72 L670,138" marker-end="url(#mm-irmoverview-arrow)"/>
 
 <rect class="mm-n2" x="20" y="138" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="105" y="166" text-anchor="middle">Process &amp; Org</text>
+
 <text class="mm-node-sub" x="105" y="182" text-anchor="middle">severity, roles,</text>
+
 <text class="mm-node-sub" x="105" y="196" text-anchor="middle">on-call, postmortems</text>
 
 <rect class="mm-n3" x="205" y="138" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="295" y="166" text-anchor="middle">Mindset &amp; Practice</text>
+
 <text class="mm-node-sub" x="295" y="182" text-anchor="middle">USE method,</text>
+
 <text class="mm-node-sub" x="295" y="196" text-anchor="middle">10 simulations</text>
 
 <rect class="mm-n4" x="400" y="138" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="485" y="166" text-anchor="middle">Structured Learning</text>
+
 <text class="mm-node-sub" x="485" y="182" text-anchor="middle">90-day</text>
+
 <text class="mm-node-sub" x="485" y="196" text-anchor="middle">roadmap</text>
 
 <rect class="mm-n5" x="585" y="138" width="175" height="70" rx="10"/>
+
 <text class="mm-node-title" x="672" y="166" text-anchor="middle">Reference (5 docs)</text>
+
 <text class="mm-node-sub" x="672" y="182" text-anchor="middle">Linux, kernel, /proc,</text>
+
 <text class="mm-node-sub" x="672" y="196" text-anchor="middle">filesystem, interview</text>
+
 </svg>
 
 <p class="mental-model__caption">This series is organized by depth, not just topic: one overview fans out into org-level process, individual mindset and hands-on practice, a structured 90-day learning path, and a set of five reference deep-dives to look things up in later.</p>
+
 </div>
 
 ## Documents

@@ -34,6 +34,7 @@ Work through the use cases in order in one Maven project (Java 21, Spring Boot
 **Spring Data JPA**, **Validation**, **Actuator** and **H2 Database**
 dependencies. Read [Advanced Java for SDE](/docs/role-guides/sde/advanced-java-for-sde)
 after this page.
+
 :::
 
 ---
@@ -212,6 +213,7 @@ public class ApiErrors {
 :::warning Do not leak internals
 Never put stack traces, SQL or file paths in a response. Log them on the server
 and return a short, safe message.
+
 :::
 
 **Try it:** add a handler for any other `Exception` that returns 500 with a
@@ -326,6 +328,7 @@ class OrderService {
 :::tip Use parameters, never string joining
 If you write SQL yourself, use `PreparedStatement` or named parameters. Joining
 user text into a query allows SQL injection.
+
 :::
 
 **Try it:** add a unique constraint and turn the resulting database error into
@@ -524,6 +527,7 @@ spring:
 :::warning Caching trade-offs
 A cache can return old data. Always set a size limit and an expiry time, and
 decide what happens when the data changes.
+
 :::
 
 **Try it:** measure the time of 1,000 lookups with and without the cache.

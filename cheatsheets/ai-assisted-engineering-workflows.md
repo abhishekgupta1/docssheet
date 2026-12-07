@@ -6,6 +6,7 @@ tags: [ai-assisted-engineering, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/ai-assisted-engineering-workflows.png
 ---
+
 # AI-assisted engineering cheatsheet
 
 Learn AI-assisted engineering step by step, from writing a first prompt to
@@ -26,6 +27,7 @@ walks through it in more depth, including rollout strategy and productivity data
 Go through **Part 1** in order. Move to **Part 2** before you let an assistant
 touch anything real, such as infrastructure or permissions. **Part 3** is for
 when you are rolling AI use out to a team. Try each exercise on a small, safe task.
+
 :::
 
 ## Contents {#contents}

@@ -28,6 +28,7 @@ The examples use Java and JUnit 5. Go through **Part 1** in order. Move to
 **Part 2** once you can write and run a test, and to **Part 3** when you are
 organising or speeding up a larger suite. Type the examples yourself instead
 of copying them.
+
 :::
 
 ## Contents {#contents}

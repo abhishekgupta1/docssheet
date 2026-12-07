@@ -30,6 +30,7 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 The sections are numbered and build on each other. Sections 1–4 are the core: how Appium works, capabilities, the Android and iOS drivers, and locators. Sections 5–9 go deeper into devices, contexts, gestures, flakiness, and CI, and section 10 is interview practice. New to Appium? Read the [Appium cheat sheet](/cheatsheets/appium) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,55 +60,83 @@ The sections are numbered and build on each other. Sections 1–4 are the core: 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 320" role="img" aria-labelledby="mm-appium-title mm-appium-desc">
+
 <title id="mm-appium-title">How an Appium session reaches a real device</title>
+
 <desc id="mm-appium-desc">Test code goes through the Appium client library to the Appium server, which routes the session to either the UiAutomator2 driver for Android or the XCUITest driver for iOS, each driving its own device or simulator.</desc>
+
 <defs>
+
   <marker id="mm-appium-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="20" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="95" y="50" text-anchor="middle">Test code</text>
+
 <text class="mm-node-sub" x="95" y="67" text-anchor="middle">driver.findElement(...)</text>
+
 <path class="mm-arrow" d="M170,55 L206,55" marker-end="url(#mm-appium-arrow)"/>
 
 <rect class="mm-n2" x="210" y="20" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="285" y="50" text-anchor="middle">Appium client</text>
+
 <text class="mm-node-sub" x="285" y="67" text-anchor="middle">extends WebDriver client</text>
+
 <path class="mm-arrow" d="M360,55 L396,55" marker-end="url(#mm-appium-arrow)"/>
 
 <rect class="mm-n5" x="400" y="20" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="490" y="50" text-anchor="middle">Appium server</text>
+
 <text class="mm-node-sub" x="490" y="67" text-anchor="middle">routes to platform driver</text>
 
 <path class="mm-arrow" d="M460,90 L395,150" marker-end="url(#mm-appium-arrow)"/>
+
 <path class="mm-arrow" d="M520,90 L605,150" marker-end="url(#mm-appium-arrow)"/>
 
 <rect class="mm-n1" x="310" y="150" width="170" height="60" rx="10"/>
+
 <text class="mm-node-title" x="395" y="177" text-anchor="middle">UiAutomator2</text>
+
 <text class="mm-node-sub" x="395" y="193" text-anchor="middle">Android driver</text>
 
 <rect class="mm-n4" x="520" y="150" width="170" height="60" rx="10"/>
+
 <text class="mm-node-title" x="605" y="177" text-anchor="middle">XCUITest</text>
+
 <text class="mm-node-sub" x="605" y="193" text-anchor="middle">iOS driver</text>
 
 <path class="mm-arrow" d="M395,210 L395,250" marker-end="url(#mm-appium-arrow)"/>
+
 <path class="mm-arrow" d="M605,210 L605,250" marker-end="url(#mm-appium-arrow)"/>
 
 <rect class="mm-n6" x="310" y="250" width="170" height="50" rx="10"/>
+
 <text class="mm-node-title" x="395" y="272" text-anchor="middle">Android device</text>
+
 <text class="mm-node-sub" x="395" y="288" text-anchor="middle">or emulator</text>
 
 <rect class="mm-n3" x="520" y="250" width="170" height="50" rx="10"/>
+
 <text class="mm-node-title" x="605" y="272" text-anchor="middle">iOS device</text>
+
 <text class="mm-node-sub" x="605" y="288" text-anchor="middle">or simulator</text>
+
 </svg>
 
 <p class="mental-model__caption">A test talks to the Appium client library, which speaks the W3C WebDriver protocol to the Appium server; the server routes each session to the correct platform driver — UiAutomator2 for Android or XCUITest for iOS — which drives the real device or simulator directly, without recompiling the app or embedding any SDK inside it.</p>
+
 </div>
 
 ## 1. What Appium Is and How It Actually Works
@@ -395,6 +424,7 @@ than hand-building pointer input sequences.
 ## 10. Interview-Ready Q&A
 
 **Q: How does Appium relate to Selenium architecturally?**
+
 A: Appium extends the same W3C WebDriver protocol Selenium uses, but
 instead of talking to a browser driver like chromedriver, the Appium server
 routes sessions to a platform-specific driver — UiAutomator2 for Android,
@@ -406,6 +436,7 @@ changes is locator strategy and session capabilities.
 
 **Q: What's the difference between `noReset` and `fullReset`, and how do you
 decide which to use?**
+
 A: `fullReset` uninstalls and reinstalls the app fresh before each session,
 guaranteeing clean state but adding real time to every test run.
 `noReset: true` skips that reset entirely, which is fast but can let cached
@@ -416,6 +447,7 @@ balance speed against isolation.
 
 **Q: Why is `accessibilityId` generally the preferred locator strategy over
 XPath in Appium?**
+
 A: It's cross-platform — it maps to `content-desc` on Android and
 `accessibilityIdentifier` on iOS — so the same locator style works on both
 drivers, and it's fast because it doesn't require Appium to walk the entire
@@ -435,6 +467,7 @@ device-farm validation to actually catch.
 
 **Q: A test that clicks an element inside a WebView starts failing to find
 elements right after — what's your first hypothesis?**
+
 A: That the context wasn't switched back to `NATIVE_APP` after the webview
 interaction — subsequent calls using native mobile locators
 (`accessibilityId`, `UiAutomator`) will silently fail to find anything
@@ -445,6 +478,7 @@ even on failure.
 
 **Q: How would you structure a CI pipeline that needs to test both Android
 and iOS?**
+
 A: Android can run on Linux CI runners with an emulator and the Android
 SDK/ADB. iOS Simulator automation requires Xcode, which only runs on macOS,
 so iOS jobs need macOS runners specifically — this is a real infrastructure
@@ -475,6 +509,7 @@ server until capabilities are updated and the correct driver package
 ---
 
 <Exercises>
+
 <Exercises.Task title="Build Android capabilities and read the prefixes" level="intermediate" stretch="Switch to XCUITestOptions for iOS, replace the package and activity with a bundle ID, and note which keys change.">
 
 Add `io.appium:java-client` 9.x as a dependency. You do not need a server or a device for this task. Build the options and print them:
@@ -493,6 +528,7 @@ System.out.println(new java.util.TreeMap<>(options.asMap()));
 **Done when:** the printed map shows `platformName` unprefixed and every other key (such as `appium:automationName` and `appium:appPackage`) with the `appium:` prefix, and you can say what changed between Appium 1.x and 2.x that this reflects.
 
 </Exercises.Task>
+
 <Exercises.Task title="Pick the right locator for four elements" level="advanced">
 
 Write one `AppiumBy` locator for each element, choosing the strategy the guide prefers, and print them (no device needed):
@@ -505,24 +541,29 @@ Write one `AppiumBy` locator for each element, choosing the strategy the guide p
 **Done when:** the four printed locators are, in order, `AppiumBy.accessibilityId: login_button`, `AppiumBy.id: com.example:id/username`, an `AppiumBy.androidUIAutomator` locator using `UiScrollable` and `scrollIntoView` for the text Settings, and `AppiumBy.iOSNsPredicate: label CONTAINS 'Submit'`. You can also say why XPath is the last resort.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The suite that broke on every release">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A mobile suite finds most elements with long XPath expressions copied from an inspector. Each release, small layout changes break a batch of tests that have nothing to do with the change.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The XPath locators depended on the exact structure of the screen, so any restructuring invalidated them, and XPath is also the slowest strategy because Appium walks the entire native element tree. The team spent each release repairing locators instead of finding bugs.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Ask developers to add explicit accessibility identifiers to interactive elements. It is the mobile equivalent of `data-testid`, the single highest-leverage change for maintainability, and it doubles as real screen-reader support.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

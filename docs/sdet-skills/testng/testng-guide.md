@@ -30,6 +30,7 @@ an SDET interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1-3 are the core: what TestNG is, annotations, and `testng.xml` suite configuration. Sections 4-8 go deeper into parallel execution, `@DataProvider`, groups and dependencies, soft versus hard assertions, and listeners. Section 9 compares TestNG with JUnit 5, section 10 is interview practice, and section 11 is a one-line summary. New to TestNG? Read the [TestNG cheat sheet](/cheatsheets/testng) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,27 +60,37 @@ Sections 1-3 are the core: what TestNG is, annotations, and `testng.xml` suite c
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-testng-title mm-testng-desc">
+
 <title id="mm-testng-title">TestNG's nested execution order</title>
+
 <desc id="mm-testng-desc">Suite, test, class, and method-level setup/teardown annotations nest inside one another, outermost to innermost, wrapping the actual @Test methods at the center.</desc>
 
 <rect class="mm-n1" x="20" y="20" width="740" height="260" rx="12"/>
+
 <text class="mm-node-title" x="390" y="42" text-anchor="middle">@BeforeSuite / @AfterSuite</text>
 
 <rect class="mm-n4" x="50" y="50" width="680" height="200" rx="12"/>
+
 <text class="mm-node-title" x="390" y="72" text-anchor="middle">@BeforeTest / @AfterTest</text>
 
 <rect class="mm-n2" x="80" y="80" width="620" height="140" rx="12"/>
+
 <text class="mm-node-title" x="390" y="102" text-anchor="middle">@BeforeClass / @AfterClass</text>
 
 <rect class="mm-n3" x="110" y="110" width="560" height="80" rx="12"/>
+
 <text class="mm-node-title" x="390" y="140" text-anchor="middle">@BeforeMethod →</text>
+
 <text class="mm-node-sub" x="390" y="158" text-anchor="middle">@Test → @AfterMethod</text>
+
 </svg>
 
 <p class="mental-model__caption">TestNG's annotations aren't a flat list — they nest like Russian dolls: suite-level setup wraps test-level setup, which wraps class-level setup, which wraps the actual @Test method run, and each layer tears back down in reverse order once its inner layer finishes.</p>
+
 </div>
 
 ## 1. What TestNG Is and Why It Exists
@@ -544,6 +555,7 @@ unit tests inside the app, TestNG for the end-to-end automation suite.
 ## 10. Interview-Ready Q&A
 
 **Q: Walk me through TestNG's annotation execution order.**
+
 A: `@BeforeSuite` → `@BeforeTest` → `@BeforeClass` → (`@BeforeMethod` →
 `@Test` → `@AfterMethod`, repeated for every test method) → `@AfterClass` →
 `@AfterTest` → `@AfterSuite`. The Before/After pairs nest around the
@@ -598,6 +610,7 @@ capped and tracked in reporting, not used to permanently mask a genuinely
 broken test.
 
 **Q: How does `testng.xml` help with CI pipeline design?**
+
 A: It lets you define multiple `<test>` blocks with different group
 inclusions/exclusions (smoke vs. regression), different parallelism, and
 different parameters — all without touching Java code. A CI pipeline can run
@@ -608,6 +621,7 @@ files.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Watch a failed dependency skip its dependants" level="intermediate">
 
 In a Maven project with `org.testng:testng` 7.10.x as a test dependency, add this class and run `mvn test`:
@@ -636,6 +650,7 @@ public class FlowTest {
 **Done when:** the run reports `Tests run: 3, Failures: 1, Skipped: 1`, `addToCart` is the skipped one, and you can explain why `checkout` still ran.
 
 </Exercises.Task>
+
 <Exercises.Task title="Collect several failures with SoftAssert" level="advanced" stretch="Switch to hard assertions and confirm the report now shows only the first failed check.">
 
 Write a `@DataProvider` with three rows, and a test that checks two things about each row with `SoftAssert`:
@@ -662,24 +677,29 @@ public void orderSummaryIsValid(String name, int qty, double total) {
 **Done when:** the first two rows pass, the third fails once, and its message lists both `quantity must be positive` and `total must be positive`.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="One failure that looked like forty">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A checkout suite chains its tests: add to cart depends on login, payment depends on add to cart, and so on. One night the login step breaks.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 TestNG reported the single failing login test as a failure and every dependent test as skipped, not failed. The dashboard showed one real problem instead of dozens, so the team went straight to the login step. The trade-off they noticed later: the chained tests could not run in parallel, because dependent tests serialize.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Know the difference between skipped and failed, because it keeps the root cause visible. Use `dependsOnMethods` sparingly, since it couples tests together and costs you parallelism.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

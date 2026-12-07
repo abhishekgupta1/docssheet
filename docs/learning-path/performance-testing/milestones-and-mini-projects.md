@@ -49,6 +49,7 @@ how you learn to reason about performance.
 | 6 | Stop the lab and run again | Checks ✗, threshold ✗, exit code 99 |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/smoke.js"
@@ -115,6 +116,7 @@ Targets: products p95 < 100 ms, search p95 < 300 ms, order p95 < 200 ms, errors 
 | 5 | Double every rate and re-run; note which endpoint degrades first | See answer key |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/load.js"
@@ -197,6 +199,7 @@ bottleneck evidence, re-testing a fix.
 | 5 | **Predict**, then set `POOL_SIZE = 10`, restart, re-run | Passes all stages |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/stress.js"
@@ -280,6 +283,7 @@ close to 200/s, as predicted?
 | 4 | Recommend two fixes | See answer key |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/spike.js"
@@ -346,6 +350,7 @@ spike. Is browsing also slow? (Hint: one thread serves everything.)
 | 4 | Fix it (keep only the newest 50 entries), restart, re-run | Heap stays small |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/soak.js"
@@ -413,6 +418,7 @@ until it reaches 2 GB?
 | 5 | Write the full performance report for the lab (all milestones) | Verdict first; outline in the [quick reference](/docs/fundamentals/performance-testing/performance-testing-quick-reference#report-outline) |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```js title="tests/ci-gate.js"

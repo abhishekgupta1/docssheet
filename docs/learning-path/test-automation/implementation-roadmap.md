@@ -85,6 +85,7 @@ git commit -m "Milestone 2: page objects for login and inventory, sorting test"
 **Build:** [Three login tests](/docs/learning-path/test-automation/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] What happens if you forget `await` before an action?
 - [ ] Why is `getByRole` preferred over a CSS selector?
 - [ ] What's the difference between `expect(locator).toHaveText()` and `expect(text).toBe()`?
@@ -98,6 +99,7 @@ Quick Reference: [Locators](/docs/fundamentals/test-automation/test-automation-q
 **Build:** [Page objects and a sorting test](/docs/learning-path/test-automation/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] If the login button's text changes, how many files do you edit?
 - [ ] Why should page objects avoid `if` statements about test data?
 - [ ] What does `filter({ hasText })` do, and why is it needed on a product list?
@@ -114,6 +116,7 @@ Quick Reference: [Fixture pattern](/docs/fundamentals/test-automation/test-autom
 **Then read:** [Best Practices](/docs/fundamentals/test-automation/best-practices), sections 1–7.
 
 **Check yourself:**
+
 - [ ] When does the code after `use()` in a fixture run?
 - [ ] Why may a test file not import another test file?
 - [ ] Why must `.auth/` never be committed?
@@ -127,6 +130,7 @@ Quick Reference: [Fixture pattern](/docs/fundamentals/test-automation/test-autom
 **Build:** [An API client and booking tests](/docs/learning-path/test-automation/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] Why create UI test data through the API?
 - [ ] What makes a negative API test valuable?
 - [ ] How does a data builder keep parallel tests from clashing?
@@ -144,6 +148,7 @@ Quick Reference: [Config options](/docs/fundamentals/test-automation/test-automa
 **Build:** [Projects, tiers and a pipeline](/docs/learning-path/test-automation/milestones-and-mini-projects#milestone-5)
 
 **Check yourself:**
+
 - [ ] Which tier runs on a pull request, and which nightly? Why?
 - [ ] Why retry only in CI?
 - [ ] Why upload the report with `if: ${{ !cancelled() }}`?
@@ -161,6 +166,7 @@ Quick Reference: [Errors and fixes](/docs/fundamentals/test-automation/test-auto
 **Then read:** [Best Practices](/docs/fundamentals/test-automation/best-practices), sections 8–14.
 
 **Check yourself:**
+
 - [ ] When would you mock an API, and when must you not?
 - [ ] Why are visual baselines stored per operating system?
 - [ ] What's the difference between `test.fail()` and `test.skip()`?

@@ -8,6 +8,7 @@ image: /img/social/java-guide.png
 ---
 
 # Java Fundamentals
+
 ## From Basic to Advanced
 
 This page explains the main ideas of Java in simple words.
@@ -29,6 +30,7 @@ levels before it. Want a shorter version first? Read the
 All examples target **Java 21 or newer** (the current long-term-support
 releases). To run a single file, save it as `Main.java` and run
 `java Main.java`. No separate compile step is needed.
+
 :::
 
 ## Contents
@@ -161,6 +163,7 @@ System.out.println(String.join(",", "a", "b", "c"));  // a,b,c
 :::warning Compare strings with `equals`
 `==` checks whether two variables point at the *same object*. `equals` checks
 whether the *text* is the same. Always use `a.equals(b)` for text.
+
 :::
 
 ### Formatted Strings and Text Blocks
@@ -556,6 +559,7 @@ try {
 :::warning Never swallow exceptions
 An empty `catch` block hides bugs. Either handle the problem, log it, or
 rethrow it.
+
 :::
 
 ### Try it: Level 5
@@ -840,6 +844,7 @@ try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
 :::warning Shared data needs care
 If two threads change the same variable, results become unpredictable. Share
 immutable objects, or use `AtomicInteger`, `ConcurrentHashMap`, or `synchronized`.
+
 :::
 
 ### The Memory Model and Garbage Collection

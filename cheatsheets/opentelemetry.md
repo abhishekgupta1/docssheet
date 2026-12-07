@@ -6,35 +6,50 @@ tags: [opentelemetry, observability, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/opentelemetry.png
 ---
+
 # OpenTelemetry cheatsheet
+
 Learn OpenTelemetry step by step, from spans and traces to the Collector and
 sampling. Each section has three parts:
+
 - **In short** — the idea in one sentence.
 - **Example** — a diagram or table that shows it.
 - **Try it** — a tiny exercise to check you understood.
+
 Want the longer story behind a topic? The [complete guide](/docs/sre-skills/opentelemetry/opentelemetry-guide)
 covers instrumentation deep-dives and Collector pipeline config.
+
 <a class="topic-crosslink" href="/docs/sre-skills/opentelemetry/opentelemetry-guide">📖 Full guide: OpenTelemetry →</a>
+
 <LevelBadge level="intermediate" />
+
 :::tip How to use this page
 Go through **Part 1** in order to learn spans, traces, and the three signals.
 Use **Part 2** when you instrument a service, and **Part 3** when you decide
 how much telemetry to keep. Sketch a trace for one of your own requests as you
 read.
+
 :::
+
 ## Contents {#contents}
+
 **[Part 1 — Beginner](#part-1)**:
 [Spans & traces](#spans-traces) ·
 [Three signals](#signals) ·
 [Architecture: API, SDK, Collector](#architecture)
+
 **[Part 2 — Core](#part-2)**:
 [Context propagation](#context-propagation) ·
 [Instrumentation: auto vs manual](#instrumentation) ·
 [Common pitfalls](#gotchas)
+
 **[Part 3 — Advanced](#part-3)**:
 [Sampling](#sampling)
+
 ## Part 1 — Beginner {#part-1}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 1. Spans & traces {#spans-traces}
@@ -55,6 +70,7 @@ A span has a name, start/end time, attributes, events, and status (OK/Error).
 **Try it:** sketch a trace like this for one request in your own system.
 
 </div>
+
 <div class="cheat-card">
 
 #### 2. Three signals {#signals}
@@ -70,6 +86,7 @@ A span has a name, start/end time, attributes, events, and status (OK/Error).
 **Try it:** for "checkout is slow", say which signal you would open first.
 
 </div>
+
 <div class="cheat-card">
 
 #### 3. Architecture: API, SDK, Collector {#architecture}
@@ -86,9 +103,13 @@ ships data onward.
 (Answer: the Collector.)
 
 </div>
+
 </div>
+
 ## Part 2 — Core {#part-2}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 4. Context propagation {#context-propagation}
@@ -104,6 +125,7 @@ together across services.
 **Try it:** name the three fields in a `SpanContext`.
 
 </div>
+
 <div class="cheat-card">
 
 #### 5. Instrumentation: auto vs manual {#instrumentation}
@@ -119,6 +141,7 @@ that auto-instrumentation can't know about.
 manual attribute.
 
 </div>
+
 <div class="cheat-card">
 
 #### 6. Common pitfalls {#gotchas}
@@ -136,9 +159,13 @@ problems.
 context crosses it.
 
 </div>
+
 </div>
+
 ## Part 3 — Advanced {#part-3}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 7. Sampling {#sampling}
@@ -154,4 +181,5 @@ after the whole trace is seen.
 (Answer: tail-based.)
 
 </div>
+
 </div>

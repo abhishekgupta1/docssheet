@@ -8,9 +8,11 @@ image: /img/mental-model-share.png
 ---
 
 # Python for SDET
+
 ## How the Fundamentals Help You Test Software
 
 **SDET** means **Software Development Engineer in Test**.
+
 An SDET writes code that tests other code. An SDET also builds the tools and frameworks that other people use to test.
 
 This guide shows how each Python fundamental helps in real testing work.
@@ -93,12 +95,14 @@ This table links each fundamental to the testing work it supports.
 **Fundamentals used:** functions, `assert`, exceptions, `with` (context manager).
 
 **How it works:**
+
 1. Write the code under test as a function.
 2. Write a test function whose name starts with `test_`.
 3. Call the code and use `assert` to compare the result with the expected value.
 4. Use `pytest.raises` to check that bad input raises the right exception.
 
 **Code:**
+
 ```python
 # app/discount.py
 def apply_discount(price: float, percent: float) -> float:
@@ -136,6 +140,7 @@ def test_discount_over_100_is_rejected():
 **Fundamentals used:** functions, decorators, generators (`yield`), scope.
 
 **How it works:**
+
 1. Write a function and mark it with `@pytest.fixture`.
 2. Code **before** `yield` is the set-up.
 3. The value after `yield` is given to the test.
@@ -144,6 +149,7 @@ def test_discount_over_100_is_rejected():
 6. Put shared fixtures in `conftest.py`. pytest finds them without an import.
 
 **Code:**
+
 ```python
 # tests/conftest.py
 import pytest
@@ -189,12 +195,14 @@ def test_config_file_exists(temp_config):
 **Fundamentals used:** lists, tuples, dictionaries, decorators, file I/O, CSV/JSON.
 
 **How it works:**
+
 1. Put the inputs and expected results in a list of tuples.
 2. Use `@pytest.mark.parametrize` to run the test once per tuple.
 3. For large data, keep the data in a CSV or JSON file and load it with a function.
 4. Use `ids` to give each case a readable name in the report.
 
 **Code:**
+
 ```python
 import pytest
 
@@ -212,6 +220,7 @@ def test_login(username, password, should_pass):
 ```
 
 Loading cases from a file:
+
 ```python
 import csv
 from pathlib import Path
@@ -241,6 +250,7 @@ def test_signup(case):
 **Fundamentals used:** dictionaries, JSON, classes, functions, sets, `assert`.
 
 **How it works:**
+
 1. Send a request with the `requests` library.
 2. Check the status code.
 3. Turn the body into a dict with `.json()`.
@@ -249,6 +259,7 @@ def test_signup(case):
 6. Wrap repeated request code in a small **class** (an API client), so tests stay short.
 
 **Code:**
+
 ```python
 # app/client.py
 import requests
@@ -300,6 +311,7 @@ def test_unknown_user_returns_404(api_client):
 **Fundamentals used:** objects and attributes, modules and import paths, decorators, context managers, dependency injection.
 
 **How it works:**
+
 1. `patch` replaces a real object with a `Mock` while the test runs.
 2. Set `return_value` to control what the fake gives back.
 3. Set `side_effect` to raise an error, or to return different values on each call.
@@ -308,6 +320,7 @@ def test_unknown_user_returns_404(api_client):
 6. If the code accepts its services as parameters (dependency injection), you can pass a fake directly with no patching.
 
 **Code:**
+
 ```python
 # app/orders.py
 from app import payments
@@ -336,6 +349,7 @@ def test_order_fails_when_payment_declined():
 ```
 
 With dependency injection (no patching needed):
+
 ```python
 from unittest.mock import Mock
 
@@ -364,6 +378,7 @@ def test_user_is_loaded_from_db_on_cache_miss():
 ```
 
 **When to mock and when not to:**
+
 - Mock things **outside** your code: networks, payment systems, email, time, random values.
 - Do not mock the logic you are trying to test.
 - Use real parts in integration tests. Use mocks mostly in unit tests.
@@ -377,12 +392,14 @@ def test_user_is_loaded_from_db_on_cache_miss():
 **Fundamentals used:** loops, exceptions, decorators, lists (`side_effect`), counting calls.
 
 **How it works:**
+
 1. Give the mock a **list** in `side_effect`. Each call takes the next item.
 2. If an item is an exception, the mock raises it.
 3. Check `call_count` to prove the retries happened.
 4. Patch `time.sleep` so the test does not wait for real.
 
 **Code:**
+
 ```python
 # app/http_utils.py
 import time
@@ -436,6 +453,7 @@ Note: when you stack `@patch` decorators, the one **closest to the function** is
 **Fundamentals used:** classes, inheritance, encapsulation, methods, fixtures, tuples.
 
 **How it works (Page Object Model, POM):**
+
 1. Make one **class** per page of the website.
 2. Keep the page's element locators inside the class (encapsulation).
 3. Give the class **methods** for user actions: `login()`, `search()`.
@@ -444,6 +462,7 @@ Note: when you stack `@patch` decorators, the one **closest to the function** is
 6. When the page changes, you fix one class, not every test.
 
 **Code:**
+
 ```python
 # framework/pages/base_page.py
 from selenium.webdriver.support.ui import WebDriverWait
@@ -526,12 +545,14 @@ def test_wrong_password_shows_error(login_page):
 **Fundamentals used:** `while` loops, time, functions as parameters (higher-order functions), exceptions.
 
 **How it works:**
+
 1. Do not use a fixed `time.sleep(5)`. It is too short on slow days and wastes time on fast days.
 2. Instead, **poll**: check a condition again and again, with a short pause, until it is true or a time limit is reached.
 3. Pass the condition as a **function**, so one helper works for any check.
 4. If time runs out, raise a clear error.
 
 **Code:**
+
 ```python
 # framework/wait.py
 import time
@@ -559,6 +580,7 @@ def test_job_finishes(api_client):
 ```
 
 Other ways to reduce flaky tests:
+
 - Give each test its own data. Do not share state between tests.
 - Clean up in fixtures, after `yield`.
 - Mock time and random values in unit tests.
@@ -573,6 +595,7 @@ Other ways to reduce flaky tests:
 **Fundamentals used:** decorators, conditions, modules (`sys`), config files.
 
 **How it works:**
+
 1. Add a marker decorator to each test: `@pytest.mark.smoke`, `@pytest.mark.slow`.
 2. List your markers in `pytest.ini` (or `pyproject.toml`).
 3. Choose tests with `-m` on the command line.
@@ -580,6 +603,7 @@ Other ways to reduce flaky tests:
 5. Use `xfail` for a known bug, so the run stays green and the bug stays visible.
 
 **Code:**
+
 ```ini
 # pytest.ini
 [pytest]
@@ -625,12 +649,14 @@ pytest -m "integration and not slow"
 **Fundamentals used:** dataclasses, default values, `**kwargs`, class methods, counters.
 
 **How it works:**
+
 1. Describe the data with a **dataclass**.
 2. Write a factory function that fills in sensible default values.
 3. Let the test change only the fields it cares about, using keyword arguments.
 4. Use a counter (`itertools.count`) so every object gets a unique ID.
 
 **Code:**
+
 ```python
 # tests/factories.py
 import itertools
@@ -673,6 +699,7 @@ def test_inactive_user_cannot_login():
 **Fundamentals used:** `async`/`await`, `asyncio.gather`, `asyncio.wait_for`, `AsyncMock`, exceptions.
 
 **How it works:**
+
 1. Install `pytest-asyncio`. Mark async tests with `@pytest.mark.asyncio`.
 2. Use `await` inside the test to call the code.
 3. Use `AsyncMock` to fake async calls.
@@ -680,6 +707,7 @@ def test_inactive_user_cannot_login():
 5. Use `asyncio.gather` to test many calls at once.
 
 **Code:**
+
 ```python
 import asyncio
 import pytest
@@ -710,6 +738,7 @@ async def test_slow_call_times_out():
 **Fundamentals used:** file I/O, XML/JSON parsing, `Counter`, `defaultdict`, sorting with `key`, f-strings.
 
 **How it works:**
+
 1. Ask pytest to write a JUnit XML file: `pytest --junitxml=results.xml`.
 2. Read the file with `xml.etree.ElementTree`.
 3. Count results with `Counter`.
@@ -717,6 +746,7 @@ async def test_slow_call_times_out():
 5. Sort by time to find the slowest tests.
 
 **Code:**
+
 ```python
 # tools/summarise_results.py
 import xml.etree.ElementTree as ET
@@ -762,6 +792,7 @@ if __name__ == "__main__":
 **Fundamentals used:** virtual environments, `pip`, command-line options, exit codes, environment variables.
 
 **How it works:**
+
 1. The CI server creates a clean environment and installs packages.
 2. It runs `pytest`. pytest ends with exit code `0` if all tests pass, and a non-zero code if any test fails. CI uses this to mark the build green or red.
 3. A **matrix** runs the same job on several Python versions.
@@ -769,6 +800,7 @@ if __name__ == "__main__":
 5. Reports and screenshots are saved as **artifacts**.
 
 **Code (GitHub Actions):**
+
 ```yaml
 # .github/workflows/tests.yml
 name: tests
@@ -802,6 +834,7 @@ jobs:
 ```
 
 Reading the secret in Python:
+
 ```python
 import os
 import pytest
@@ -823,12 +856,14 @@ def api_token():
 **Fundamentals used:** lists of dicts, loops, functions, exceptions, exit codes, `argparse`.
 
 **How it works:**
+
 1. Keep a short list of critical checks as data (URL and expected status).
 2. Loop over the checks and record each result.
 3. Print a clear summary.
 4. Exit with code `1` if anything failed, so the release pipeline can stop or roll back.
 
 **Code:**
+
 ```python
 # tools/smoke.py
 import argparse

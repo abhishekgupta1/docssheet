@@ -17,6 +17,7 @@ tests have to run against real systems at scale. Part of the
 Read [Java for SDET](/docs/role-guides/sdet/java-for-sdet) first. Each section
 has **In short** (the idea), an **Example**, and **Try it** (a small exercise).
 The sections are independent.
+
 :::
 
 ---

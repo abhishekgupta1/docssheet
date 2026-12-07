@@ -24,10 +24,12 @@ walks through it in more depth.
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Java learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/java/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/java/java-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/java/coding-best-practices">Best Practices</a>
   <a class="button button--primary" href="/docs/role-guides/sdet/java-for-sdet">Java for SDET</a>
+
 </nav>
 
 :::tip How to use this page

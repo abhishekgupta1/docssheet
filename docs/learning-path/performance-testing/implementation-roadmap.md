@@ -83,6 +83,7 @@ perf-portfolio/
 **Work on:** [Smoke test](/docs/learning-path/performance-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] Why report p95 instead of the average?
 - [ ] What's the difference between a check and a threshold?
 - [ ] What does k6's exit code 99 mean?
@@ -98,6 +99,7 @@ perf-portfolio/
 **Work on:** [Load test at peak](/docs/learning-path/performance-testing/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] Why use an arrival-rate executor for web traffic?
 - [ ] Why vary test data?
 - [ ] What does `dropped_iterations` tell you?
@@ -116,6 +118,7 @@ Quick Reference: [Formulas](/docs/fundamentals/performance-testing/performance-t
 **Then read:** [Best Practices](/docs/fundamentals/performance-testing/best-practices), sections 1–6.
 
 **Check yourself:**
+
 - [ ] Predict the maximum throughput of a pool of 8 connections held 40 ms each.
 - [ ] Which lab metric proved the pool was the bottleneck?
 - [ ] Why use `abortOnFail` in stress tests?
@@ -128,6 +131,7 @@ Quick Reference: [Thresholds](/docs/fundamentals/performance-testing/performance
 **Work on:** [A sale-start burst](/docs/learning-path/performance-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] Why split a spike test into before / during / after scenarios?
 - [ ] "No errors" — does that mean the spike went well?
 
@@ -140,6 +144,7 @@ Quick Reference: [Data and lifecycle](/docs/fundamentals/performance-testing/per
 **Work on:** [Find and fix the memory leak](/docs/learning-path/performance-testing/milestones-and-mini-projects#milestone-5)
 
 **Check yourself:**
+
 - [ ] Why can a soak test pass every response-time threshold and still fail?
 - [ ] Why does the lab force garbage collection before reporting memory?
 
@@ -155,6 +160,7 @@ Quick Reference: [Report outline](/docs/fundamentals/performance-testing/perform
 **Then read:** [Best Practices](/docs/fundamentals/performance-testing/best-practices), sections 7–11.
 
 **Check yourself:**
+
 - [ ] Why can a loose threshold miss a 3× slowdown — and what catches it instead?
 - [ ] What goes in the first line of a performance report?
 

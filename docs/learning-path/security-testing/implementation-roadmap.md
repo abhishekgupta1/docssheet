@@ -18,6 +18,7 @@ This path uses Juice Shop (deliberately vulnerable, made for this) and the free
 PortSwigger Web Security Academy. Never use these techniques on systems you
 don't own or have written permission to test. See
 [permission and scope](/cheatsheets/security-testing#scope).
+
 :::
 
 ## Before you start {#before}
@@ -69,6 +70,7 @@ check (answer key) → commit your findings and scripts.
 **Then read:** [Best Practices](/docs/fundamentals/security-testing/best-practices), sections 1–2.
 
 **Check yourself:**
+
 - [ ] What must you have before testing any real system?
 - [ ] Which two security headers is Juice Shop missing?
 - [ ] Why is a 500 with a SQL error a finding on its own?
@@ -82,6 +84,7 @@ Quick Reference: [Safe test inputs](/docs/fundamentals/security-testing/security
 **Work on:** [Login bypass + search SQLi](/docs/learning-path/security-testing/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] Why does `' OR 1=1--` log you in as admin?
 - [ ] What is the real fix for SQLi?
 - [ ] How do you spot a SQLi point without breaking anything?
@@ -98,6 +101,7 @@ Quick Reference: [curl recipes](/docs/fundamentals/security-testing/security-tes
 **Then read:** [Best Practices](/docs/fundamentals/security-testing/best-practices), sections 6–7.
 
 **Check yourself:**
+
 - [ ] What is BOLA/IDOR, and how do you test for it?
 - [ ] What's in a JWT payload, and is it encrypted?
 - [ ] Why test with two accounts per role?
@@ -111,6 +115,7 @@ Quick Reference: [curl recipes](/docs/fundamentals/security-testing/security-tes
 **Work on:** [XSS + price/coupon abuse](/docs/learning-path/security-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] What's the difference between reflected and stored XSS?
 - [ ] Which header reduces XSS impact — and does Juice Shop set it?
 - [ ] Why can't a scanner find business-logic flaws?
@@ -128,6 +133,7 @@ Quick Reference: [Scanner commands](/docs/fundamentals/security-testing/security
 **Then read:** [Best Practices](/docs/fundamentals/security-testing/best-practices), sections 3–5.
 
 **Check yourself:**
+
 - [ ] What's the difference between a ZAP baseline and full scan?
 - [ ] Why gate CI on *new* HIGH/CRITICAL only?
 - [ ] Why must a leaked secret be rotated, not just deleted?
@@ -146,6 +152,7 @@ Quick Reference: [CVSS](/docs/fundamentals/security-testing/security-testing-qui
 **Then read:** [Best Practices](/docs/fundamentals/security-testing/best-practices), sections 8–11.
 
 **Check yourself:**
+
 - [ ] What makes a finding "Critical"?
 - [ ] What goes in the first page of a report?
 - [ ] When do you report a critical, and how?

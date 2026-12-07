@@ -61,6 +61,7 @@ so tests can call `page.goto('/')`.
 **Check:** `npx playwright test tests/m1` — all 3 tests pass in every browser project.
 
 <details>
+
 <summary>Solution</summary>
 
 ```ts title="tests/m1/login.spec.ts"
@@ -121,6 +122,7 @@ text — it would pass with the wrong message. Step 5 proves your test can fail.
 **Check:** `npx tsc -p . && npx playwright test tests/ui/sorting.spec.ts` passes.
 
 <details>
+
 <summary>Solution</summary>
 
 `LoginPage.ts` is shown in the [cheat sheet](/cheatsheets/test-automation#page-objects).
@@ -221,6 +223,7 @@ You'll handle it properly in Milestone 6.
 **Check:** `npx playwright test tests/ui/cart.spec.ts --workers=4 --repeat-each=3` passes.
 
 <details>
+
 <summary>Solution</summary>
 
 The fixtures file is shown in the [cheat sheet](/cheatsheets/test-automation#fixtures).
@@ -303,6 +306,7 @@ import test file "auth.setup.ts"* — shared values belong in `src/`.
 **Check:** `npx playwright test --project=api` — all API tests pass.
 
 <details>
+
 <summary>Solution</summary>
 
 `bookingBuilder.ts` is in the [cheat sheet](/cheatsheets/test-automation#test-data);
@@ -402,6 +406,7 @@ and your bug reports must say what it *should* do. See the
 **Check:** `npx playwright test --grep @smoke` passes locally, and the pipeline is green on a pull request.
 
 <details>
+
 <summary>Solution</summary>
 
 ```ts title="playwright.config.ts"
@@ -461,6 +466,7 @@ browser, so this config runs `tests/visual` in Chromium only (`testIgnore` on th
 **Check:** `npx playwright test` — the whole suite passes (46 tests in the finished project).
 
 <details>
+
 <summary>Solution</summary>
 
 ```ts title="tests/mock/fruits.spec.ts"

@@ -20,13 +20,14 @@ Want the longer story? The
 manual and functional testing guide
 explains each testing type in more depth.
 
-
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Manual testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/manual-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/manual-testing/manual-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/manual-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page

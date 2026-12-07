@@ -8,6 +8,7 @@ image: /img/mental-model-share.png
 ---
 
 # Python Fundamentals
+
 ## From Basic to Advanced
 
 This page explains the main ideas of Python in simple words.
@@ -29,6 +30,7 @@ levels before it. Want a shorter version first? Read the
 :::
 
 After this page, read the role guides:
+
 - [Python for SDET](/docs/role-guides/sdet/python-for-sdet)
 - [Python for SDE](/docs/role-guides/sde/python-for-sde)
 - [Python for SRE](/docs/role-guides/sre/python-for-sre)
@@ -57,6 +59,7 @@ After this page, read the role guides:
 ## Level 1: Basic Building Blocks
 
 ### Program
+
 **Definition:** A program is a list of instructions. The computer reads the instructions from top to bottom and does them one by one.
 
 **Why it is useful:** Every script, test, or tool you write is a program.
@@ -66,6 +69,7 @@ print("Hello, World!")   # Shows: Hello, World!
 ```
 
 ### Variable
+
 **Definition:** A variable is a name that stores a value. Think of it as a labelled box. The label is the name. The thing inside the box is the value.
 
 **Why it is useful:** You can save a value once and use it many times.
@@ -79,6 +83,7 @@ print(name)   # Shows: Asha
 You must give a value when you create a variable.
 
 ### Data Type
+
 **Definition:** A data type tells Python what kind of value something is. For example: a number, a piece of text, or true/false.
 
 **Why it is useful:** The type decides what you can do with the value. You can add two numbers. You can make text upper case.
@@ -101,6 +106,7 @@ type("hi")     # <class 'str'>
 ```
 
 ### Numbers and Maths (Operators)
+
 **Definition:** An operator is a symbol that does an action on values, such as `+` for add.
 
 ```python
@@ -114,12 +120,14 @@ type("hi")     # <class 'str'>
 ```
 
 Short forms:
+
 ```python
 count = 0
 count += 1    # same as: count = count + 1
 ```
 
 ### Comparison Operators
+
 **Definition:** These compare two values. The answer is always `True` or `False`.
 
 ```python
@@ -130,6 +138,7 @@ count += 1    # same as: count = count + 1
 ```
 
 ### Logical Operators
+
 **Definition:** `and`, `or`, `not` join or flip True/False values.
 
 ```python
@@ -141,6 +150,7 @@ not has_id             # False: flips the value
 ```
 
 ### String (Text)
+
 **Definition:** A string is text. You write it inside quotes: `"..."` or `'...'`.
 
 **Why it is useful:** Names, messages, log lines, URLs, and file content are all strings.
@@ -160,6 +170,7 @@ greeting[1:4]             # "ell"  (a slice: from position 1 up to 4, not includ
 ```
 
 ### f-string (Formatted String)
+
 **Definition:** An f-string lets you put values inside text. Write `f` before the quote and put the value inside `{ }`.
 
 ```python
@@ -169,6 +180,7 @@ print(f"{name} scored {score:.1f}")   # Ravi scored 92.5
 ```
 
 ### Boolean and "Truthy" Values
+
 **Definition:** A boolean is `True` or `False`. Python also treats some values as false: `0`, `""` (empty text), `[]` (empty list), `{}` (empty dict), and `None`. Everything else is treated as true.
 
 ```python
@@ -178,6 +190,7 @@ if not items:
 ```
 
 ### None
+
 **Definition:** `None` means "no value" or "nothing yet".
 
 ```python
@@ -189,6 +202,7 @@ if result is None:
 Use `is None` to check for `None`.
 
 ### Type Conversion (Casting)
+
 **Definition:** Changing a value from one type to another.
 
 ```python
@@ -199,6 +213,7 @@ int(7.9)       # 7  (the decimal part is removed)
 ```
 
 ### Input and Output
+
 **Definition:** Output means showing something to the user. Input means reading what the user types.
 
 ```python
@@ -207,6 +222,7 @@ print("Hi", name)
 ```
 
 ### Comment
+
 **Definition:** A comment is a note for people. Python ignores it. It starts with `#`.
 
 ```python
@@ -215,6 +231,7 @@ total = 5 + 5
 ```
 
 ### Type Hints
+
 **Definition:** A type hint is a label that says what type a value should be. Python does not force it, but tools and editors use it to find mistakes early.
 
 ```python
@@ -231,6 +248,7 @@ def greet(name: str, age: int) -> str:
 A collection holds many values in one variable.
 
 ### List
+
 **Definition:** A list is an ordered group of items. You can add, remove, and change items.
 
 **Why it is useful:** Use a list when order matters, for example a list of test names or a list of servers.
@@ -248,6 +266,7 @@ sorted(servers)             # return a new sorted list
 ```
 
 ### Tuple
+
 **Definition:** A tuple is like a list, but you cannot change it after you create it.
 
 **Why it is useful:** Use a tuple for fixed data, such as a (host, port) pair.
@@ -259,6 +278,7 @@ single = (5,)               # a tuple with one item needs a comma
 ```
 
 ### Set
+
 **Definition:** A set is a group of unique items. It has no order. It removes duplicates for you.
 
 **Why it is useful:** Checking "is this item in the group?" is very fast in a set.
@@ -276,6 +296,7 @@ empty = set()             # {} makes an empty dict, not a set
 ```
 
 ### Dictionary (dict)
+
 **Definition:** A dictionary stores pairs. Each pair has a **key** and a **value**. You use the key to find the value, like a word and its meaning in a real dictionary.
 
 **Why it is useful:** Settings, JSON data, API responses, and counts are usually stored as dictionaries.
@@ -302,6 +323,7 @@ merged = {**user, "active": True}   # join two dicts into a new one
 | Look up a value by a name or ID | `dict` |
 
 ### Comprehension
+
 **Definition:** A comprehension is a short way to build a new list, set, or dict from another group of items, in one line.
 
 **Why it is useful:** It is shorter and often faster than a loop that adds items one by one.
@@ -320,12 +342,14 @@ Pattern: `[what_to_keep for item in group if condition]`
 ### Helpful Collection Tools (from the `collections` module)
 
 **Counter** – counts how many times each item appears.
+
 ```python
 from collections import Counter
 Counter(["pass", "fail", "pass"])   # Counter({'pass': 2, 'fail': 1})
 ```
 
 **defaultdict** – a dict that creates a starting value for a new key.
+
 ```python
 from collections import defaultdict
 groups = defaultdict(list)
@@ -333,6 +357,7 @@ groups["failed"].append("test_login")   # no error, even though "failed" is new
 ```
 
 **deque** – a list that is fast to add to or remove from both ends. Good for queues.
+
 ```python
 from collections import deque
 queue = deque([1, 2, 3])
@@ -348,6 +373,7 @@ last_100 = deque(maxlen=100)   # keeps only the newest 100 items
 ## Level 3: Making Decisions and Repeating Work
 
 ### Condition (if / elif / else)
+
 **Definition:** A condition lets the program choose what to do. Python checks each test from top to bottom and runs the first block that is true.
 
 ```python
@@ -361,14 +387,17 @@ else:
 ```
 
 Short form (one line):
+
 ```python
 label = "pass" if score >= 50 else "fail"
 ```
 
 ### Indentation
+
 **Definition:** Indentation means spaces at the start of a line. Python uses indentation (usually 4 spaces) to show which lines belong to a block, such as the inside of an `if` or a loop.
 
 ### match (Pattern Matching)
+
 **Definition:** `match` compares one value against many possible cases. It is a clean way to replace a long `if / elif` chain. (Python 3.10 and newer.)
 
 ```python
@@ -382,6 +411,7 @@ match status:
 ```
 
 ### Early Return (Guard Clause)
+
 **Definition:** Check for bad input first and leave the function early. The main work then comes last, without deep nesting.
 
 ```python
@@ -394,15 +424,18 @@ def get_profile(user):
 ```
 
 ### Loop
+
 **Definition:** A loop repeats a block of code.
 
 **for loop** – goes through each item in a group:
+
 ```python
 for server in ["web1", "web2"]:
     print("Checking", server)
 ```
 
 **while loop** – repeats while a condition is true:
+
 ```python
 attempts = 0
 while attempts < 3:
@@ -410,6 +443,7 @@ while attempts < 3:
 ```
 
 ### range
+
 **Definition:** `range` gives a series of numbers.
 
 ```python
@@ -419,6 +453,7 @@ range(0, 10, 2)   # 0, 2, 4, 6, 8
 ```
 
 ### break and continue
+
 - `break` – stop the loop now.
 - `continue` – skip the rest of this round and go to the next round.
 
@@ -432,6 +467,7 @@ for n in range(10):
 ```
 
 ### enumerate and zip
+
 - `enumerate` gives the position number and the item.
 - `zip` walks through two groups side by side.
 
@@ -444,6 +480,7 @@ for name, score in zip(["a", "b"], [90, 80]):
 ```
 
 ### Looping over a Dictionary
+
 ```python
 config = {"host": "localhost", "port": 8080}
 for key, value in config.items():
@@ -457,6 +494,7 @@ for key, value in config.items():
 ## Level 4: Functions
 
 ### Function
+
 **Definition:** A function is a named block of code that does one job. You write it once and "call" (run) it many times.
 
 **Why it is useful:** It stops you from repeating code. It also makes code easier to test.
@@ -469,12 +507,15 @@ add(2, 3)   # 5
 ```
 
 ### Parameter and Argument
+
 **Definition:** A **parameter** is the name in the function definition (`a`, `b`). An **argument** is the real value you pass in when you call it (`2`, `3`).
 
 ### Return Value
+
 **Definition:** `return` sends a result back to the caller. A function without `return` gives back `None`.
 
 A function can return many values as a tuple:
+
 ```python
 def min_max(numbers):
     return min(numbers), max(numbers)
@@ -483,6 +524,7 @@ low, high = min_max([4, 1, 9])   # low = 1, high = 9
 ```
 
 ### Default Value
+
 **Definition:** A parameter can have a starting value. If the caller does not pass it, the default is used.
 
 ```python
@@ -494,6 +536,7 @@ connect("localhost", 9000)   # "localhost:9000"
 ```
 
 For a list or dict default, use `None` and create the list inside the function:
+
 ```python
 def add_item(item, items=None):
     if items is None:
@@ -503,6 +546,7 @@ def add_item(item, items=None):
 ```
 
 ### Keyword Argument
+
 **Definition:** You pass a value by its parameter name. The order then does not matter.
 
 ```python
@@ -510,7 +554,9 @@ connect(port=9000, host="localhost")
 ```
 
 ### *args and **kwargs
+
 **Definition:**
+
 - `*args` collects any number of extra position values into a tuple.
 - `**kwargs` collects any number of extra named values into a dict.
 
@@ -523,6 +569,7 @@ log(1, 2, level="INFO")
 ```
 
 ### Scope
+
 **Definition:** Scope is the area of code where a variable can be seen. A variable made inside a function is "local". Code outside the function cannot see it.
 
 ```python
@@ -533,6 +580,7 @@ def f():
 ```
 
 ### Lambda (Small Nameless Function)
+
 **Definition:** A lambda is a one-line function without a name. Use it for very small jobs, often for sorting.
 
 ```python
@@ -541,6 +589,7 @@ sorted(users, key=lambda u: u["age"])   # sorts by age
 ```
 
 ### Closure
+
 **Definition:** A closure is a function made inside another function. The inner function remembers the variables of the outer function, even after the outer function has finished.
 
 **Why it is useful:** It keeps small pieces of state without making a class. For example, a counter or a rate limiter.
@@ -560,6 +609,7 @@ counter()   # 2
 ```
 
 ### Decorator
+
 **Definition:** A decorator is a function that wraps another function to add extra behaviour, without changing the original code. You apply it with `@name` above a function.
 
 **Why it is useful:** Add timing, logging, retry, or permission checks to many functions in one place.
@@ -584,6 +634,7 @@ def slow_add(a, b):
 ```
 
 A decorator that takes its own settings:
+
 ```python
 def retry(times=3):
     def decorator(func):
@@ -604,6 +655,7 @@ def call_api():
 ```
 
 ### Higher-Order Function
+
 **Definition:** A function that takes another function as input, or gives back a function. `sorted(..., key=...)`, `map`, `filter`, and decorators are examples.
 
 ```python
@@ -618,6 +670,7 @@ list(filter(lambda n: n > 2, [1, 2, 3, 4]))   # [3, 4]
 ## Level 5: Errors and Exceptions
 
 ### Exception
+
 **Definition:** An exception is an error that happens while the program runs. For example, dividing by zero or opening a file that does not exist. If you do not handle it, the program stops.
 
 Common exceptions:
@@ -634,6 +687,7 @@ Common exceptions:
 | `ConnectionError` | A network connection failed |
 
 ### try / except / else / finally
+
 **Definition:** This is how you catch and handle an exception.
 
 - `try` – code that may fail.
@@ -653,6 +707,7 @@ finally:
 ```
 
 ### raise
+
 **Definition:** `raise` creates an exception on purpose. Use it when your code finds a problem it cannot fix.
 
 ```python
@@ -662,6 +717,7 @@ def set_age(age):
 ```
 
 ### Custom Exception
+
 **Definition:** Your own exception type, made by creating a class based on `Exception`. It gives errors clear names.
 
 ```python
@@ -673,6 +729,7 @@ class MissingKeyError(ConfigError):
 ```
 
 ### Exception Chaining
+
 **Definition:** When you catch one error and raise a new one, use `from` to keep the original error. This helps debugging.
 
 ```python
@@ -691,6 +748,7 @@ except ValueError as e:
 This style is called **Object-Oriented Programming (OOP)**.
 
 ### Class and Object
+
 **Definition:** A **class** is a plan or template. An **object** is a real thing made from that plan. One class can make many objects. An object is also called an **instance**.
 
 **Why it is useful:** A class keeps data and the actions on that data together in one place.
@@ -709,14 +767,17 @@ u.greet()                      # "Hello, Priya"
 ```
 
 ### Attribute and Method
+
 - **Attribute** – a variable that belongs to an object (`u.name`).
 - **Method** – a function that belongs to an object (`u.greet()`).
 
 ### `__init__` and `self`
+
 - `__init__` is the **constructor**. It runs when you create a new object and sets up its starting data.
 - `self` means "this object". Every normal method gets `self` as its first parameter.
 
 ### Class Variable and Instance Variable
+
 - **Instance variable** – belongs to one object (`self.name`).
 - **Class variable** – shared by all objects of the class.
 
@@ -730,6 +791,7 @@ class User:
 ```
 
 ### Inheritance
+
 **Definition:** A new class (child) can reuse the code of an existing class (parent). The child gets all parent attributes and methods, and can add new ones.
 
 ```python
@@ -745,6 +807,7 @@ class Admin(User):
 `super()` calls a method from the parent class.
 
 ### Method Overriding
+
 **Definition:** A child class writes its own version of a parent method. The child version is used instead.
 
 ```python
@@ -758,6 +821,7 @@ class Dog(Animal):
 ```
 
 ### Polymorphism
+
 **Definition:** Different classes have methods with the same name. You can call that method without knowing which class the object is. Each object does its own version.
 
 ```python
@@ -766,9 +830,11 @@ for animal in [Animal(), Dog()]:
 ```
 
 ### Encapsulation
+
 **Definition:** Keep the inner data of an object private and let others use it only through methods. In Python, a name that starts with `_` means "internal, please do not use from outside".
 
 ### Property
+
 **Definition:** A property looks like an attribute, but runs a method when you read or set it. Use it to check values.
 
 ```python
@@ -788,6 +854,7 @@ class Account:
 ```
 
 ### Class Method and Static Method
+
 - **Class method** (`@classmethod`) gets the class (`cls`), not the object. Often used as another way to create objects.
 - **Static method** (`@staticmethod`) gets neither. It is a normal function kept inside the class because it is related.
 
@@ -806,6 +873,7 @@ class User:
 ```
 
 ### Special Methods ("Dunder" Methods)
+
 **Definition:** Methods with two underscores on both sides, like `__str__`. Python calls them for you in special situations.
 
 | Method | When Python calls it |
@@ -819,6 +887,7 @@ class User:
 | `__enter__` / `__exit__` | When you use the object in a `with` block |
 
 ### Dataclass
+
 **Definition:** A dataclass is a short way to write a class that mainly holds data. Python writes `__init__`, `__repr__`, and `__eq__` for you.
 
 ```python
@@ -835,6 +904,7 @@ print(r)   # TestResult(name='test_login', passed=True, tags=[])
 ```
 
 ### Abstract Base Class (Interface)
+
 **Definition:** An abstract class is a template that says "every child class must have these methods". You cannot create an object directly from it.
 
 ```python
@@ -857,6 +927,7 @@ class EmailNotifier(Notifier):
 ## Level 7: Modules, Packages and Environments
 
 ### Module
+
 **Definition:** A module is one Python file (`something.py`). You can use its code in another file with `import`.
 
 ```python
@@ -868,6 +939,7 @@ import datetime as dt     # give a short name
 ```
 
 ### Package
+
 **Definition:** A package is a folder of modules. It usually has a file named `__init__.py`.
 
 ```text
@@ -882,6 +954,7 @@ from my_app.config import load_config
 ```
 
 ### Main Guard
+
 **Definition:** The line `if __name__ == "__main__":` means "run this code only when this file is started directly, not when it is imported".
 
 ```python
@@ -893,9 +966,11 @@ if __name__ == "__main__":
 ```
 
 ### Standard Library
+
 **Definition:** The set of modules that come with Python. You do not need to install them. Examples: `os`, `sys`, `json`, `csv`, `re`, `logging`, `pathlib`, `datetime`, `subprocess`, `unittest`.
 
 ### pip and Third-Party Packages
+
 **Definition:** `pip` is the tool that installs extra packages made by other people, such as `requests` or `pytest`.
 
 ```bash
@@ -904,6 +979,7 @@ pip install -r requirements.txt   # install everything listed in a file
 ```
 
 ### Virtual Environment
+
 **Definition:** A virtual environment is a separate, private space for one project's packages. Each project can have its own versions without affecting other projects.
 
 ```bash
@@ -914,6 +990,7 @@ deactivate                    # turn off
 ```
 
 ### Environment Variable
+
 **Definition:** A setting stored outside your code, in the operating system. It is often used for passwords, keys, and settings that change between computers.
 
 ```python
@@ -928,6 +1005,7 @@ db_url = os.environ.get("DATABASE_URL", "sqlite:///local.db")
 ## Level 8: Working with Files and Data
 
 ### Opening a File
+
 **Definition:** `open()` connects your program to a file so you can read from it or write to it.
 
 | Mode | Meaning |
@@ -939,6 +1017,7 @@ db_url = os.environ.get("DATABASE_URL", "sqlite:///local.db")
 | `"b"` | Binary (add to other modes, e.g. `"rb"`) |
 
 ### The `with` Statement
+
 **Definition:** `with` opens something and closes it for you when the block ends, even if there is an error.
 
 ```python
@@ -951,6 +1030,7 @@ with open("notes.txt", encoding="utf-8") as f:
 ```
 
 ### pathlib (Modern File Paths)
+
 **Definition:** `pathlib` handles file and folder paths as objects. It works the same on Windows, Mac, and Linux.
 
 ```python
@@ -965,6 +1045,7 @@ list(Path("data").glob("*.txt"))         # all .txt files
 ```
 
 ### JSON
+
 **Definition:** JSON is a common text format for data. It looks like Python dicts and lists. APIs and config files often use it.
 
 ```python
@@ -981,6 +1062,7 @@ with open("data.json") as f:
 ```
 
 ### CSV
+
 **Definition:** CSV (comma-separated values) is a table stored as text. Each line is a row. Commas separate the columns.
 
 ```python
@@ -997,6 +1079,7 @@ with open("out.csv", "w", newline="") as f:
 ```
 
 ### Dates and Times
+
 ```python
 from datetime import datetime, timedelta, timezone
 
@@ -1013,7 +1096,9 @@ datetime.strptime("2026-01-15", "%Y-%m-%d")   # text to date
 ## Level 9: Advanced Ideas
 
 ### Iterable and Iterator
+
 **Definition:**
+
 - An **iterable** is anything you can loop over: a list, string, dict, file, and so on.
 - An **iterator** is the object that gives the next item, one at a time, when you call `next()`.
 
@@ -1024,6 +1109,7 @@ next(it)   # 2
 ```
 
 ### Generator
+
 **Definition:** A generator is a function that gives values one at a time using `yield`, instead of building the whole list in memory. It pauses after each `yield` and continues from there next time.
 
 **Why it is useful:** You can work with very large data, such as a 10 GB log file, using very little memory.
@@ -1040,6 +1126,7 @@ for error in read_errors("app.log"):
 ```
 
 **Generator expression** – like a list comprehension, but with `( )`. It does not build a list.
+
 ```python
 total = sum(n * n for n in range(1_000_000))
 ```
@@ -1047,6 +1134,7 @@ total = sum(n * n for n in range(1_000_000))
 A generator can be used only once. After it is finished, it is empty.
 
 ### Context Manager
+
 **Definition:** A context manager is an object that sets something up at the start of a `with` block and cleans it up at the end. `open()` is the most common example.
 
 **Why it is useful:** Clean-up always happens: closing files, closing database connections, releasing locks, or undoing a test change.
@@ -1067,6 +1155,7 @@ with db_connection("sqlite:///test.db") as conn:
 ```
 
 Class version:
+
 ```python
 import time
 
@@ -1080,6 +1169,7 @@ class Timer:
 ```
 
 ### Regular Expression (Regex)
+
 **Definition:** A regex is a pattern used to find or check text. For example: "three digits, a dash, then four digits".
 
 ```python
@@ -1111,7 +1201,9 @@ m.group("level")    # "ERROR"
 Use `re.compile` once if you use the same pattern many times.
 
 ### Shallow Copy and Deep Copy
+
 **Definition:**
+
 - A **shallow copy** makes a new outer list, but the items inside are still shared.
 - A **deep copy** copies everything, including items inside items.
 
@@ -1127,14 +1219,18 @@ deep       # [[1, 2], [3, 4]]     — fully separate
 ```
 
 ### Mutable and Immutable
+
 **Definition:**
+
 - **Mutable** means it can change after it is made: `list`, `dict`, `set`.
 - **Immutable** means it cannot change: `int`, `float`, `str`, `tuple`, `bool`.
 
 Dictionary keys and set items must be immutable (the correct word is "hashable").
 
 ### Big-O (Speed of an Operation)
+
 **Definition:** Big-O is a simple way to say how the time of an action grows when the data grows. Here **n** means "how many items there are".
+
 - **O(1)** – the same time, no matter how much data. Very fast.
 - **O(log n)** – grows very slowly.
 - **O(n)** – grows in line with the data size.
@@ -1150,6 +1246,7 @@ Dictionary keys and set items must be immutable (the correct word is "hashable")
 | `heapq` push / pop | O(log n) |
 
 ### Heap (Priority Queue)
+
 **Definition:** A heap keeps the smallest item always at the front. It is useful for "top N" problems and job scheduling.
 
 ```python
@@ -1161,6 +1258,7 @@ heapq.nlargest(2, [5, 1, 8])    # [8, 5]
 ```
 
 ### Concurrency: Threads, Processes and Async
+
 **Definition:** Concurrency means doing more than one task in the same period of time.
 
 | Tool | What it is | Best for |
@@ -1180,7 +1278,9 @@ with ThreadPoolExecutor(max_workers=10) as pool:
 ```
 
 ### async / await
+
 **Definition:**
+
 - `async def` makes a **coroutine**: a function that can pause while it waits.
 - `await` means "pause here until this is ready, and let other tasks run meanwhile".
 - `asyncio.gather` runs many coroutines together.
@@ -1200,6 +1300,7 @@ asyncio.run(main())
 ```
 
 ### Dependency Injection
+
 **Definition:** Instead of a class creating the things it needs (a database, an API client), you give those things to it from outside. This makes the class easy to test, because you can pass a fake version.
 
 ```python
@@ -1215,6 +1316,7 @@ service = UserService(FakeDatabase())    # in a test
 ```
 
 ### Protocol (Duck Typing)
+
 **Definition:** "If it walks like a duck and quacks like a duck, it is a duck." Python cares about what methods an object has, not its exact class. A `Protocol` writes this rule down for type checkers.
 
 ```python
@@ -1228,6 +1330,7 @@ def alert(sender: Sender):
 ```
 
 ### Command-Line Arguments
+
 **Definition:** Values you give to a script when you start it from the terminal. `argparse` reads them.
 
 ```python
@@ -1245,6 +1348,7 @@ python check.py example.com --port 443
 ```
 
 ### Running Other Programs (subprocess)
+
 **Definition:** `subprocess` runs another program or command from Python.
 
 ```python
@@ -1266,9 +1370,11 @@ print(result.stdout)
 ## Level 10: Testing, Logging and Speed
 
 ### Test
+
 **Definition:** A test is code that checks that other code works. It runs your code and compares the result with the answer you expect.
 
 ### assert
+
 **Definition:** `assert` checks that something is true. If it is false, the test fails.
 
 ```python
@@ -1276,6 +1382,7 @@ assert add(2, 3) == 5
 ```
 
 ### pytest
+
 **Definition:** `pytest` is the most popular tool for writing and running tests in Python. Test files start with `test_`. Test functions start with `test_`.
 
 ```python
@@ -1297,6 +1404,7 @@ pytest -k login   # run tests with "login" in the name
 ```
 
 ### Fixture
+
 **Definition:** A fixture is a function that prepares something a test needs, such as a user object or a database, and cleans it up after the test.
 
 ```python
@@ -1309,6 +1417,7 @@ def test_greet(user):          # pytest passes the fixture in by name
 ```
 
 ### Parametrize
+
 **Definition:** Run the same test many times with different input values.
 
 ```python
@@ -1318,6 +1427,7 @@ def test_add(a, b, expected):
 ```
 
 ### Mock
+
 **Definition:** A mock is a fake object that stands in for a real one, such as a real API or database. You control what it returns, and you can check how it was used.
 
 ```python
@@ -1340,6 +1450,7 @@ def test_get_user(mock_get):
 | **Smoke test** | The most important paths still work after a release | Fast |
 
 ### Logging
+
 **Definition:** Logging means writing messages about what the program is doing, with a level of importance. Logs help you find problems later, especially on servers.
 
 Levels, from least to most serious: `DEBUG` &lt; `INFO` &lt; `WARNING` &lt; `ERROR` &lt; `CRITICAL`
@@ -1358,6 +1469,7 @@ logger.error("Could not connect to %s", "db1")
 ```
 
 ### Debugging
+
 **Definition:** Debugging is finding and fixing the cause of a problem.
 
 ```python
@@ -1367,6 +1479,7 @@ breakpoint()    # stops the program here so you can look at variables
 Useful commands inside the debugger: `n` (next line), `s` (step into), `c` (continue), `p name` (print a value), `q` (quit).
 
 ### Profiling
+
 **Definition:** Profiling measures which parts of your code use the most time. Measure first, then make the slow part faster.
 
 ```python
@@ -1378,6 +1491,7 @@ cProfile.run("main()")
 ```
 
 ### Caching
+
 **Definition:** Caching means saving a result so you do not have to calculate it again.
 
 ```python

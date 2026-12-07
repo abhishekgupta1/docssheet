@@ -24,10 +24,12 @@ walks through it in more depth.
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="SQL learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/sql/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/sql/sql-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/sql/coding-best-practices">Best Practices</a>
   <a class="button button--primary" href="/docs/role-guides/sdet/sql-for-sdet">SQL for SDET</a>
+
 </nav>
 
 :::tip How to use this page
@@ -508,6 +510,7 @@ ORDER BY spent DESC;
 ```
 
 A query can have several CTEs separated by commas:
+
 `WITH a AS (...), b AS (SELECT ... FROM a) SELECT ... FROM b`.
 
 **Try it:** add a second CTE that keeps only customers who spent over 100, and

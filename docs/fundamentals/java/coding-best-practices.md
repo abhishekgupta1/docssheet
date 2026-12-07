@@ -10,10 +10,12 @@ image: /img/social/java-coding-best-practices.png
 # Java Coding Best Practices
 
 This page lists good habits for writing Java code.
+
 These habits make code easier to read, test, change, and run safely.
 They apply to everyone: SDET, SDE, and SRE.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example, where it helps.

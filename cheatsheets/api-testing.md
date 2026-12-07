@@ -21,13 +21,14 @@ Every command and test on this page was run against the
 story? The API testing guide
 covers the service end to end.
 
-
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="API testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/api-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/api-testing/api-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/api-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page
@@ -544,7 +545,6 @@ BOOKING_SCHEMA = {
     },
 }
 
-
 def a_booking(**overrides):
     """Valid booking data; override only what the test is about."""
     booking = {
@@ -556,12 +556,10 @@ def a_booking(**overrides):
     }
     return booking | overrides
 
-
 @pytest.fixture
 def token():
     res = requests.post(f"{BASE_URL}/auth", json={"username": "admin", "password": "password123"})
     return res.json()["token"]
-
 
 def test_create_then_read():
     sent = a_booking(totalprice=220)
@@ -574,7 +572,6 @@ def test_create_then_read():
     assert read.json() == sent                          # stored exactly what we sent
     validate(read.json(), BOOKING_SCHEMA)               # and in the agreed shape
 
-
 def test_delete_needs_a_valid_token(token):
     booking_id = requests.post(f"{BASE_URL}/booking", json=a_booking(), headers=HEADERS).json()["bookingid"]
 
@@ -584,7 +581,6 @@ def test_delete_needs_a_valid_token(token):
     deleted = requests.delete(f"{BASE_URL}/booking/{booking_id}", cookies={"token": token})
     assert deleted.status_code == 201                   # this API uses 201 for a delete
     assert requests.get(f"{BASE_URL}/booking/{booking_id}").status_code == 404
-
 
 @pytest.mark.parametrize("field, bad_value", [
     ("totalprice", "abc"),
@@ -610,6 +606,7 @@ real project you'd report them, then mark the tests as known failures
 
 **TypeScript** with Playwright's `request`: see the
 framework guide.
+
 **Java** with REST Assured: see the [REST Assured guide](/docs/sdet-skills/rest-assured/rest-assured-guide).
 
 </div>

@@ -17,6 +17,7 @@ so your version and details may differ.
 Every task here is on Juice Shop (built for this) on `localhost`, or on the
 free PortSwigger Academy. Never run these against systems you don't own or have
 written permission to test.
+
 :::
 
 :::tip How to use this page
@@ -24,6 +25,7 @@ Start Juice Shop (`docker run --rm -d -p 3001:3000 --name juice bkimminich/juice
 open `http://localhost:3001`, and find the hidden scoreboard (`/#/score-board`)
 — it tracks the challenges you solve. First read each milestone in the
 [Roadmap](/docs/learning-path/security-testing/implementation-roadmap).
+
 :::
 
 ## Contents
@@ -53,6 +55,7 @@ Throughout, `J=http://localhost:3001`.
 | 5 | Find and open the hidden scoreboard | `/#/score-board` loads |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```bash
@@ -88,6 +91,7 @@ Do they have `HttpOnly`, `Secure`, `SameSite`?
 | 5 | (Bonus) PortSwigger Academy: solve the first "SQL injection" lab | Lab solved |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```bash
@@ -127,6 +131,7 @@ the examples is how you put a single quote inside a single-quoted string.
 | 5 | Write findings for #1 and #4; note the pass from #3 | 2 findings + 1 pass |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```bash
@@ -164,6 +169,7 @@ it use? What would happen if the app accepted `alg: none`?
 | 5 | Write findings; suggest fixes (output encoding + CSP; server-side validation) | 2 findings |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```bash
@@ -183,6 +189,7 @@ challenges (tampered basket totals, applying another user's coupon).
 :::warning
 Use only harmless proofs like `alert(1)`. Never run real attack scripts, even
 on a practice app.
+
 :::
 
 </details>
@@ -205,6 +212,7 @@ is shown to others unescaped (stored XSS). Use a harmless `alert(1)` proof only.
 | 5 | Write a `security.yml` workflow (SAST + deps/secrets + ZAP baseline); lint it | Passes `actionlint` |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```bash
@@ -245,6 +253,7 @@ anything you don't own.
 | 5 | Note what was correctly protected | Coverage shown |
 
 <details>
+
 <summary>What a strong summary looks like</summary>
 
 ```text

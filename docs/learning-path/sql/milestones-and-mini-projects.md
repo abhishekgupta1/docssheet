@@ -79,6 +79,7 @@ INSERT INTO books VALUES
 | 8 | Every genre once, A to Z, without the empty one | classic, fantasy, sci-fi |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -139,6 +140,7 @@ INSERT INTO readings VALUES
 | 6 | The day with the lowest average temperature across all cities | 2026-03-03, 6.2 |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -215,6 +217,7 @@ INSERT INTO loans VALUES
 | 7 | *(PostgreSQL)* Average days per returned loan, per member | Lin 4 · Maya 14 · Omar 14 |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -341,6 +344,7 @@ INSERT INTO tasks (id, list_id, title) VALUES (106, 10, '');
 | 4 | Delete Ada's Work list, then count all tasks | 4 (Write report went with its list) |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -384,6 +388,7 @@ from the cheat sheet — run its setup first.
 | 5 | Customers whose average order value is above the average of all orders (not cancelled) | Di |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -492,6 +497,7 @@ INSERT INTO scores VALUES
 | 6 | Each score as a % of that day's points (1 decimal), 1 May only | ana 35.3 · ben 29.4 · cai 35.3 |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql
@@ -566,6 +572,7 @@ SELECT i, i % 1000, CASE WHEN i % 7 = 0 THEN 'withdrawal' ELSE 'deposit' END FRO
 | 4 | *(PostgreSQL)* `EXPLAIN` task 3's count, add an index on `account_id`, and `EXPLAIN` again | `Seq Scan` before; `Bitmap Index Scan` after |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```sql

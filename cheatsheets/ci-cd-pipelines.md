@@ -6,34 +6,49 @@ tags: [ci-cd, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/ci-cd-pipelines.png
 ---
+
 # CI/CD cheatsheet
+
 Learn CI/CD step by step, from the basic pipeline stages to safe deployment
 strategies. Each section has three parts:
+
 - **In short** — the idea in one sentence.
 - **Example** — code or a table with a comment on what it does.
 - **Try it** — a tiny exercise to check you understood.
+
 Want the longer story behind a topic? The [complete guide](/docs/sre-skills/ci-cd-pipelines/ci-cd-pipelines-guide)
 covers the Jenkins and GitLab CI deep-dives and a full side-by-side comparison.
+
 <a class="topic-crosslink" href="/docs/sre-skills/ci-cd-pipelines/ci-cd-pipelines-guide">📖 Full guide: CI/CD →</a>
+
 <LevelBadge level="intermediate" />
+
 :::tip How to use this page
 The workflow examples use GitHub Actions. Go through **Part 1** in order and
 build the small workflow yourself. Use **Part 2** when you handle secrets or
 review pipeline problems, and **Part 3** when you choose how to release.
+
 :::
+
 ## Contents {#contents}
+
 **[Part 1 — Beginner](#part-1)**:
 [What CI/CD is](#what-is-cicd) ·
 [Pipeline stages](#pipeline-stages) ·
 [GitHub Actions core concepts](#gha-concepts) ·
 [Example workflow](#example-workflow)
+
 **[Part 2 — Core](#part-2)**:
 [Secrets management](#secrets) ·
 [Common pitfalls](#gotchas)
+
 **[Part 3 — Advanced](#part-3)**:
 [Deployment strategies](#deploy-strategies)
+
 ## Part 1 — Beginner {#part-1}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 1. What CI/CD is {#what-is-cicd}
@@ -47,6 +62,7 @@ The next card shows the stages a change passes through.
 deploy.
 
 </div>
+
 <div class="cheat-card">
 
 #### 2. Pipeline stages {#pipeline-stages}
@@ -63,6 +79,7 @@ Fail fast: cheap, fast checks (lint, unit tests) run before slow ones
 **Try it:** order these by when they should run: e2e tests, lint, unit tests.
 
 </div>
+
 <div class="cheat-card">
 
 #### 3. GitHub Actions core concepts {#gha-concepts}
@@ -76,6 +93,7 @@ Fail fast: cheap, fast checks (lint, unit tests) run before slow ones
 **Try it:** say which of the three a `run:` line is. (Answer: a step.)
 
 </div>
+
 <div class="cheat-card">
 
 #### 4. Example workflow {#example-workflow}
@@ -99,9 +117,13 @@ jobs:
 **Try it:** add a lint step before the test step.
 
 </div>
+
 </div>
+
 ## Part 2 — Core {#part-2}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 5. Secrets management {#secrets}
@@ -116,6 +138,7 @@ jobs:
 key or password.
 
 </div>
+
 <div class="cheat-card">
 
 #### 6. Common pitfalls {#gotchas}
@@ -132,9 +155,13 @@ key or password.
 **Try it:** write down how you would roll back your last deploy.
 
 </div>
+
 </div>
+
 ## Part 3 — Advanced {#part-3}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 7. Deployment strategies {#deploy-strategies}
@@ -153,4 +180,5 @@ accept.
 why.
 
 </div>
+
 </div>

@@ -74,6 +74,7 @@ git commit -m "Milestone 1: library catalogue, 8/8 tasks correct"
 **Work on:** [Library catalogue](/docs/learning-path/sql/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] Why does `WHERE email = NULL` never match anything?
 - [ ] What's the difference between `LIKE 'The%'` and `LIKE 'The %'`?
 - [ ] Why can't you rely on row order without `ORDER BY`?
@@ -87,6 +88,7 @@ Quick Reference: [Aggregates](/docs/fundamentals/sql/sql-quick-reference#aggrega
 **Work on:** [Weather report](/docs/learning-path/sql/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] What's the difference between `COUNT(*)` and `COUNT(column)`?
 - [ ] When do you use `WHERE`, and when `HAVING`?
 - [ ] Why must every selected column be grouped or aggregated?
@@ -99,6 +101,7 @@ Quick Reference: [Joins](/docs/fundamentals/sql/sql-quick-reference#joins)
 **Work on:** [Library loans](/docs/learning-path/sql/milestones-and-mini-projects#milestone-3)
 
 **Check yourself:**
+
 - [ ] When do you need a `LEFT JOIN` instead of a `JOIN`?
 - [ ] How do you find rows in one table with no match in another?
 - [ ] Why can a join make a `SUM` or `COUNT` too big?
@@ -114,6 +117,7 @@ Quick Reference: [Joins](/docs/fundamentals/sql/sql-quick-reference#joins)
 **Then read:** [SQL Best Practices](/docs/fundamentals/sql/coding-best-practices), sections 1–5 and 8–9.
 
 **Check yourself:**
+
 - [ ] What does each constraint type protect against?
 - [ ] What does `ON DELETE CASCADE` do, and when is it dangerous?
 - [ ] What's your routine before running an `UPDATE` on real data?
@@ -129,6 +133,7 @@ Quick Reference: [Joins](/docs/fundamentals/sql/sql-quick-reference#joins)
 **Work on:** [Customer segments](/docs/learning-path/sql/milestones-and-mini-projects#milestone-5)
 
 **Check yourself:**
+
 - [ ] When is a CTE clearer than a subquery?
 - [ ] Why is `NOT EXISTS` safer than `NOT IN`?
 - [ ] How do you count several conditions in one pass?
@@ -142,6 +147,7 @@ Quick Reference: [Window functions](/docs/fundamentals/sql/sql-quick-reference#w
 **Work on:** [Game leaderboard](/docs/learning-path/sql/milestones-and-mini-projects#milestone-6)
 
 **Check yourself:**
+
 - [ ] What's the difference between `GROUP BY` and `PARTITION BY`?
 - [ ] When do `RANK`, `DENSE_RANK`, and `ROW_NUMBER` give different answers?
 - [ ] How do you get the top row per group?
@@ -157,6 +163,7 @@ Quick Reference: [Window functions](/docs/fundamentals/sql/sql-quick-reference#w
 **Work on:** [Bank ledger](/docs/learning-path/sql/milestones-and-mini-projects#milestone-7)
 
 **Check yourself:**
+
 - [ ] What do the four letters of ACID promise?
 - [ ] Which columns would you index first, and what does each index cost?
 - [ ] How do you spot a full-table scan in a plan?

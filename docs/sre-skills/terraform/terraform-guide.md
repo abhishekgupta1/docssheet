@@ -30,6 +30,7 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1–4 are the core: infrastructure as code, the init, plan and apply workflow, HCL syntax, and state management. Sections 5–7 cover modules, workspaces versus directory-per-environment, and providers. Sections 8–11 are deeper: common pitfalls, a realistic AWS example, drift and import, and a safe-apply checklist. Section 12 is interview practice and section 13 is a one-line summary. New to Terraform? Read the [Terraform cheat sheet](/cheatsheets/terraform) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,42 +60,63 @@ Sections 1–4 are the core: infrastructure as code, the init, plan and apply wo
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-tf-title mm-tf-desc">
+
 <title id="mm-tf-title">The Terraform core workflow</title>
+
 <desc id="mm-tf-desc">Terraform init, plan, and apply form a repeating cycle for every change, with destroy as the separate inverse path that tears everything down.</desc>
+
 <defs>
+
   <marker id="mm-tf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <path class="mm-arrow" d="M505,100 C505,50 305,50 305,98" marker-end="url(#mm-tf-arrow)"/>
+
 <text class="mm-flow-label" x="405" y="45" text-anchor="middle">iterate for the next change</text>
 
 <rect class="mm-n1" x="20" y="100" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="105" y="128" text-anchor="middle">init</text>
+
 <text class="mm-node-sub" x="105" y="145" text-anchor="middle">terraform init</text>
 
 <rect class="mm-n2" x="220" y="100" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="305" y="128" text-anchor="middle">plan</text>
+
 <text class="mm-node-sub" x="305" y="145" text-anchor="middle">terraform plan</text>
 
 <rect class="mm-n3" x="420" y="100" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="505" y="128" text-anchor="middle">apply</text>
+
 <text class="mm-node-sub" x="505" y="145" text-anchor="middle">terraform apply</text>
 
 <rect class="mm-n4" x="620" y="100" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="695" y="128" text-anchor="middle">destroy</text>
+
 <text class="mm-node-sub" x="695" y="145" text-anchor="middle">terraform destroy</text>
 
 <path class="mm-arrow" d="M190,135 L218,135" marker-end="url(#mm-tf-arrow)"/>
+
 <path class="mm-arrow" d="M390,135 L418,135" marker-end="url(#mm-tf-arrow)"/>
+
 <path class="mm-arrow" d="M590,135 L618,135" marker-end="url(#mm-tf-arrow)"/>
+
 </svg>
 
 <p class="mental-model__caption">Init, plan, and apply are the loop you run for every single change — plan is the safety check you always read before apply executes it — while destroy is the separate, deliberate inverse path that tears the whole configuration back down.</p>
+
 </div>
 
 ## 1. Infrastructure as Code — the Philosophy
@@ -957,6 +979,7 @@ on every PR.
 
 **Q: Why does Terraform need a state file at all — why can't it just query
 the cloud provider directly on every `plan`?**
+
 A: State maps each resource in your config to the exact real-world object
 it created, including provider-internal metadata your `.tf` files never
 declare (IDs, computed attributes). Without it, Terraform would have no way
@@ -987,6 +1010,7 @@ resources.
 **Q: A teammate manually deleted a resource in the AWS console that
 Terraform manages. What happens on the next `plan`, and what's the right
 fix?**
+
 A: On the next `plan`/`apply`, Terraform refreshes state, notices the real
 resource is gone, and will show it as needing to be created again (`+`) to
 match the declared config — effectively "fixing" the drift by recreating
@@ -998,6 +1022,7 @@ this before it surprises someone.
 
 **Q: How would you structure Terraform for multiple environments —
 workspaces or separate directories?**
+
 A: Workspaces are lightweight and fine for environments that share the
 same infrastructure shape and just need parameter differences (instance
 size, replica count) within the same backend and account. For anything
@@ -1028,6 +1053,7 @@ that should always be reviewed before `apply`.
 
 **Q: What's the practical difference between `terraform state rm` and
 `terraform destroy -target=...`?**
+
 A: `state rm` only removes a resource from Terraform's *state file* —
 Terraform forgets about it, but the real infrastructure keeps running
 untouched and unmanaged. `destroy -target` actually deletes the real
@@ -1038,6 +1064,7 @@ if they reach for `destroy` out of habit.
 
 **Q: What's the difference between `lifecycle.prevent_destroy` and just
 being careful with `terraform destroy`?**
+
 A: `prevent_destroy = true` is enforced by Terraform itself at plan/apply
 time — any operation that would destroy or force-replace that resource
 (including a full `terraform destroy` or an attribute change that requires
@@ -1049,6 +1076,7 @@ the resource can go away.
 
 **Q: Why does `terraform apply tfplan` (a saved plan) matter more than
 just running `plan` then `apply` back to back in CI?**
+
 A: Running them as two separate live commands means `apply` recomputes its
 own plan at execution time — if anything changed state between the review
 step and the apply step (another job applied, a value drifted upstream),
@@ -1059,6 +1087,7 @@ executed.
 
 **Q: Workspaces vs. directory-per-environment — which would you pick for a
 production system, and why?**
+
 A: Directory-per-environment, for anything touching production. Workspaces
 share one backend configuration and one set of provider credentials across
 every environment, so there's no structural barrier stopping a `dev`
@@ -1072,6 +1101,7 @@ modules mostly absorb.
 
 **Q: A resource already exists in AWS but was created by hand, not
 Terraform. How do you bring it under management safely?**
+
 A: Write a `resource` block matching its type, run
 `terraform import <address> <id>` to bind it to that address in state
 (this touches only state, not the real resource), then run
@@ -1084,6 +1114,7 @@ automatically, which is less error-prone than hand-writing it.
 
 **Q: What does `terraform apply -refresh-only` do, and when would you use
 it instead of a normal apply?**
+
 A: It updates only Terraform's state to match real infrastructure — it
 never changes real infrastructure and never applies `.tf` config changes.
 It shows the detected drift as a diff and asks for confirmation before
@@ -1095,6 +1126,7 @@ re-surfacing the same drift as if it were unwanted.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Apply the plan you reviewed, not a fresh one" level="intermediate" stretch="Run terraform plan again and explain why it still proposes a change.">
 
 Using the `local` provider (no cloud account needed), create a `local_file` resource, apply it, then rehearse the safe-apply rule:
@@ -1109,6 +1141,7 @@ cat note.txt
 **Done when:** the file contains the content from the plan you saved, not the newer edit in `main.tf`, and a fresh `terraform plan` proposes the newer change. That gap is why CI applies a saved plan artifact.
 
 </Exercises.Task>
+
 <Exercises.Task title="Gate a plan on its JSON" level="advanced">
 
 Write a one-line check that fails a plan containing any destroy or forced replacement:
@@ -1123,24 +1156,29 @@ Test it on two plans: one that only adds a new `local_file`, and one that change
 **Done when:** the create-only plan exits `0` and the replacement plan exits `1`, showing `delete,create` for the existing resource.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The apply that replaced the database">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A pull request changes one database setting. Reviewers read the HCL diff, see a single edited line, and approve. The apply runs later.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The apply step computed a fresh plan instead of using the reviewed one. That plan marked the database for replacement, a `+/-` line nobody had looked at, because reviewers had read the code diff rather than the plan.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 The plan is the real code review. Post it on the pull request, apply the saved plan from the same commit, block merges on unexpected destroys or replacements, and mark irreplaceable resources with `lifecycle.prevent_destroy`.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

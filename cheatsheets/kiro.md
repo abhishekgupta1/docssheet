@@ -6,6 +6,7 @@ tags: [kiro, ai, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/kiro.png
 ---
+
 # Kiro cheatsheet
 
 Learn Kiro step by step, from the spec-first idea to hooks and MCP. Each
@@ -26,6 +27,7 @@ walks through it in more depth, including worked EARS, design, and tasks example
 Go through **Part 1** in order to learn the spec workflow. Move to **Part 2**
 when you are writing real specs and steering files. **Part 3** covers hooks, MCP,
 and when to skip specs. Try the exercises on a small feature.
+
 :::
 
 ## Contents {#contents}

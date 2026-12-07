@@ -29,6 +29,7 @@ can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1-5 are the core: collections and environments, pre-request and test scripts, chaining requests, and the Collection Runner. Sections 6-9 go deeper into running Newman in CI, mock servers, monitors, and organising larger workspaces. Section 10 compares Postman with Rest Assured, section 11 is interview practice, and section 12 is a one-line summary. New to Postman? Read the [Postman cheat sheet](/cheatsheets/postman) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -58,46 +59,69 @@ Sections 1-5 are the core: collections and environments, pre-request and test sc
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 260" role="img" aria-labelledby="mm-postman-title mm-postman-desc">
+
 <title id="mm-postman-title">How a Postman request becomes a CI-checked result</title>
+
 <desc id="mm-postman-desc">A request is organized into a collection, which can be run manually through the Collection Runner or headlessly through Newman in CI, with both paths producing the same pass or fail test report.</desc>
+
 <defs>
+
   <marker id="mm-postman-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="95" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="95" y="125" text-anchor="middle">Request</text>
+
 <text class="mm-node-sub" x="95" y="142" text-anchor="middle">method, url, headers</text>
+
 <path class="mm-arrow" d="M170,130 L206,130" marker-end="url(#mm-postman-arrow)"/>
 
 <rect class="mm-n5" x="210" y="95" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="295" y="125" text-anchor="middle">Collection</text>
+
 <text class="mm-node-sub" x="295" y="142" text-anchor="middle">ordered requests</text>
 
 <path class="mm-arrow" d="M380,115 L440,60" marker-end="url(#mm-postman-arrow)"/>
+
 <path class="mm-arrow" d="M380,145 L440,200" marker-end="url(#mm-postman-arrow)"/>
 
 <rect class="mm-n2" x="440" y="20" width="190" height="60" rx="10"/>
+
 <text class="mm-node-title" x="535" y="47" text-anchor="middle">Collection Runner</text>
+
 <text class="mm-node-sub" x="535" y="63" text-anchor="middle">GUI, sequential run</text>
 
 <rect class="mm-n4" x="440" y="180" width="190" height="60" rx="10"/>
+
 <text class="mm-node-title" x="535" y="207" text-anchor="middle">Newman (CLI)</text>
+
 <text class="mm-node-sub" x="535" y="223" text-anchor="middle">CI pipeline</text>
 
 <path class="mm-arrow" d="M630,55 L700,95" marker-end="url(#mm-postman-arrow)"/>
+
 <path class="mm-arrow" d="M630,205 L700,165" marker-end="url(#mm-postman-arrow)"/>
 
 <rect class="mm-n6" x="650" y="95" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="705" y="125" text-anchor="middle">Test report</text>
+
 <text class="mm-node-sub" x="705" y="142" text-anchor="middle">pass/fail</text>
+
 </svg>
 
 <p class="mental-model__caption">A single request only proves itself once; putting it in a collection makes it repeatable — run it manually through the Collection Runner while you're building it, or headlessly through Newman in a CI pipeline once it's stable, with both paths producing the same pass/fail test report.</p>
+
 </div>
 
 ## 1. What Postman Is, in Practical Terms
@@ -353,6 +377,7 @@ POST /orders  →  saved example response: 201 { "id": 1, "status": "created" }
 ```
 
 Use cases:
+
 - **Frontend/consumer teams** build and test against the mock while the
   real backend is still in development (contract-first workflow).
 - **SDETs** validate that a client integration handles specific response
@@ -417,6 +442,7 @@ suite. Many teams run both side by side rather than picking one exclusively.
 
 **Q: What's the difference between a pre-request script and a test script
 in Postman?**
+
 A: A pre-request script runs before the request is sent — used to compute
 dynamic values like timestamps, signatures, or to refresh an auth token so
 it's fresh for the call about to happen. A test script (the "Tests" tab)
@@ -426,6 +452,7 @@ downstream requests in the same collection can use.
 
 **Q: How do you chain requests in Postman — for example, using a token from
 a login call in every subsequent request?**
+
 A: In the login request's test script, extract the token from the response
 JSON and store it with `pm.environment.set("accessToken", token)`.
 Subsequent requests reference `{{accessToken}}` in their Authorization
@@ -435,6 +462,7 @@ extracts any ID or value a later request in the chain needs.
 **Q: What's the difference between environment variables, collection
 variables, and global variables, and how does Postman resolve a naming
 collision?**
+
 A: Environment variables are scoped to whichever environment (dev/staging/
 prod) is active and are the main way to swap config without touching
 requests. Collection variables apply across all environments for that
@@ -446,6 +474,7 @@ environment, then collection, then global.
 
 **Q: How do you run a Postman collection in a CI pipeline, since Postman
 itself is a GUI app?**
+
 A: Export the collection and environment as JSON, then run them with
 **Newman**, Postman's official CLI runner — `newman run collection.json -e
 env.json --reporters cli,junit`. Newman executes requests and test scripts
@@ -464,6 +493,7 @@ closest saved example by method, path, and optionally headers/query.
 
 **Q: When would you use Postman instead of a code-first tool like Rest
 Assured, and when would you avoid it?**
+
 A: Postman is the right tool for exploratory testing of a new or evolving
 API, quick manual verification, and collaborating with non-engineers who
 want a UI rather than code — it has a much lower barrier to entry. Avoid it
@@ -475,6 +505,7 @@ similar) for the durable automated suite.
 
 **Q: A test that reads a variable set in an earlier request is getting an
 undefined/stale value. What's your debugging approach?**
+
 A: First check variable scope — confirm the earlier request actually set it
 at the scope you expect (`pm.environment.set` vs `pm.collectionVariables.set`
 vs a `pm.globals.set` from an old leftover script) and that the reading
@@ -486,6 +517,7 @@ reordered them, so the "earlier" request may not have actually run yet.
 
 **Q: How would you data-drive a Postman test — for example, running the
 same request with 20 different input payloads?**
+
 A: Use the Collection Runner (or Newman with `-d`) with a CSV or JSON data
 file — one row per iteration. Each column becomes a variable accessible via
 `pm.iterationData.get("columnName")` in scripts, and the runner executes
@@ -496,6 +528,7 @@ hardcoding them in the script.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Chain two requests and run them with Newman" level="intermediate" stretch="Move the JSON content-type header into a collection-level setting instead of repeating it on each request.">
 
 Save this as `server.js` and run `node server.js`. It listens on port 4010; if that port is busy, choose another and change it everywhere. (If a request unexpectedly returns 404 with an HTML body, some other program is answering on your port.)
@@ -546,6 +579,7 @@ npx newman run Orders.postman_collection.json
 **Done when:** Newman reports 2 requests and 2 assertions with 0 failed, and the second request URL was filled in as `/orders/1` by the value your first request stored.
 
 </Exercises.Task>
+
 <Exercises.Task title="Drive one request from a CSV file" level="advanced">
 
 Use the same server. Create a collection with one request, `POST http://localhost:4010/login`, with the body `{"username":"{{username}}","password":"{{password}}"}` and one test: the status must equal the expected status from the current data row, read with `pm.iterationData.get("expectedStatus")` and converted with `Number(...)`. Save this as `data.csv`:
@@ -564,24 +598,29 @@ npx newman run Login.postman_collection.json -d data.csv
 **Done when:** Newman reports 3 iterations and 3 assertions with 0 failed. Then change one `expectedStatus` to a wrong value and confirm the run reports exactly 1 failed assertion.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The token refresh pasted into forty requests">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A collection grows to about forty requests, and each one carries its own copy of the code that refreshes the auth token before sending.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 When the token endpoint changed, someone updated most of the copies but missed a few. The stale ones failed with confusing 401 errors that depended on which requests happened to run first, and the team lost time working out which copy was out of date.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Put shared logic such as token refresh in a collection-level or folder-level pre-request script so it runs before every request from one place. Keep credentials as secret-type variables so they are masked and left out of exports.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

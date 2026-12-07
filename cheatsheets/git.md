@@ -25,8 +25,10 @@ walks through it in more depth.
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Git learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/git/git-learning-path">Learning Path</a>
   <a class="button button--primary" href="/docs/sde-skills/git/git-guide">Complete Guide</a>
+
 </nav>
 
 :::tip How to use this page

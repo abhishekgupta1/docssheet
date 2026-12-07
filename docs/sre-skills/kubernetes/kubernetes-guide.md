@@ -65,37 +65,55 @@ and its practice cluster first, then practise with the
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 260" role="img" aria-labelledby="mm-k8s-title mm-k8s-desc">
+
 <title id="mm-k8s-title">The Kubernetes reconciliation loop</title>
+
 <desc id="mm-k8s-desc">A controller continuously compares the desired state you declare against the actual state of the cluster, and takes action to reconcile any difference.</desc>
+
 <defs>
+
   <marker id="mm-k8s-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="40" y="90" width="200" height="70" rx="10"/>
+
 <text class="mm-node-title" x="140" y="118" text-anchor="middle">Desired State</text>
+
 <text class="mm-node-sub" x="140" y="135" text-anchor="middle">e.g. 3 replicas of v2</text>
 
 <rect class="mm-n5" x="310" y="90" width="200" height="70" rx="10"/>
+
 <text class="mm-node-title" x="410" y="118" text-anchor="middle">Controller</text>
+
 <text class="mm-node-sub" x="410" y="135" text-anchor="middle">compare &amp; reconcile</text>
 
 <rect class="mm-n3" x="580" y="90" width="200" height="70" rx="10"/>
+
 <text class="mm-node-title" x="680" y="118" text-anchor="middle">Actual State</text>
+
 <text class="mm-node-sub" x="680" y="135" text-anchor="middle">what's running now</text>
 
 <path class="mm-arrow" d="M240,125 L308,125" marker-end="url(#mm-k8s-arrow)"/>
+
 <path class="mm-arrow" d="M510,125 L578,125" marker-end="url(#mm-k8s-arrow)"/>
+
 <path class="mm-arrow" d="M680,160 C680,220 410,220 410,162" marker-end="url(#mm-k8s-arrow)"/>
 
 <text class="mm-flow-label" x="545" y="205" text-anchor="middle">continuously observes &amp; reconciles</text>
+
 </svg>
 
 <p class="mental-model__caption">Kubernetes is one loop running forever: a controller reads what you declared, checks it against what's actually running, and pushes the cluster toward the declared state whenever they drift apart — no single command ever "does the deployment," the loop just keeps closing the gap.</p>
+
 </div>
 
 ## 1. What Kubernetes Is and Why It Exists
@@ -795,6 +813,7 @@ top to bottom before going deeper on any single branch:
 
 **Q: Walk me through what happens when you run `kubectl apply` on a
 Deployment manifest.**
+
 A: The API server validates and persists the desired state to etcd. The
 Deployment controller notices the new/changed Deployment and creates or
 updates a ReplicaSet to match the new Pod template; the ReplicaSet
@@ -805,6 +824,7 @@ the containers, reporting status back through the API server the whole way.
 
 **Q: What's the difference between a liveness probe and a readiness probe,
 and what goes wrong if you conflate them?**
+
 A: A failed liveness probe restarts the container; a failed readiness probe
 just removes the Pod from Service endpoints without restarting it. If you
 use the same "deep" health check (one that also pings downstream
@@ -813,6 +833,7 @@ unnecessary restarts of a perfectly healthy process — you want readiness to
 pull it out of rotation, not liveness to kill and restart it repeatedly.
 
 **Q: A Pod is stuck in `Pending`. How do you debug it?**
+
 A: `kubectl describe pod` and read the Events section — it directly states
 why the scheduler can't place it: insufficient CPU/memory across all
 Nodes, an unbound PersistentVolumeClaim with no matching StorageClass/PV, a
@@ -822,6 +843,7 @@ always one of those four.
 
 **Q: Explain requests vs. limits, and why exceeding a CPU limit behaves
 differently from exceeding a memory limit.**
+
 A: Requests are what the scheduler uses to place a Pod — a guarantee of
 available capacity on the chosen Node. Limits are enforced at runtime as a
 hard ceiling. CPU is a compressible resource, so exceeding the CPU limit
@@ -858,6 +880,7 @@ routing rules.
 
 **Q: Why is a container getting OOMKilled even though the Node has plenty
 of free memory?**
+
 A: The kernel enforces the container's own memory **limit**, independent of
 what's free on the Node — cgroups cap the container regardless of Node
 headroom. If usage crosses the configured `limits.memory`, it gets killed
@@ -867,6 +890,7 @@ memory leak, not adding Node capacity.
 
 **Q: `kubectl logs` on a crash-looping Pod shows nothing useful — the app
 looks fine. What are you missing?**
+
 A: The `--previous` flag. Once the kubelet has already restarted the
 container, `kubectl logs` without it shows the *new* process's output,
 which can look perfectly healthy if it hasn't crashed again yet. The
@@ -885,6 +909,7 @@ risk — it's first in line to be killed when a Node runs low on memory.
 
 **Q: Why should you always check `kubectl config current-context` before
 running a destructive command?**
+
 A: A kubeconfig can hold many clusters, and `kubectl` silently targets
 whichever context is currently active — there's no built-in confirmation
 prompt naming the cluster before a `delete` or `apply` runs. Running a
@@ -905,6 +930,7 @@ recreating the Deployment with a consistent selector.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Write a Deployment with two different probes" level="intermediate" stretch="Point the readiness probe at a path that returns an error and watch what happens to the Pods and the Service endpoints.">
 
 Write a `Deployment` for `nginx:1.27` with 3 replicas, a `readinessProbe`, and a `livenessProbe` with an `initialDelaySeconds`. Validate it against your cluster without creating anything:
@@ -916,6 +942,7 @@ kubectl apply --dry-run=client -f deploy.yaml
 **Done when:** the dry run reports `deployment.apps/web created (dry run)`, and you can state what each probe's failure does: readiness removes the Pod from Service endpoints without restarting it, liveness makes the kubelet restart the container.
 
 </Exercises.Task>
+
 <Exercises.Task title="Follow the CrashLoopBackOff walkthrough" level="advanced">
 
 On any local cluster, create a Pod that crashes on purpose, then run the guide's steps in order:
@@ -930,24 +957,29 @@ kubectl logs crashy --previous
 **Done when:** `describe` shows `Last State: Terminated` with `Exit Code: 1`, the restart count keeps rising, `logs --previous` shows `boom`, and you can explain why `--previous` is the step people skip.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The zero-downtime rollout that dropped requests">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team sets `maxUnavailable: 0` and `maxSurge: 1` and assumes rollouts are now zero-downtime. Users still see a burst of errors every time a new version goes out.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The readiness probe only checked that the process was up, and it answered immediately. New Pods joined the Service endpoints before the application could actually serve requests, so the rollout followed its safe strategy while sending real traffic to Pods that were not ready.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 A rolling update is zero-downtime only if the readiness probe is accurate. Make the probe reflect real ability to serve traffic, not just that the process exists.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

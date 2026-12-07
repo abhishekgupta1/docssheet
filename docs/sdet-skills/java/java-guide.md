@@ -64,50 +64,75 @@ first, and look up syntax in the [Quick Reference](/docs/fundamentals/java/java-
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 360" role="img" aria-labelledby="mm-java-title mm-java-desc">
+
 <title id="mm-java-title">From Java source to a running program</title>
+
 <desc id="mm-java-desc">Source code compiles to platform-independent bytecode, which the JVM loads via its classloader, executes through its execution engine, and manages via memory and garbage collection, before running on the host OS and hardware.</desc>
+
 <defs>
+
   <marker id="mm-java-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="305" y="20" width="170" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="47" text-anchor="middle">Source code</text>
+
 <text class="mm-node-sub" x="390" y="63" text-anchor="middle">.java, compiled by javac</text>
+
 <path class="mm-arrow" d="M390,80 L390,106" marker-end="url(#mm-java-arrow)"/>
 
 <rect class="mm-n2" x="305" y="110" width="170" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="137" text-anchor="middle">Bytecode</text>
+
 <text class="mm-node-sub" x="390" y="153" text-anchor="middle">.class files</text>
 
 <path class="mm-arrow" d="M370,170 L155,200" marker-end="url(#mm-java-arrow)"/>
+
 <path class="mm-arrow" d="M390,170 L390,200" marker-end="url(#mm-java-arrow)"/>
+
 <path class="mm-arrow" d="M410,170 L625,200" marker-end="url(#mm-java-arrow)"/>
 
 <rect class="mm-n5" x="60" y="200" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="155" y="230" text-anchor="middle">Classloader</text>
+
 <text class="mm-node-sub" x="155" y="247" text-anchor="middle">loads .class files</text>
 
 <rect class="mm-n4" x="295" y="200" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="390" y="230" text-anchor="middle">Execution engine</text>
+
 <text class="mm-node-sub" x="390" y="247" text-anchor="middle">interprets / JIT-compiles</text>
 
 <rect class="mm-n6" x="530" y="200" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="625" y="230" text-anchor="middle">Memory &amp; GC</text>
+
 <text class="mm-node-sub" x="625" y="247" text-anchor="middle">heap, stack, GC</text>
 
 <path class="mm-arrow" d="M390,270 L390,300" marker-end="url(#mm-java-arrow)"/>
 
 <rect class="mm-n1" x="305" y="300" width="170" height="45" rx="10"/>
+
 <text class="mm-node-title" x="390" y="320" text-anchor="middle">Host OS / hardware</text>
+
 <text class="mm-node-sub" x="390" y="335" text-anchor="middle">write once, run anywhere</text>
+
 </svg>
 
 <p class="mental-model__caption">Java source compiles once to bytecode, and the JVM does the rest: the classloader brings .class files in, the execution engine interprets or JIT-compiles them, and the memory manager handles heap allocation and garbage collection — the same bytecode then runs unmodified on whatever OS and hardware host the JVM.</p>
+
 </div>
 
 ## 1. What Java Is, in Practical Terms
@@ -470,11 +495,13 @@ executor.shutdown();
   — always go through `ExecutorService` for lifecycle management (shutdown,
   queuing, rejection policy).
 - **`CompletableFuture`** composes async pipelines without blocking:
+
   ```java
   CompletableFuture.supplyAsync(() -> fetchUser(id))
       .thenApply(User::getName)
       .thenAccept(System.out::println);
   ```
+
 - **Thread safety tools**: `synchronized` blocks/methods for mutual
   exclusion; `java.util.concurrent.atomic.AtomicInteger` for lock-free
   counters; `ConcurrentHashMap` instead of synchronizing a `HashMap`
@@ -565,6 +592,7 @@ than being framework-specific trivia.
 ## 12. Interview-Ready Q&A
 
 **Q: What's the difference between the JDK, JRE, and JVM?**
+
 A: The JVM is the runtime engine that executes bytecode and manages memory;
 the JRE bundles the JVM with the standard libraries needed to *run* Java
 programs; the JDK adds the compiler (`javac`) and development tools on top
@@ -574,6 +602,7 @@ it's still asked as a fundamentals check.
 
 **Q: Why does `==` sometimes appear to work for comparing two `Integer`
 objects, and why is it wrong to rely on it?**
+
 A: The JVM caches boxed `Integer` values from -128 to 127, so two
 `Integer` variables in that range holding the same value can point to the
 same cached object, making `==` return `true` by coincidence. Outside that
@@ -583,6 +612,7 @@ reference types compares identity, not value.
 
 **Q: Explain checked vs. unchecked exceptions and when you'd choose to
 create a custom one as which.**
+
 A: Checked exceptions (subclassing `Exception`) must be declared with
 `throws` or handled by every caller up the call chain — the compiler
 enforces it, useful for genuinely recoverable conditions like I/O failures.
@@ -602,6 +632,7 @@ destination `List<? super T>`.
 
 **Q: Why can a `HashMap` lookup fail to find an object that looks equal to
 the one you inserted?**
+
 A: Because `equals()` was overridden without also overriding `hashCode()`
 consistently (or vice versa). `HashMap` uses `hashCode()` to locate the
 bucket and `equals()` to confirm the match within that bucket; if two
@@ -610,6 +641,7 @@ bucket and the lookup silently fails to find an entry that's actually there.
 
 **Q: What happens if you modify a `List` while iterating over it with a
 for-each loop?**
+
 A: It throws `ConcurrentModificationException` — the for-each loop uses an
 `Iterator` under the hood, and most collection iterators are fail-fast,
 detecting structural modification via an internal mod-count check. The fix
@@ -619,6 +651,7 @@ separate list and remove them after iterating, or use
 
 **Q: How would parallel test execution in TestNG cause a flaky failure
 that's actually a Java concurrency bug, not a test bug?**
+
 A: If the framework holds shared mutable state in a `static` field — most
 commonly a single static `WebDriver` instance meant to be reused — parallel
 threads running different test methods will read/write that same instance
@@ -628,6 +661,7 @@ isolated instance, not a shared one.
 
 **Q: Streams vs. traditional for-loops — when do you actually prefer
 streams?**
+
 A: Streams read more declaratively for filter/map/reduce-shaped
 transformations of collections and enable easy parallelization
 (`.parallelStream()`) for CPU-bound work on large datasets. For-loops remain
@@ -639,6 +673,7 @@ readability more than it helps.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Reproduce and fix ConcurrentModificationException" level="beginner">
 
 Save this as `Cme.java` and run it with `java Cme.java` (Java 11 or newer):
@@ -664,6 +699,7 @@ It should fail. Fix it using the safe pattern from the guide.
 **Done when:** you first saw a `ConcurrentModificationException`, and the fixed version prints `[checkout, search]`.
 
 </Exercises.Task>
+
 <Exercises.Task title="Summarise test results with streams" level="intermediate" stretch="Call a terminal operation twice on the same stream and read the exception it throws.">
 
 Given this data, use one stream pipeline per output. Print the count of results per status (sorted by key), the average duration of the passing tests, and the name of the slowest test:
@@ -682,24 +718,29 @@ List<Result> results = List.of(
 **Done when:** the program prints `{FAIL=2, PASS=3}`, then `200.0`, then `export`.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The NullPointerException three layers away">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A lookup method returns `null` when a user is not found. Several layers up, a caller assumes a user always comes back and reads a field from it.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The failure surfaced as a `NullPointerException` in a place far from the lookup, so the stack trace pointed at the symptom, not the cause. Engineers spent their time working backwards through the call chain to find where the `null` had come from.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Returning `Optional` forces every caller to decide explicitly what to do when a value is absent, using `orElse`, `orElseThrow`, or `ifPresent`. That moves the failure to the point where the decision belongs, instead of some distant call site.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

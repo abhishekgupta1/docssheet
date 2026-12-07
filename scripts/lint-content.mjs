@@ -92,6 +92,17 @@ function lintPage(file) {
     if (h) headings.push({level: h[1].length, idx: i, lineNo});
   });
 
+  // Block starters glued to the previous text line get swallowed into that
+  // paragraph (Markdown needs a blank line between blocks). This happened
+  // when a batch of files lost every blank line; keep it from coming back.
+  const BLOCK_START = /^(\*\*(In short|Try it):\*\*|<\/?div\b)/;
+  lines.forEach((line, i) => {
+    const prev = lines[i - 1];
+    if (i > 0 && line !== CODE && prev !== CODE && prev.trim() !== '' && BLOCK_START.test(line)) {
+      err(file, 'blank-line', `line ${bodyStart + i + 1}: needs a blank line before "${line.trim().slice(0, 40)}"`);
+    }
+  });
+
   // A heading with no content before the next same-or-higher-level heading
   // (or end of file) is an empty section.
   headings.forEach((h, n) => {

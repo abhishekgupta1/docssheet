@@ -6,36 +6,51 @@ tags: [chaos-engineering, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/chaos-engineering.png
 ---
+
 # Chaos engineering cheatsheet
+
 Learn chaos engineering step by step, from defining "normal" to running team
 game days. Each section has three parts:
+
 - **In short** — the idea in one sentence.
 - **Example** — a snippet, list, or table that shows it.
 - **Try it** — a tiny exercise to check you understood.
+
 Want the longer story behind a topic? The [complete guide](/docs/sre-skills/chaos-engineering/chaos-engineering-guide)
 has worked LitmusChaos and AWS FIS examples and game-day facilitation.
+
 <a class="topic-crosslink" href="/docs/sre-skills/chaos-engineering/chaos-engineering-guide">📖 Full guide: Chaos Engineering →</a>
+
 <LevelBadge level="advanced" />
+
 :::tip How to use this page
 Read **Part 1** in order to learn the basic loop: define normal, break
 something, observe. Use **Part 2** when you plan a real experiment. Part 3
 covers game days. Write the steady-state metric for one of your own services
 as you read.
+
 :::
+
 ## Contents {#contents}
+
 **[Part 1 — Beginner](#part-1)**:
 [What chaos engineering is](#what-is-chaos) ·
 [Steady-state hypothesis](#steady-state) ·
 [Lifecycle](#lifecycle)
+
 **[Part 2 — Core](#part-2)**:
 [Failure injection types](#failure-types) ·
 [Tools](#tools) ·
 [Blast-radius control](#blast-radius) ·
 [Common mistakes](#gotchas)
+
 **[Part 3 — Advanced](#part-3)**:
 [Game days](#game-days)
+
 ## Part 1 — Beginner {#part-1}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 1. What chaos engineering is {#what-is-chaos}
@@ -50,6 +65,7 @@ confirm it holds steady, or you learn something real about how it fails.
 survives.
 
 </div>
+
 <div class="cheat-card">
 
 #### 2. Steady-state hypothesis {#steady-state}
@@ -64,6 +80,7 @@ Without a baseline you cannot tell whether the experiment "failed".
 and the error rate stays under Y", using your own numbers.
 
 </div>
+
 <div class="cheat-card">
 
 #### 3. Lifecycle {#lifecycle}
@@ -80,9 +97,13 @@ Observe → Compare to hypothesis → Fix or scale up blast radius
 other five for one failure.
 
 </div>
+
 </div>
+
 ## Part 2 — Core {#part-2}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 4. Failure injection types {#failure-types}
@@ -99,6 +120,7 @@ other five for one failure.
 steady-state metric you expect to move.
 
 </div>
+
 <div class="cheat-card">
 
 #### 5. Tools {#tools}
@@ -116,6 +138,7 @@ steady-state metric you expect to move.
 **Try it:** choose a tool from the table for your platform and note why.
 
 </div>
+
 <div class="cheat-card">
 
 #### 6. Blast-radius control {#blast-radius}
@@ -130,6 +153,7 @@ abortable.
 **Try it:** for your planned experiment, write the alarm that would stop it.
 
 </div>
+
 <div class="cheat-card">
 
 #### 7. Common mistakes {#gotchas}
@@ -146,9 +170,13 @@ abortable.
 **Try it:** check your planned experiment against each row.
 
 </div>
+
 </div>
+
 ## Part 3 — Advanced {#part-3}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 8. Game days {#game-days}
@@ -161,4 +189,5 @@ controlled failure, not just to test the system.
 **Try it:** list which runbook you would want to exercise first in a game day.
 
 </div>
+
 </div>

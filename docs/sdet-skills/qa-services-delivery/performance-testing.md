@@ -66,7 +66,6 @@ different question.
 | **Scalability** | Load up while adding servers | Does adding capacity add throughput? |
 | **Capacity** | Find max load within SLO | How many users can we serve today? |
 
-
 ---
 
 ## 2. Metrics and SLOs {#metrics}

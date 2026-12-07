@@ -14,6 +14,7 @@ devices, Appium config, and the mobile-specific checklists.
 :::tip How to use this page
 New to mobile testing? Start with the [mobile testing cheat sheet](/cheatsheets/mobile-testing).
 For the ordered plan, see the [mobile learning path](/docs/learning-path/mobile-testing/implementation-roadmap).
+
 :::
 
 ## Quick Navigation
@@ -60,6 +61,7 @@ Playwright emulated-device sizes (from the built-in descriptors):
 ## Checklists {#checklists}
 
 **Mobile-specific:**
+
 ```text
 [ ] Fresh install; update from live store version (data kept); uninstall
 [ ] Interruptions: call, notification, app switch, lock, OS-kill

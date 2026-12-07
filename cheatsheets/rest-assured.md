@@ -28,6 +28,7 @@ The examples use Java. Go through **Part 1** in order. Move to **Part 2** once
 you can send a request and check the status code, and to **Part 3** when you
 are sharing setup across tests or checking response structure. Type the
 examples yourself instead of copying them.
+
 :::
 
 ## Contents {#contents}

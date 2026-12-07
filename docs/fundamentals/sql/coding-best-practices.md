@@ -14,6 +14,7 @@ These habits make queries easier to read, faster, and safe to run against
 real data. They apply to everyone: SDET, SDE, and SRE.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example, where it helps. Examples run on the

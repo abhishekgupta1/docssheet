@@ -45,6 +45,7 @@ Docker running: `docker version` must show a "Server" section.
 [Looking inside](/cheatsheets/docker#inspect)
 
 **Tasks:**
+
 1. Run `nginx` in the background as `m1-web`, publishing it on port 8181.
 2. Fetch the page and find "Welcome to nginx" in it.
 3. Read the container's logs, and list the files in `/usr/share/nginx/html` inside it.
@@ -54,6 +55,7 @@ Docker running: `docker version` must show a "Server" section.
 **Check:** step 4 prints your text; afterwards `docker ps -a --filter name=m1-web -q` prints nothing.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -71,6 +73,7 @@ docker ps -a --filter name=m1-web -q                       # (nothing)
 </details>
 
 **Check yourself:**
+
 - [ ] If you ran `nginx:1.27` again, would your changed page still be there? Why?
 - [ ] What's the difference between `docker stop` and `docker rm`?
 
@@ -83,6 +86,7 @@ docker ps -a --filter name=m1-web -q                       # (nothing)
 [Configuration](/cheatsheets/docker#config)
 
 **Tasks:**
+
 1. Create the [practice app](/cheatsheets/docker#practice-app) (`app.py` and `Dockerfile`).
 2. Build it as `m2-hello:1.0`.
 3. Run it on port 8182 with `APP_NAME=milestone2`.
@@ -92,6 +96,7 @@ docker ps -a --filter name=m1-web -q                       # (nothing)
 on 8183 also shows a hostname — which is the container's id.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -100,14 +105,12 @@ cat > app.py <<'EOF'
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         body = f"Hello from {os.environ.get('APP_NAME', 'docker')}!\n".encode()
         self.send_response(200)
         self.end_headers()
         self.wfile.write(body)
-
 
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
 EOF
@@ -138,6 +141,7 @@ docker rm -f m2-v1 m2-v2 > /dev/null
 when you do it yourself, just edit `app.py` in your editor.
 
 **Check yourself:**
+
 - [ ] Why must the app listen on `0.0.0.0` inside the container?
 - [ ] Which number in `-p 8182:8000` is on your computer?
 
@@ -150,6 +154,7 @@ when you do it yourself, just edit `app.py` in your editor.
 [Cleaning up](/cheatsheets/docker#cleanup)
 
 **Tasks:**
+
 1. Give the app a `requirements.txt` (for example `requests==2.32.3`) and a Dockerfile that installs it.
 2. Order the Dockerfile so that changing `app.py` does **not** reinstall dependencies.
 3. Add a `.dockerignore` so a local `.env` file and a `logs/` folder never reach the image.
@@ -158,6 +163,7 @@ when you do it yourself, just edit `app.py` in your editor.
 `CACHED`, and `docker run --rm <image> ls -a /app` shows no `.env` and no `logs`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -187,6 +193,7 @@ docker rmi -f m3-app > /dev/null
 </details>
 
 **Check yourself:**
+
 - [ ] Why does a change to `app.py` not invalidate the `pip install` layer here?
 - [ ] What else would you add to `.dockerignore` in a real project?
 
@@ -198,6 +205,7 @@ docker rmi -f m3-app > /dev/null
 [Networks](/cheatsheets/docker#networks)
 
 **Tasks:**
+
 1. Create a network `m4-net` and a volume `m4-data`.
 2. Start PostgreSQL 17 on that network with that volume, named `m4-db`.
 3. From a *second* container on the network, connect to it **by name** and create a table with one row.
@@ -207,6 +215,7 @@ docker rmi -f m3-app > /dev/null
 container no longer exists.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -231,6 +240,7 @@ docker rm -f m4-db > /dev/null && docker volume rm m4-data > /dev/null && docker
 </details>
 
 **Check yourself:**
+
 - [ ] Why didn't the second container need `-p`?
 - [ ] What happens to the data if you remove the volume?
 
@@ -242,6 +252,7 @@ docker rm -f m4-db > /dev/null && docker volume rm m4-data > /dev/null && docker
 [Health checks & restarts](/cheatsheets/docker#healthchecks)
 
 **Tasks:**
+
 1. Write a `compose.yaml` with two services: `web` (built from a Dockerfile) and `db` (PostgreSQL 17 with a named volume).
 2. `web` should connect to `db` and report how many tables exist. It must wait until the database is **healthy**, not just started.
 3. Start everything with one command, check the answer, and remove everything (including the volume) with one command.
@@ -250,6 +261,7 @@ docker rm -f m4-db > /dev/null && docker volume rm m4-data > /dev/null && docker
 `docker compose down -v` nothing from the project is left.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -257,7 +269,6 @@ mkdir m5 && cd m5
 cat > app.py <<'EOF'
 import subprocess
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -268,7 +279,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(f"tables: {count}\n".encode())
-
 
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
 EOF
@@ -314,6 +324,7 @@ The solution's app shells out to `psql` to stay dependency-free; a real app
 would use a database driver such as `psycopg`.
 
 **Check yourself:**
+
 - [ ] Why is `condition: service_healthy` better than a plain `depends_on: [db]`?
 - [ ] How does `web` find `db` without an IP address?
 
@@ -328,6 +339,7 @@ would use a database driver such as `psycopg`.
 [Debugging playbook](/cheatsheets/docker#debugging)
 
 **Tasks:**
+
 1. Build the app with a **two-stage** Dockerfile: install dependencies into a virtual environment in the first stage, copy only that environment and the code into the second.
 2. Run as a non-root user, with a `HEALTHCHECK`.
 3. Make the app handle SIGTERM so `docker stop` finishes in under a second.
@@ -338,6 +350,7 @@ would use a database driver such as `psycopg`.
 128 MiB limit.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -348,13 +361,11 @@ import signal
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b"ok\n")
-
 
 signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
@@ -392,6 +403,7 @@ docker rm m6 > /dev/null && docker rmi m6-app > /dev/null
 </details>
 
 **Check yourself:**
+
 - [ ] Why does the final stage not contain `pip`'s download cache or build tools?
 - [ ] What exit code would you see if the app went over 128 MB?
 

@@ -8,9 +8,11 @@ image: /img/mental-model-share.png
 ---
 
 # Python for SDE
+
 ## How the Fundamentals Help You Build Software
 
 **SDE** means **Software Development Engineer**.
+
 An SDE designs, builds, and ships software: services, APIs, libraries, and background jobs.
 
 This guide shows how each Python fundamental helps in real development work.
@@ -91,6 +93,7 @@ time; later, jump to the one you need.
 **Fundamentals used:** classes, dataclasses, type hints, enums, properties, `__post_init__`.
 
 **How it works:**
+
 1. Use a **dataclass** for each kind of thing. Python writes `__init__`, `__repr__`, and `__eq__` for you.
 2. Use **type hints** on every field.
 3. Use an **Enum** for fixed choices (like order status), so wrong values are not possible.
@@ -98,6 +101,7 @@ time; later, jump to the one you need.
 5. Use `frozen=True` when the object must never change.
 
 **Code:**
+
 ```python
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -155,12 +159,14 @@ class Order:
 **Fundamentals used:** environment variables, dicts, type conversion, dataclasses, class methods, custom exceptions.
 
 **How it works:**
+
 1. Read each setting from `os.environ`, with a default when it is safe to have one.
 2. Convert text to the right type (`int`, `bool`).
 3. Put all settings in one **frozen dataclass**, so they cannot be changed by mistake.
 4. Fail at start-up with a clear message if a required setting is missing. It is better to fail early than to fail later during a user request.
 
 **Code:**
+
 ```python
 # app/config.py
 import os
@@ -218,6 +224,7 @@ settings = Settings.from_env()   # the service stops here if config is wrong
 **Fundamentals used:** classes, inheritance, exceptions, `raise ... from`, dicts.
 
 **How it works:**
+
 1. Make one base exception for your app.
 2. Make child exceptions for each kind of problem.
 3. Store the HTTP status on each class.
@@ -225,6 +232,7 @@ settings = Settings.from_env()   # the service stops here if config is wrong
 5. One handler at the edge of the app turns the exception into a response.
 
 **Code:**
+
 ```python
 # app/errors.py
 class AppError(Exception):
@@ -272,6 +280,7 @@ The handler that turns errors into responses is shown in the next use case.
 **Fundamentals used:** functions, decorators, type hints, classes (Pydantic models), exceptions, dicts, dependency injection.
 
 **How it works (with FastAPI):**
+
 1. Each endpoint is a normal **function**.
 2. A **decorator** (`@app.get`, `@app.post`) links the function to a URL and HTTP method.
 3. **Type hints** tell FastAPI how to read and check the request. Bad input is rejected with a `422` before your code runs.
@@ -280,6 +289,7 @@ The handler that turns errors into responses is shown in the next use case.
 6. An exception handler turns your `AppError` into a JSON response.
 
 **Code:**
+
 ```python
 # app/api.py
 from fastapi import FastAPI, Depends, Request
@@ -326,6 +336,7 @@ def read_order(order_id: str, repo: OrderRepository = Depends(get_repository),
 ```
 
 Testing the API:
+
 ```python
 from fastapi.testclient import TestClient
 from app.api import app
@@ -365,6 +376,7 @@ def test_quantity_must_be_positive():
 **Fundamentals used:** classes, abstract base classes, context managers, dicts, exceptions, parameterised queries.
 
 **How it works:**
+
 1. Define an **abstract class** that lists what a repository can do: `get`, `add`, `list`.
 2. Write one real version (SQL) and one simple in-memory version (for tests).
 3. The rest of the app uses only the abstract methods. It does not care which version it gets.
@@ -372,6 +384,7 @@ def test_quantity_must_be_positive():
 5. Always pass values to SQL as **parameters** (`?`), never by joining strings. This stops SQL injection attacks.
 
 **Code:**
+
 ```python
 # app/repository.py
 import sqlite3
@@ -431,6 +444,7 @@ class InMemoryUserRepository(UserRepository):
 ```
 
 **Never do this:**
+
 ```python
 conn.execute(f"SELECT * FROM users WHERE email = '{email}'")   # open to SQL injection
 ```
@@ -448,6 +462,7 @@ conn.execute(f"SELECT * FROM users WHERE email = '{email}'")   # open to SQL inj
 **Fundamentals used:** classes, constructors, protocols, dependency injection.
 
 **How it works:**
+
 1. The service does **not** create its own database or email client.
 2. It receives them in its constructor (`__init__`).
 3. In production, you pass the real ones.
@@ -455,6 +470,7 @@ conn.execute(f"SELECT * FROM users WHERE email = '{email}'")   # open to SQL inj
 5. A `Protocol` documents what methods the fake must have.
 
 **Code:**
+
 ```python
 from typing import Protocol
 
@@ -501,17 +517,20 @@ def test_sign_up_sends_welcome_email():
 **Fundamentals used:** closures, decorators with parameters, loops, exceptions, `time`, `deque`.
 
 **How it works (retry):**
+
 1. A decorator wraps the function.
 2. It calls the function in a **loop**.
 3. On a known temporary error, it waits and tries again. The wait grows each time (**exponential backoff**: 1s, 2s, 4s…).
 4. After the last try, it raises the error.
 
 **How it works (rate limit):**
+
 1. A **closure** keeps a `deque` of the times of recent calls.
 2. Before each call, remove times older than the window.
 3. If the window is full, wait until the oldest call leaves the window.
 
 **Code:**
+
 ```python
 # app/resilience.py
 import functools
@@ -573,6 +592,7 @@ Only retry actions that are safe to repeat (for example, reading data). Repeatin
 **Fundamentals used:** generators, `yield`, file I/O, CSV, lists (batches), functions.
 
 **How it works:**
+
 1. Read the file one row at a time with a **generator**. Only one row is in memory at once.
 2. Clean each row in another generator.
 3. Group rows into **batches** of, for example, 1,000 rows.
@@ -580,6 +600,7 @@ Only retry actions that are safe to repeat (for example, reading data). Repeatin
 5. The steps link together like a pipe. Each step pulls data from the one before it.
 
 **Code:**
+
 ```python
 import csv
 from itertools import islice
@@ -622,6 +643,7 @@ The `:=` sign (the "walrus" operator) saves a value and checks it in the same li
 **Fundamentals used:** `async def`, `await`, `asyncio.gather`, timeouts, exceptions, dicts.
 
 **How it works:**
+
 1. Write each call as an `async` function.
 2. Start all calls together with `asyncio.gather`.
 3. The total wait is about as long as the **slowest** call, not the sum of all calls.
@@ -629,6 +651,7 @@ The `:=` sign (the "walrus" operator) saves a value and checks it in the same li
 5. Use `return_exceptions=True` so one failed call does not break the others. Then give a fallback value for the failed part.
 
 **Code:**
+
 ```python
 import asyncio
 import httpx
@@ -657,6 +680,7 @@ async def load_dashboard(user_id: str) -> dict:
 ```
 
 **When to use which tool:**
+
 - Waiting for network or disk → `async` or threads.
 - Heavy calculation → processes (`ProcessPoolExecutor`).
 
@@ -669,6 +693,7 @@ async def load_dashboard(user_id: str) -> dict:
 **Fundamentals used:** decorators, functions, retry with exceptions, JSON-friendly arguments.
 
 **How it works:**
+
 1. The web request puts a **task** on a **queue** (for example Redis or RabbitMQ) and returns at once.
 2. A separate **worker** program takes tasks from the queue and runs them.
 3. A decorator (`@app.task`) turns a normal function into a task.
@@ -676,6 +701,7 @@ async def load_dashboard(user_id: str) -> dict:
 5. Pass simple values (IDs, strings) to tasks, not full objects. Tasks are sent as JSON.
 
 **Code (Celery):**
+
 ```python
 # app/tasks.py
 from celery import Celery
@@ -709,10 +735,12 @@ Design tasks so that running them twice is safe. This is called **idempotent**. 
 **Fundamentals used:** dicts, decorators, `functools.lru_cache`, time, closures.
 
 **How it works:**
+
 1. For pure functions (same input always gives same output), use `@lru_cache`.
 2. For data that becomes old, store the value **and the time** it was saved. Treat it as missing after a set time (**TTL**, "time to live"). `lru_cache` means "least recently used": when full, it forgets the entry that was used longest ago.
 
 **Code:**
+
 ```python
 import functools
 import time
@@ -753,6 +781,7 @@ def exchange_rate(currency: str) -> float:
 **Fundamentals used:** bytes and strings, the `secrets` and `hashlib` modules, environment variables, functions.
 
 **How it works:**
+
 1. Never store the password itself. Store a **hash**: a one-way scramble that cannot be turned back.
 2. Add a random **salt** for each user, so two equal passwords give different hashes.
 3. Use a slow hash made for passwords (PBKDF2, bcrypt, or argon2). Slow hashing makes guessing expensive for attackers.
@@ -760,6 +789,7 @@ def exchange_rate(currency: str) -> float:
 5. Read secrets from environment variables or a secret manager. Never write them in code or commit them to git.
 
 **Code:**
+
 ```python
 import hashlib
 import os
@@ -782,6 +812,7 @@ reset_token = secrets.token_urlsafe(32)         # safe random token for links
 ```
 
 **Other safety rules for SDEs:**
+
 - Check all input from outside (use Pydantic or your own checks).
 - Use parameters in SQL queries (see [Use Case 6](#6-use-case-store-data-in-a-database-repository-pattern)).
 - Run commands with `subprocess.run([...])` using a list, not `shell=True` with user text.
@@ -798,6 +829,7 @@ reset_token = secrets.token_urlsafe(32)         # safe random token for links
 **Fundamentals used:** modules, packages, `__init__.py`, the main guard, version numbers.
 
 **How it works:**
+
 1. Put your code in a `src/` folder, inside a package folder.
 2. Describe the package in `pyproject.toml`: name, version, dependencies.
 3. Add a `[project.scripts]` entry to create a command-line command (a CLI — command-line interface).
@@ -808,6 +840,7 @@ reset_token = secrets.token_urlsafe(32)         # safe random token for links
 5. Build the package and upload it to PyPI (the Python Package Index — where `pip install` downloads from) or a private index.
 
 **Code:**
+
 ```text
 my-tool/
 ├── pyproject.toml
@@ -881,6 +914,7 @@ twine upload dist/*          # publish
 | Safe release | Blue-green or canary deployment, with smoke tests |
 
 **Code (request ID in every log line):**
+
 ```python
 import contextvars
 import json

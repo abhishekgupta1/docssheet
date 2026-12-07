@@ -16,6 +16,7 @@ scale. Part of the [Role Guides](/docs/role-guides/role-guides-overview).
 Read [Java for SRE](/docs/role-guides/sre/java-for-sre) first. Each section has
 **In short** (the idea), an **Example**, and **Try it** (a small exercise). The
 sections are independent.
+
 :::
 
 ---
@@ -109,6 +110,7 @@ when a breaker stays open.
 :::warning Retries can multiply load
 If each of 3 layers retries 3 times, one failure becomes 27 calls. Retry at one
 layer only, and use a retry budget.
+
 :::
 
 **Try it:** make a fake dependency fail 100% of the time. Watch the breaker open,

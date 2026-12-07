@@ -28,6 +28,7 @@ Go through **Part 1** in order. Move to **Part 2** once you can send a request
 and write a test in the Tests tab, and to **Part 3** when you want to run
 collections in CI or mock an API. Type the examples yourself instead of
 copying them.
+
 :::
 
 ## Contents {#contents}

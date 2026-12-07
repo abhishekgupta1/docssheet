@@ -27,6 +27,7 @@ walks through it in more depth, including distributed testing, metrics, and inte
 Go through **Part 1** in order. Move to **Part 2** once you can build a small
 test plan, and to **Part 3** when you need to run tests in CI or across several
 machines. Type the examples yourself instead of copying them.
+
 :::
 
 ## Contents {#contents}

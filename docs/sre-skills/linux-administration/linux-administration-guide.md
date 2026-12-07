@@ -28,6 +28,7 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 This guide is organised as fifteen numbered sections. Sections 1-5 are the core: the filesystem, permissions, processes, packages, and users with `sudo`. Sections 6-12 cover disks, logs, networking, shell scripting, cron, SSH, and shell configuration. Section 13 covers text-processing tools, section 14 is interview Q&A, and section 15 is a one-line summary. New to Linux? Start with the [Linux Administration cheat sheet](/cheatsheets/linux-administration), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -57,48 +58,73 @@ This guide is organised as fifteen numbered sections. Sections 1-5 are the core:
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 210" role="img" aria-labelledby="mm-linuxfs-title mm-linuxfs-desc">
+
 <title id="mm-linuxfs-title">The Linux filesystem as one rooted tree</title>
+
 <desc id="mm-linuxfs-desc">Everything on a Linux host hangs off a single root directory, with config, logs, live kernel state, temporary files, and user data each in their own conventional branch.</desc>
+
 <defs>
+
   <marker id="mm-linuxfs-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="320" y="14" width="140" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="44" text-anchor="middle">/ (root)</text>
 
 <path class="mm-arrow" d="M340,64 L95,116" marker-end="url(#mm-linuxfs-arrow)"/>
+
 <path class="mm-arrow" d="M365,64 L240,116" marker-end="url(#mm-linuxfs-arrow)"/>
+
 <path class="mm-arrow" d="M390,64 L390,116" marker-end="url(#mm-linuxfs-arrow)"/>
+
 <path class="mm-arrow" d="M415,64 L540,116" marker-end="url(#mm-linuxfs-arrow)"/>
+
 <path class="mm-arrow" d="M440,64 L685,116" marker-end="url(#mm-linuxfs-arrow)"/>
 
 <rect class="mm-n1" x="20" y="120" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="90" y="150" text-anchor="middle">/etc</text>
+
 <text class="mm-node-sub" x="90" y="167" text-anchor="middle">config files</text>
 
 <rect class="mm-n2" x="170" y="120" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="240" y="150" text-anchor="middle">/var</text>
+
 <text class="mm-node-sub" x="240" y="167" text-anchor="middle">logs, spool</text>
 
 <rect class="mm-n3" x="320" y="120" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="390" y="150" text-anchor="middle">/proc</text>
+
 <text class="mm-node-sub" x="390" y="167" text-anchor="middle">live kernel state</text>
 
 <rect class="mm-n4" x="470" y="120" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="540" y="150" text-anchor="middle">/tmp</text>
+
 <text class="mm-node-sub" x="540" y="167" text-anchor="middle">ephemeral</text>
 
 <rect class="mm-n6" x="620" y="120" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="690" y="150" text-anchor="middle">/home</text>
+
 <text class="mm-node-sub" x="690" y="167" text-anchor="middle">user directories</text>
+
 </svg>
 
 <p class="mental-model__caption">There is no drive-letter concept — everything lives under one root, and knowing which conventional branch a thing lives in is most of what it takes to navigate an unfamiliar box fast: config in /etc, logs in /var, live kernel/process data in /proc, throwaway files in /tmp.</p>
+
 </div>
 
 ## 1. The Filesystem Hierarchy
@@ -255,6 +281,7 @@ pgrep -f "worker.py"              # list PIDs matching the full command line
 kill -TERM $(pgrep -f worker.py)  # graceful stop of every match
 ps aux | grep '[n]ginx'           # bracket trick: the pattern no longer matches its own grep process
 ```
+
 The bracketed-character trick (`[n]ginx` instead of `nginx`) works because
 the shell still matches `nginx` in process output, but the literal string
 `grep` is now searching for `[n]ginx`, which doesn't match the `grep
@@ -289,6 +316,7 @@ nice -n 10 ./batch_job.sh     # start a new process at low priority (nice to oth
 renice -n 5 -p 1234            # adjust the priority of an already-running PID
 renice -n -5 -p 1234           # requires root — raises priority above default
 ```
+
 Useful for background/batch work (backups, compression, report generation)
 that shouldn't compete with latency-sensitive services for CPU time.
 
@@ -715,6 +743,7 @@ echo "$PATH"
 which python3      # first match on PATH
 type python3         # like which, but also reports shell builtins/aliases/functions
 ```
+
 A common footgun: two versions of a tool installed in different directories
 — `which` (or `type`) tells you which one actually runs, which matters when
 `python3` behaves differently than expected because a `pyenv`/`venv`
@@ -749,6 +778,7 @@ echo $1     # first positional argument to a script/function
 echo $#     # number of positional arguments
 echo $@     # all positional arguments as separate words
 ```
+
 `$?` in particular is the backbone of shell error handling — check it (or
 better, use `set -e`) immediately after any command whose failure the
 script needs to react to, since it gets overwritten by the very next
@@ -832,6 +862,7 @@ conversion, compression, hashing).
 ## 14. Interview-Ready Q&A
 
 **Q: `SIGTERM` vs. `SIGKILL` — when would you use each?**
+
 A: `SIGTERM` (signal 15, `kill`'s default) asks a process to terminate
 gracefully — it can catch the signal, flush buffers, close connections, and
 exit cleanly. `SIGKILL` (signal 9) is delivered by the kernel directly and
@@ -842,6 +873,7 @@ locks held or data half-written.
 
 **Q: A disk shows 100% full via `df`, but `du -sh /` doesn't add up to
 anywhere near the disk size. What's going on?**
+
 A: Almost always a deleted-but-still-open file — a process holds a file
 descriptor to a file that's been `rm`'d, so the space isn't released until
 the process closes the handle or exits, but `du` (which walks the visible
@@ -859,6 +891,7 @@ to end up "upgrading" to versions that are already out of date.
 
 **Q: Why is `usermod -aG` important, and what happens if you forget the
 `-a`?**
+
 A: `-G` alone *replaces* a user's entire supplementary group list with
 whatever you specify; `-aG` *appends* the new group while preserving
 existing memberships. Forgetting `-a` silently strips a user out of every
@@ -867,6 +900,7 @@ unexpectedly) — a well-known production footgun.
 
 **Q: How does systemd know to restart a crashed service automatically, and
 why does that matter operationally?**
+
 A: The unit file's `[Service]` section sets `Restart=` (e.g., `on-failure`
 or `always`), so systemd — as PID 1, supervising all units — detects the
 process exiting and respawns it according to that policy, often with a
@@ -877,6 +911,7 @@ loose background processes.
 
 **Q: Walk through diagnosing "site is slow" purely from the OS side of a
 Linux host.**
+
 A: Start broad: `top`/`htop` for CPU/memory pressure and which process is
 consuming it, `ss -tulpn` to check if the service is even listening and
 whether connections are piling up, `df -h`/`du` for disk pressure (a full
@@ -888,6 +923,7 @@ application code itself is the bottleneck.
 
 **Q: What's the risk of running services directly as `root` instead of a
 dedicated service account?**
+
 A: If the service is compromised (RCE, deserialization bug, dependency
 vulnerability), an attacker inherits whatever privileges the process was
 running as — root means full host compromise, whereas a scoped service
@@ -898,6 +934,7 @@ and why `sudo` rules should be scoped to specific commands rather than
 
 **Q: Explain what a cron job's output redirection (`>> file 2>&1`) actually
 does, and why omitting it is a common mistake.**
+
 A: `>>` appends stdout to a file; `2>&1` redirects stderr (file descriptor
 2) to wherever stdout (file descriptor 1) is currently going — so both
 streams land in the same log file. Cron itself has no terminal to print to;
@@ -907,6 +944,7 @@ failures go unnoticed for a long time.
 
 **Q: Why is `rm -rf "$dir"/*` still dangerous even though the variable is
 quoted?**
+
 A: Quoting protects against word-splitting on spaces, but it does nothing
 if `$dir` itself is empty or unset — `"$dir"/*` then expands to `/*`,
 recursively deleting from the filesystem root. `set -u` catches a fully
@@ -919,6 +957,7 @@ just `rm -rf`.
 
 **Q: What's the difference between `systemctl enable` and `systemctl
 start`, and what does `--now` do?**
+
 A: `enable` only creates the symlinks that wire a unit into a boot target
 (e.g. `multi-user.target`) — it does not affect whether the service is
 running right now. `start` only affects the current run state — it won't
@@ -929,6 +968,7 @@ standing up a new production service.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Grant a one-off ACL, then remove it" level="intermediate" stretch="Also grant a whole extra group read access with a g: entry, then strip every ACL entry at once with setfacl -b.">
 
 Create a file called `demo.txt`. Using a second user account on your machine (a throwaway test user is fine), grant that user read access **without** changing the file's group:
@@ -943,6 +983,7 @@ getfacl demo.txt
 **Done when:** the first `getfacl` lists an entry for that user with `r--`, and the second no longer lists it.
 
 </Exercises.Task>
+
 <Exercises.Task title="Reproduce the disk full, but du says empty puzzle" level="advanced">
 
 On a scratch machine or VM, create a large file, keep a process holding it open, then delete it:
@@ -958,24 +999,29 @@ Compare `df -h /tmp` with `du -sh /tmp`, then find the culprit with `lsof +L1`. 
 **Done when:** `df` still counts the space while `du` does not, `lsof +L1` lists the deleted file with the process that holds it, and `df` drops once that process exits.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The service that only fails after a reboot">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A service starts fine when restarted by hand, but is down after every reboot. Its own log file is empty, so the first instinct is to keep tailing it.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The failure was recorded one level down. Running `journalctl -u SERVICE -b` showed the unit failing during startup, before the application wrote a single line, and adding `-p err` narrowed it to one message about a missing mount. The cause was an `/etc/fstab` entry with the wrong UUID.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 When the application log is silent, look at what the system recorded about the unit: the journal since boot, filtered by priority, then the mounts that define what exists at startup.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

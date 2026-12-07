@@ -28,6 +28,7 @@ The locator and gesture examples use Python. Go through **Part 1** in order.
 Move to **Part 2** once you can start a session and find an element, and to
 **Part 3** when you are setting up CI. Type the examples yourself instead of
 copying them.
+
 :::
 
 ## Contents {#contents}
