@@ -369,7 +369,7 @@ API testing verifies a service's behavior at its contract boundary (HTTP, GraphQ
 
 **Pytest + Requests** (mature) — the standard Python combination: `pytest` as the test runner/assertion framework, `requests` (or `httpx` for async) as the HTTP client. **Best for**: Python-centric teams; highly flexible, no DSL to learn beyond Python itself.
 
-**Karate** (mature) — a Java-based but effectively no-code/low-code framework using a Gherkin-like syntax purpose-built for API testing, with built-in JSON/XML schema validation, data-driven testing, and even performance testing (via Gatling integration) from the same syntax. **Strengths**: extremely fast to write tests without deep Java knowledge; strong for consumer contract-style JSON assertions. **Best for**: teams wanting BDD-readable API tests without hand-rolling assertions. Docs: https://karatelabs.github.io/karate
+**Karate** (mature) — a Java-based but effectively no-code/low-code framework using a Gherkin-like syntax purpose-built for API testing, with built-in JSON/XML schema validation, data-driven testing, and even performance testing (via Gatling integration) from the same syntax. **Strengths**: extremely fast to write tests without deep Java knowledge; strong for consumer contract-style JSON assertions. **Best for**: teams wanting BDD-readable API tests without hand-rolling assertions. Docs: https://docs.karatelabs.io/
 
 **SoapUI** (mature, legacy-leaning) — GUI-based tool historically strong for SOAP web services testing, also supports REST. **Best for**: organizations still maintaining SOAP-based enterprise services. **Weakness**: dated workflow compared to code-first tools for REST/GraphQL-first stacks.
 

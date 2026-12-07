@@ -48,6 +48,14 @@ export const topics = [
   {id: 'testng', title: 'TestNG', emoji: '🔧', href: '/cheatsheets/testng', category: 'sdet'},
   {id: 'sql', title: 'SQL', emoji: '🗄️', href: '/cheatsheets/sql', category: 'sdet'},
   {id: 'test-automation-tooling-landscape', title: 'Tooling Landscape', emoji: '🗺️', href: '/cheatsheets/test-automation-tooling-landscape', category: 'sdet'},
+  {id: 'manual-testing', title: 'Manual Testing & Test Design', emoji: '📝', href: '/cheatsheets/manual-testing', category: 'sdet'},
+  {id: 'test-automation', title: 'Test Automation', emoji: '🧪', href: '/cheatsheets/test-automation', category: 'sdet'},
+  {id: 'api-testing', title: 'API Testing', emoji: '🔌', href: '/cheatsheets/api-testing', category: 'sdet'},
+  {id: 'mobile-testing', title: 'Mobile Testing', emoji: '📲', href: '/cheatsheets/mobile-testing', category: 'sdet'},
+  {id: 'performance-testing', title: 'Performance Testing', emoji: '🚀', href: '/cheatsheets/performance-testing', category: 'sdet'},
+  {id: 'security-testing', title: 'Security Testing', emoji: '🔒', href: '/cheatsheets/security-testing', category: 'sdet'},
+  {id: 'accessibility-testing', title: 'Accessibility Testing', emoji: '♿', href: '/cheatsheets/accessibility-testing', category: 'sdet'},
+  {id: 'ai-llm-testing', title: 'AI & LLM Testing', emoji: '🧠', href: '/cheatsheets/ai-llm-testing', category: 'sdet'},
 
   // SRE Skills
   {id: 'kubernetes', title: 'Kubernetes', emoji: '☸️', href: '/cheatsheets/kubernetes', category: 'sre'},
