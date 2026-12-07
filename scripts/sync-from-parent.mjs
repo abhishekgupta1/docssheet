@@ -2,13 +2,25 @@
 /**
  * Pull content + shared Learn code from the parent portfolio repo into docssheet.
  *
- *   node scripts/sync-from-parent.mjs [--parent <path>] [--dry-run]
+ *   node scripts/sync-from-parent.mjs [--parent <path>] [--dry-run] [--overwrite]
  *
- * Synced (overwritten from parent):
- *   - every existing docs/**  and cheatsheets/** file, except the two intro.md
- *     landing pages (hand-maintained here) — plus the EXTRA_SHEETS below
- *   - per-page social images referenced by `image:` front matter
+ * docssheet is the source of truth for its content (decision D1,
+ * Plan/content-experience-audit.md). As of Dec 2026 the docssheet copies of
+ * ~105 files are NEWER than the parent's, so a blind overwrite would roll
+ * them back. Therefore:
+ *
+ * Default (import-only): copies files that do NOT exist here yet: the
+ *   EXTRA_SHEETS below, social images referenced by `image:` front matter,
+ *   and any missing shared code. Existing files are never touched.
+ *
+ * --overwrite: also refreshes existing files from the parent:
+ *   - every docs/** and cheatsheets/** file except the two intro.md pages
  *   - shared components, Learn pages, data, utils and the docs-index plugin
+ *   Use only after checking the parent really is newer (--dry-run first).
+ *   Even then these are kept local, never overwritten:
+ *   - any docs/cheatsheets page whose front matter has `sync: local`
+ *   - any path listed in LOCAL_CODE below
+ * Files skipped either way are listed at the end of the run.
  *
  * NOT synced (docssheet-specific, merge by hand): docusaurus.config.js,
  * sidebars*.js, src/data/site.js, src/theme/*, src/css/custom.css,
@@ -25,6 +37,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const OVERWRITE = args.includes('--overwrite');
 const pIdx = args.indexOf('--parent');
 const PARENT = path.resolve(
   pIdx >= 0 ? args[pIdx + 1] : path.join(ROOT, '..', 'abhishekgupta1.github.io'),
@@ -47,13 +60,39 @@ const PAGES = [
 ];
 const DATA = ['skills.js', 'topics.js'];
 
+// Shared code changed in docssheet that must not be overwritten from the
+// parent. Paths relative to the repo root, e.g. 'src/components/KeyTakeaways'
+// (a whole directory) or 'src/pages/library.js'.
+const LOCAL_CODE = [];
+
 const log = (...a) => console.log(...a);
 let copied = 0;
+const keptLocal = [];
+let keptExisting = 0;
+
+/** True if `to` must not be overwritten (see "Kept local" above). */
+function isLocal(to) {
+  const rel = path.relative(ROOT, to);
+  if (LOCAL_CODE.some((p) => rel === p || rel.startsWith(`${p}/`))) return true;
+  if (/^(docs|cheatsheets)\/.*\.mdx?$/.test(rel) && fs.existsSync(to)) {
+    const fm = fs.readFileSync(to, 'utf8').match(/^---\n([\s\S]*?)\n---/);
+    if (fm && /^sync:\s*["']?local["']?\s*$/m.test(fm[1])) return true;
+  }
+  return false;
+}
 
 function copy(from, to) {
   if (!fs.existsSync(from)) return false;
+  if (isLocal(to)) {
+    keptLocal.push(path.relative(ROOT, to));
+    return false;
+  }
   const a = fs.readFileSync(from);
   if (fs.existsSync(to) && a.equals(fs.readFileSync(to))) return false;
+  if (fs.existsSync(to) && !OVERWRITE) {
+    keptExisting++;
+    return false;
+  }
   copied++;
   if (!DRY) {
     fs.mkdirSync(path.dirname(to), {recursive: true});
@@ -191,4 +230,6 @@ if (!DRY) {
   }
 }
 log(`de-linked: ${delinked} links to non-imported pages`);
+if (keptExisting) log(`existing files that differ from the parent, left as-is: ${keptExisting} (pass --overwrite to refresh; --dry-run first)`);
+if (keptLocal.length) log(`kept local (not overwritten): ${keptLocal.length}\n  ${keptLocal.join('\n  ')}`);
 log(`${DRY ? '[dry-run] ' : ''}${copied} files ${DRY ? 'would change' : 'changed'}`);
