@@ -241,7 +241,7 @@ const config = {
           {type: 'docSidebar', docsPluginId: 'cheatsheets', sidebarId: 'cheatsheets', label: 'Cheat Sheets', position: 'left'},
           {
             type: 'dropdown',
-            label: 'Learn',
+            label: 'Explore',
             position: 'left',
             items: [
               {to: '/library', label: 'Library'},
@@ -266,7 +266,7 @@ const config = {
             ],
           },
           {
-            title: 'Learn',
+            title: 'Explore',
             items: [
               {label: 'Library', to: '/library'},
               {label: 'Skill Roadmap', to: '/roadmap'},

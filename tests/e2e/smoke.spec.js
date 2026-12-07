@@ -14,12 +14,12 @@ test.describe('navigation', () => {
     await expect(page.locator('article h1')).toBeVisible();
   });
 
-  test('navbar keeps Docs / Cheat Sheets / Learn', async ({page}) => {
+  test('navbar keeps Docs / Cheat Sheets / Explore', async ({page}) => {
     await page.goto('/docs/intro');
     const nav = page.locator('nav.navbar');
     await expect(nav.getByRole('link', {name: 'Docs', exact: true})).toBeVisible();
     await expect(nav.getByRole('link', {name: 'Cheat Sheets'})).toBeVisible();
-    await expect(nav.getByRole('button', {name: 'Learn'}).or(nav.getByRole('link', {name: 'Learn'}))).toBeVisible();
+    await expect(nav.getByRole('button', {name: 'Explore'}).or(nav.getByRole('link', {name: 'Explore'}))).toBeVisible();
 
     await nav.getByRole('link', {name: 'Cheat Sheets'}).click();
     await expect(page).toHaveURL(/\/cheatsheets/);
