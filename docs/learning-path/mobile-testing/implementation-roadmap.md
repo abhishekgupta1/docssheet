@@ -165,6 +165,6 @@ Quick Reference: [Store readiness](/docs/fundamentals/mobile-testing/mobile-test
 - Mobile app security: [security cheat sheet](/cheatsheets/security-testing) (OWASP MASVS/MASTG).
 - Certification: ISTQB **Mobile Application Testing (CT-MAT)**.
 
-**Good resources:** the [Appium docs](https://appium.io/docs/), the OWASP
+**Good resources:** the [Appium docs](https://appium.io/docs/en/latest/), the OWASP
 **MASTG** (Mobile Application Security Testing Guide), and your device cloud's
 own documentation.
