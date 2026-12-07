@@ -30,6 +30,7 @@ into an SRE interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 This guide is organised as eleven numbered sections. Sections 1-3 are the core: what CI/CD is, pipeline concepts, and deployment strategies. Sections 4-6 are tool-specific (Jenkins, GitLab CI, GitHub Actions), so read only the one you use. Section 7 compares the three tools, and sections 8-9 cover secrets management and common pitfalls. Section 10 is interview Q&A and section 11 is a one-line summary. New to CI/CD? Start with the [CI/CD cheat sheet](/cheatsheets/ci-cd-pipelines), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,51 +60,77 @@ This guide is organised as eleven numbered sections. Sections 1-3 are the core: 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-cicd-title mm-cicd-desc">
+
 <title id="mm-cicd-title">The CI/CD pipeline as one automated chain</title>
+
 <desc id="mm-cicd-desc">A commit flows through build and test, packaging, staging deployment, an optional approval gate, and finally production deployment.</desc>
+
 <defs>
+
   <marker id="mm-cicd-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <text class="mm-flow-label" x="390" y="55" text-anchor="middle">every change runs the same chain</text>
 
 <rect class="mm-n1" x="10" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="65" y="118" text-anchor="middle">Commit</text>
+
 <text class="mm-node-sub" x="65" y="134" text-anchor="middle">push to branch</text>
 
 <rect class="mm-n2" x="140" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="195" y="118" text-anchor="middle">Build &amp; Test</text>
+
 <text class="mm-node-sub" x="195" y="134" text-anchor="middle">CI</text>
 
 <rect class="mm-n3" x="270" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="325" y="118" text-anchor="middle">Package</text>
+
 <text class="mm-node-sub" x="325" y="134" text-anchor="middle">build artifact</text>
 
 <rect class="mm-n4" x="400" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="455" y="118" text-anchor="middle">Deploy Stage</text>
+
 <text class="mm-node-sub" x="455" y="134" text-anchor="middle">automatic</text>
 
 <rect class="mm-n5" x="530" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="585" y="118" text-anchor="middle">Approve</text>
+
 <text class="mm-node-sub" x="585" y="134" text-anchor="middle">manual, optional</text>
 
 <rect class="mm-n6" x="660" y="90" width="110" height="70" rx="10"/>
+
 <text class="mm-node-title" x="715" y="118" text-anchor="middle">Deploy Prod</text>
+
 <text class="mm-node-sub" x="715" y="134" text-anchor="middle">live traffic</text>
 
 <path class="mm-arrow" d="M120,125 L138,125" marker-end="url(#mm-cicd-arrow)"/>
+
 <path class="mm-arrow" d="M250,125 L268,125" marker-end="url(#mm-cicd-arrow)"/>
+
 <path class="mm-arrow" d="M380,125 L398,125" marker-end="url(#mm-cicd-arrow)"/>
+
 <path class="mm-arrow" d="M510,125 L528,125" marker-end="url(#mm-cicd-arrow)"/>
+
 <path class="mm-arrow" d="M640,125 L658,125" marker-end="url(#mm-cicd-arrow)"/>
+
 </svg>
 
 <p class="mental-model__caption">CI, Continuous Delivery, and Continuous Deployment are the same chain measured to different endpoints — CI stops after build and test, Continuous Delivery stops at a release-ready artifact behind a manual gate, and Continuous Deployment removes that gate so the last step to production runs automatically too.</p>
+
 </div>
 
 ## 1. What CI/CD Is, in Practical Terms
@@ -667,6 +694,7 @@ pipeline {
 ```
 
 Trigger from the CLI:
+
 `curl -X POST JENKINS_URL/job/deploy/buildWithParameters --user user:token --data ENVIRONMENT=production --data VERSION=1.4.2`
 
 ### 4.6 Shared libraries
@@ -689,6 +717,7 @@ answer to "don't repeat yourself" across many pipelines.
 ```
 
 `vars/buildAndTest.groovy`:
+
 ```groovy
 def call(Map config = [:]) {
     sh "docker build -t ${config.image}:${env.BUILD_NUMBER} ."
@@ -697,6 +726,7 @@ def call(Map config = [:]) {
 ```
 
 Consuming `Jenkinsfile`:
+
 ```groovy
 @Library('my-shared-lib@main') _
 
@@ -1232,6 +1262,7 @@ steps:
 
 **Q: What's the practical difference between Continuous Delivery and
 Continuous Deployment?**
+
 A: Both guarantee that every passing change is packaged into a
 release-ready artifact automatically. Continuous Delivery keeps a manual
 approval gate before production; Continuous Deployment removes that gate so
@@ -1250,6 +1281,7 @@ metrics/automation to make the go/no-go call.
 
 **Q: In GitLab CI, what's the difference between `rules` and the older
 `only`/`except`?**
+
 A: `only`/`except` are simpler branch/tag/event filters from GitLab CI's
 earlier design; `rules` is the modern replacement that supports richer
 conditionals (`if`, `changes`, `exists`) and can also set `when` (on_success,
@@ -1259,6 +1291,7 @@ considered legacy.
 
 **Q: How do GitHub Actions matrix builds work, and what's a common use for
 them?**
+
 A: `strategy.matrix` defines a set of variable combinations (e.g., multiple
 Python versions × multiple OSes); GitHub Actions runs the job once per
 combination in parallel, each as its own independent job run. It's commonly
@@ -1276,6 +1309,7 @@ run is worthless shortly after.
 **Q: A deploy job in your pipeline needs a human to click approve before it
 touches production. How would you implement that in each of the three
 tools?**
+
 A: Jenkins uses an `input` step (declarative) or a manual-approval plugin
 that pauses the pipeline; GitLab CI sets `when: manual` on the job under
 `rules`, which pauses the pipeline at that job until triggered in the UI;
@@ -1284,6 +1318,7 @@ which blocks the job from starting until someone approves the deployment.
 
 **Q: What's the risk with `pull_request_target` in GitHub Actions, and how do
 teams get burned by it?**
+
 A: Unlike `pull_request`, `pull_request_target` runs with the *base* repo's
 permissions and secrets even for PRs from forks — if the workflow also
 checks out and executes the fork's untrusted code (a common mistake), an
@@ -1294,6 +1329,7 @@ manual approval.
 
 **Q: How would you reduce a 20-minute CI pipeline down significantly without
 just buying bigger runners?**
+
 A: Parallelize independent jobs (split test suites across matrix shards
 instead of running serially), cache dependencies keyed on lockfile hash
 instead of reinstalling every run, use `needs`/DAG-based job graphs instead
@@ -1304,6 +1340,7 @@ in seconds, not after a 15-minute build step.
 
 **Q: What does ArgoCD's `selfHeal: true` actually do, and why does it
 surprise engineers the first time they hit it?**
+
 A: With `selfHeal: true`, ArgoCD continuously reconciles the live cluster
 to match the Git-declared state — if someone runs `kubectl scale ...
 --replicas=50` or otherwise hand-edits a resource directly against the
@@ -1316,6 +1353,7 @@ truth.
 
 **Q: Why pin a Jenkins shared library to a tag (`@Library('my-lib@v2.1.0')`)
 instead of tracking `@main` in production pipelines?**
+
 A: A shared library centralizes pipeline logic reused across many repos, so
 an unreviewed change pushed to its default branch takes effect in every
 consuming pipeline's very next run simultaneously — there's no staged
@@ -1325,6 +1363,7 @@ apply to any shared dependency.
 
 **Q: In GitLab CI, why is it a mistake to use `cache` to pass a build's
 output to the next stage?**
+
 A: Cache is a best-effort performance optimization — it's keyed (often
 per-branch), can be evicted at any time, and a cache miss is treated as
 normal, not an error. Artifacts are the guaranteed mechanism: if the
@@ -1335,6 +1374,7 @@ way that looks unrelated to the actual change.
 
 **Q: What problem do GitLab merge trains solve that per-MR pipelines alone
 don't?**
+
 A: Two MRs can each pass CI independently against the current `main`, but
 still break `main` once both are merged, if their combined changes
 conflict logically (not just textually, so Git itself sees no merge
@@ -1346,6 +1386,7 @@ green MRs together break main" case before it happens instead of after.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Build, stage, then approve to production" level="intermediate" stretch="Make the staging job run a smoke test and stop the pipeline if it fails.">
 
 In a GitHub repository, write a workflow with three jobs: build, deploy to staging, deploy to production. Upload the build output as an **artifact** and download that same artifact in both deploy jobs. Put production behind an `environment` with required reviewers, and give the deploy job `permissions: id-token: write` for OIDC instead of a stored cloud key.
@@ -1353,6 +1394,7 @@ In a GitHub repository, write a workflow with three jobs: build, deploy to stagi
 **Done when:** production waits for a human approval, both deploys use the artifact from the build job rather than rebuilding, and no long-lived cloud access key exists in the repository secrets.
 
 </Exercises.Task>
+
 <Exercises.Task title="Predict a rolling update before you run it" level="advanced">
 
 On a local cluster such as kind, create a Deployment with `replicas: 6`, `maxSurge: 1`, and `maxUnavailable: 0`. Before changing the image, write down the largest number of pods that can exist and the smallest number available during the rollout. Then trigger it and watch:
@@ -1365,24 +1407,29 @@ kubectl get pods -w
 **Done when:** you observed at most 7 pods and never fewer than 6 available, matching your prediction, and you can explain what changes if `maxUnavailable` becomes 1.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The pipeline nobody trusted">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team's pipeline goes red several times a week. The habit is to re-run it, and it usually goes green, so red builds are treated as noise.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 One of those red runs was a real regression, hidden among the flaky failures. It was re-run until it passed, merged, and reached production. By then the pipeline had effectively stopped working as a safety net.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Quarantine and fix flaky tests instead of tolerating them. A pipeline is only useful while a red build means something, and pipeline changes deserve review just like application code.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

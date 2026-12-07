@@ -8,6 +8,7 @@ image: /img/mental-model-share.png
 ---
 
 # Milestones & Mini-Projects
+
 ## Bringing the Syllabus to Life with Practical Work
 
 **In short:** one small, working project for each of the seven core
@@ -31,9 +32,11 @@ milestones. Each project uses exactly the skills from that milestone of the
 **In short:** set up a clean project and build a small, type-hinted settings class that can load JSON.
 
 ### Mini-Project: Configuration Management System
+
 **Goal:** Setup professional Python environment and write type-hinted config handler
 
 #### Project Structure
+
 ```text
 week1_project/
 ├── .venv/                    # Virtual environment
@@ -45,12 +48,12 @@ week1_project/
 ```
 
 #### Implementation (config.py)
+
 ```python
 """Configuration management system with type hints."""
 from typing import Optional, Dict, Any
 from pathlib import Path
 import json
-
 
 class Config:
     """Application configuration handler."""
@@ -86,7 +89,6 @@ class Config:
         """Check if running in production."""
         return not self.debug and self.timeout > 60
 
-
 # Test it
 if __name__ == "__main__":
     config = Config(debug=True, timeout=30)
@@ -96,6 +98,7 @@ if __name__ == "__main__":
 ```
 
 ### Deliverables Checklist
+
 - [ ] Virtual environment created and activated
 - [ ] Project structure setup (.venv, .gitignore, pyproject.toml)
 - [ ] Type-hinted Python class with methods
@@ -104,6 +107,7 @@ if __name__ == "__main__":
 - [ ] Git initialized with first commit
 
 ### Verification Steps
+
 ```bash
 # Setup
 python -m venv .venv
@@ -118,12 +122,13 @@ mypy src/config.py  # Should pass type checking
 ```
 
 ### Watch out for
+
 - Mutable default arguments: never write `def f(items=[])`; use `items=None` and create the list inside
 - Type hints don't enforce types at runtime (tools like mypy needed)
 - `__slots__` (a memory-saving option for classes) isn't needed here — only optimise once you've measured a problem
 
-
 ### Try it
+
 Write `test_config.py` with three pytest tests: `get` returns the default for a missing key, `load_from_json` returns `False` for a missing file, and `is_production()` is `True` for `Config(debug=False, timeout=120)`.
 
 ---
@@ -133,9 +138,11 @@ Write `test_config.py` with three pytest tests: `get` returns the default for a 
 **In short:** turn a JSON API response (a `dict` containing a `list` of `dict`s) into useful answers with comprehensions.
 
 ### Mini-Project: JSON API Response Parser
+
 **Goal:** Master dictionaries, lists, and comprehensions with real data
 
 #### Project Structure
+
 ```text
 week2_project/
 ├── data/
@@ -146,6 +153,7 @@ week2_project/
 ```
 
 #### Sample Data (data/sample_response.json)
+
 ```json
 {
   "users": [
@@ -174,12 +182,12 @@ week2_project/
 ```
 
 #### Implementation (src/parser.py)
+
 ```python
 """Parse and transform API responses."""
 import json
 from pathlib import Path
 from typing import List, Dict, Set
-
 
 class APIResponseParser:
     """Parse JSON API responses."""
@@ -244,7 +252,6 @@ class APIResponseParser:
         )
         return sorted_users[:n]
 
-
 if __name__ == "__main__":
     parser = APIResponseParser("data/sample_response.json")
     
@@ -257,16 +264,15 @@ if __name__ == "__main__":
 ```
 
 #### Test File (test_parser.py)
+
 ```python
 """Test the parser."""
 import pytest
 from src.parser import APIResponseParser
 
-
 @pytest.fixture
 def parser():
     return APIResponseParser("data/sample_response.json")
-
 
 def test_get_user_names(parser):
     names = parser.get_user_names()
@@ -274,30 +280,25 @@ def test_get_user_names(parser):
     assert "Alice" in names
     assert "Bob" in names
 
-
 def test_get_users_by_role(parser):
     by_role = parser.get_users_by_role()
     assert "admin" in by_role
     assert "Alice" in by_role["admin"]
     assert "Bob" not in by_role["admin"]
 
-
 def test_get_admin_emails(parser):
     emails = parser.get_admin_emails()
     assert "alice@example.com" in emails
     assert "bob@example.com" not in emails
 
-
 def test_get_unique_roles(parser):
     roles = parser.get_unique_roles()
     assert roles == {"admin", "user"}
-
 
 def test_get_login_stats(parser):
     stats = parser.get_login_stats()
     assert stats["Alice"] == 45
     assert stats["Bob"] == 12
-
 
 def test_get_top_users(parser):
     top = parser.get_top_users(1)
@@ -305,6 +306,7 @@ def test_get_top_users(parser):
 ```
 
 ### Deliverables Checklist
+
 - [ ] Load and parse JSON file
 - [ ] Extract data using list comprehensions
 - [ ] Create lookup dicts using dict comprehensions
@@ -314,6 +316,7 @@ def test_get_top_users(parser):
 - [ ] Run tests and verify all pass
 
 ### Performance Exercise
+
 ```python
 # Which is faster? Create benchmark
 
@@ -340,8 +343,8 @@ print(f"Loop: {t1:.4f}s, Comprehension: {t2:.4f}s")
 # Result: Comprehension is typically 2-3x faster
 ```
 
-
 ### Try it
+
 Add a `get_users_by_domain()` method that returns a `dict` of email domain → `list` of names, and write a test for it.
 
 ---
@@ -351,22 +354,22 @@ Add a `get_users_by_domain()` method that returns a `dict` of email domain → `
 **In short:** check and sort email addresses using `if` rules, guard clauses, and regex.
 
 ### Mini-Project: Text-Based Email Validator & Classifier
+
 **Goal:** Master conditionals, guard clauses, and error handling
 
 #### Implementation (email_validator.py)
+
 ```python
 """Email validation and classification system."""
 import re
 from typing import Tuple, Optional
 from enum import Enum
 
-
 class EmailType(Enum):
     """Email domain classifications."""
     CORPORATE = "corporate"
     PERSONAL = "personal"
     UNKNOWN = "unknown"
-
 
 class EmailValidator:
     """Validate and classify emails."""
@@ -454,7 +457,6 @@ class EmailValidator:
         
         return results
 
-
 # Test cases
 if __name__ == "__main__":
     test_emails = [
@@ -488,6 +490,7 @@ if __name__ == "__main__":
 ```
 
 #### Test Cases
+
 ```python
 def test_valid_emails():
     assert EmailValidator.validate("alice@example.com")[0] == True
@@ -511,6 +514,7 @@ def test_guard_clauses():
 ```
 
 ### Key Concepts Practiced
+
 - ✓ Guard clauses (early returns)
 - ✓ if/elif/else chains (avoiding deep nesting)
 - ✓ Truthiness checks
@@ -518,8 +522,8 @@ def test_guard_clauses():
 - ✓ Loop control (continue)
 - ✓ List comprehensions in conditionals
 
-
 ### Try it
+
 Add a rule that rejects emails longer than 254 characters, with a test for it. Then add one test case of your own for an edge case the page doesn't cover.
 
 ---
@@ -529,9 +533,11 @@ Add a rule that rejects emails longer than 254 characters, with a test for it. T
 **In short:** build a rate limiter and a retry decorator — functions that wrap other functions.
 
 ### Mini-Project: Rate Limiter & Retry Handler
+
 **Goal:** Master decorators, closures, and functional patterns
 
 #### Implementation (rate_limiter.py)
+
 ```python
 """Rate limiting and retry mechanisms."""
 import time
@@ -539,9 +545,7 @@ from functools import wraps
 from typing import Callable, Any, TypeVar
 from datetime import datetime, timedelta
 
-
 T = TypeVar('T')
-
 
 def rate_limit(max_calls: int, period_seconds: int) -> Callable:
     """
@@ -581,7 +585,6 @@ def rate_limit(max_calls: int, period_seconds: int) -> Callable:
     
     return decorator
 
-
 def retry(max_attempts: int = 3, backoff_factor: float = 2) -> Callable:
     """
     Decorator that retries function on failure.
@@ -618,7 +621,6 @@ def retry(max_attempts: int = 3, backoff_factor: float = 2) -> Callable:
     
     return decorator
 
-
 # Closure-based rate limiter (alternative pattern)
 def create_rate_limiter(max_calls: int, period_seconds: int):
     """
@@ -644,7 +646,6 @@ def create_rate_limiter(max_calls: int, period_seconds: int):
         return True
     
     return is_allowed
-
 
 # Test usage
 if __name__ == "__main__":
@@ -699,6 +700,7 @@ if __name__ == "__main__":
 ```
 
 #### Advanced: Decorator Stacking
+
 ```python
 @retry(max_attempts=3)
 @rate_limit(max_calls=5, period_seconds=60)
@@ -709,8 +711,8 @@ def robust_api_call(endpoint: str):
 # Execution order: rate_limit -> retry -> actual function
 ```
 
-
 ### Try it
+
 Write tests for the retry decorator: one where the function fails twice then succeeds, and one where it always fails. Use `unittest.mock.Mock(side_effect=[...])` and patch `time.sleep` so the tests don't wait.
 
 ---
@@ -720,9 +722,11 @@ Write tests for the retry decorator: one where the function fails twice then suc
 **In short:** model users and admins as classes that share code through inheritance.
 
 ### Mini-Project: User Management System with Inheritance
+
 **Goal:** Master OOP patterns and special methods
 
 #### Implementation (user_system.py)
+
 ```python
 """User management system with OOP."""
 from dataclasses import dataclass, field
@@ -730,14 +734,12 @@ from typing import List, Optional
 from datetime import datetime
 from enum import Enum
 
-
 class UserRole(Enum):
     """User roles in the system."""
     ADMIN = "admin"
     MODERATOR = "moderator"
     USER = "user"
     GUEST = "guest"
-
 
 class User:
     """Base user class."""
@@ -773,7 +775,6 @@ class User:
         """Get user information."""
         return f"{self.username} <{self.email}>"
 
-
 class AdminUser(User):
     """Admin user with special permissions."""
     
@@ -797,7 +798,6 @@ class AdminUser(User):
         parent_info = super().get_info()
         return f"{parent_info} [ADMIN Level {self.admin_level}]"
 
-
 @dataclass
 class ModeratorUser(User):
     """Moderator user (using dataclass)."""
@@ -813,7 +813,6 @@ class ModeratorUser(User):
     
     def get_info(self) -> str:
         return f"{self.username} (Moderator, {self.report_count} reports)"
-
 
 class UserManager:
     """Manage user collection."""
@@ -856,7 +855,6 @@ class UserManager:
             return True
         return False
 
-
 # Test it
 if __name__ == "__main__":
     manager = UserManager()
@@ -886,8 +884,8 @@ if __name__ == "__main__":
     print(f"Set size (should be 3): {len(user_set)}")  # alice and alice2 are same
 ```
 
-
 ### Try it
+
 Add a `Guest` class that can't change anything, and write tests that check each role's permissions.
 
 ---
@@ -897,9 +895,11 @@ Add a `Guest` class that can't change anything, and write tests that check each 
 **In short:** read a large log file line by line with generators, and handle bad lines safely.
 
 ### Mini-Project: Log Parser with Generators
+
 **Goal:** Practice generators, context managers, and exceptions
 
 #### Project Structure
+
 ```text
 week6_project/
 ├── logs/
@@ -911,19 +911,17 @@ week6_project/
 ```
 
 #### Implementation (src/exceptions.py)
+
 ```python
 """Custom exceptions for log parsing."""
-
 
 class LogError(Exception):
     """Base exception for log parsing errors."""
     pass
 
-
 class InvalidLogFormat(LogError):
     """Raised when log line has invalid format."""
     pass
-
 
 class LogFileError(LogError):
     """Raised when log file cannot be read."""
@@ -931,6 +929,7 @@ class LogFileError(LogError):
 ```
 
 #### Implementation (src/log_parser.py)
+
 ```python
 """Parse log files efficiently with generators."""
 import re
@@ -939,7 +938,6 @@ from datetime import datetime
 from typing import Generator, Dict, Optional
 from dataclasses import dataclass
 from .exceptions import InvalidLogFormat, LogFileError
-
 
 @dataclass
 class LogEntry:
@@ -950,7 +948,6 @@ class LogEntry:
     
     def __str__(self) -> str:
         return f"[{self.level}] {self.timestamp}: {self.message}"
-
 
 class LogParser:
     """Parse and process log files."""
@@ -1019,7 +1016,6 @@ class LogParser:
             if log.level == "ERROR" and log.timestamp >= timestamp:
                 yield log
 
-
 class LogManager:
     """Context manager for log file operations."""
     
@@ -1049,7 +1045,6 @@ class LogManager:
         """Find all error logs."""
         return [log for log in self.logs if log.level == "ERROR"]
 
-
 # Usage
 if __name__ == "__main__":
     # Using context manager
@@ -1077,8 +1072,8 @@ if __name__ == "__main__":
     print(f"\nMemory usage: Generators process line-by-line")
 ```
 
-
 ### Try it
+
 Generate a 100,000-line sample log with a short script, run the parser on it, and add a test that malformed lines are skipped rather than crashing the parser.
 
 ---
@@ -1088,9 +1083,11 @@ Generate a 100,000-line sample log with a short script, run the parser on it, an
 **In short:** build a small pipeline that reads CSV/JSON files, cleans the data, and times itself.
 
 ### Mini-Project: Data Processing Pipeline
+
 **Goal:** Practice file I/O, regex, and profiling
 
 #### Implementation
+
 ```python
 """Data processing pipeline for CSV analysis."""
 import csv
@@ -1099,7 +1096,6 @@ from pathlib import Path
 from typing import List, Dict
 import time
 from functools import wraps
-
 
 def timing_decorator(func):
     """Measure function execution time."""
@@ -1111,7 +1107,6 @@ def timing_decorator(func):
         print(f"{func.__name__} took {duration:.4f}s")
         return result
     return wrapper
-
 
 class DataProcessor:
     """Process CSV data with validation."""
@@ -1171,7 +1166,6 @@ class DataProcessor:
         """Save results to file."""
         Path(filepath).write_text(str(results))
 
-
 # Usage
 if __name__ == "__main__":
     # Create sample CSV
@@ -1191,8 +1185,8 @@ Diana,diana@example.com,invalid"""
     print(f"\nResults: {results}")
 ```
 
-
 ### Try it
+
 Time the pipeline on a small and a 10× larger input. Does the time grow 10×? Write down what you found in your project's README.
 
 ---
@@ -1214,7 +1208,9 @@ By completing Milestone 7, you've built 7 mini-projects demonstrating:
 If you did the **Try it** tasks, you'll also have tests for every project and a few timing measurements.
 
 ### Portfolio Checkpoint
+
 At this point, you have:
+
 - ✅ 7 working mini-projects
 - ✅ Professional code organization
 - ✅ Comprehensive test coverage
@@ -1230,6 +1226,7 @@ This is a solid foundation portfolio to show employers or build upon.
 **In short:** each role track ends in one larger project. The role guides contain worked code and a list of practice projects: [SDET](/docs/role-guides/sdet/python-for-sdet#17-practice-projects), [SDE](/docs/role-guides/sde/python-for-sde#17-practice-projects), [SRE](/docs/role-guides/sre/python-for-sre#17-practice-projects).
 
 ### SDET: Test Automation Framework
+
 - Milestone 8: Pytest framework with 50+ tests
 - Milestone 9: Mocking library for test isolation
 - Milestone 10: CI/CD pipeline setup
@@ -1237,6 +1234,7 @@ This is a solid foundation portfolio to show employers or build upon.
 - Milestone 13: Capstone - Full QA automation suite
 
 ### SDE: Backend Service Development
+
 - Milestone 8: Package publishing to PyPI
 - Milestone 9: Async task queue (Celery)
 - Milestone 10: Database ORM integration
@@ -1245,6 +1243,7 @@ This is a solid foundation portfolio to show employers or build upon.
 - Milestone 13: Capstone - Microservice with all patterns
 
 ### SRE: Infrastructure & Monitoring
+
 - Milestone 8: Infrastructure as code (Terraform + Python)
 - Milestone 9: Kubernetes automation
 - Milestone 10: Monitoring stack setup (Prometheus)
@@ -1257,6 +1256,7 @@ This is a solid foundation portfolio to show employers or build upon.
 ## Ways to work through this page {#how-to-use}
 
 ### Option A: Structured Learning (Recommended)
+
 1. Pick your role (SDET, SDE, or SRE)
 2. Start with Milestone 1, complete mini-project
 3. Move to Milestone 2, etc.
@@ -1265,12 +1265,14 @@ This is a solid foundation portfolio to show employers or build upon.
 6. At end, review entire portfolio
 
 ### Option B: Self-Paced
+
 - Spend more time on challenging milestones
 - Extend mini-projects with additional features
 - Research topics deeply
 - Build larger capstone projects earlier
 
 ### Option C: Team Learning
+
 - Share mini-project implementations
 - Code review each other's projects
 - Discuss design decisions
@@ -1283,6 +1285,7 @@ This is a solid foundation portfolio to show employers or build upon.
 Copy this template into a `PROGRESS.md` file in each project folder:
 
 ### Milestone Checklist Template
+
 ```markdown
 # Milestone [N] Progress
 
@@ -1311,6 +1314,7 @@ Copy this template into a `PROGRESS.md` file in each project folder:
 ---
 
 **Next Steps:**
+
 1. Create a new directory for Milestone 1 project
 2. Follow the setup steps
 3. Implement the mini-project

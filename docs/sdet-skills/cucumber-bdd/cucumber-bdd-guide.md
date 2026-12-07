@@ -31,6 +31,7 @@ as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 The sections are numbered and build on each other. Sections 1–4 are the core: what BDD is, Gherkin syntax, feature files and step definitions, and data tables with scenario outlines. Sections 5–7 cover hooks, tags, and Cucumber implementations, section 8 lists anti-patterns, and section 9 is interview practice. New to BDD? Read the [Cucumber and BDD cheat sheet](/cheatsheets/cucumber-bdd) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -61,41 +62,63 @@ The sections are numbered and build on each other. Sections 1–4 are the core: 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 260" role="img" aria-labelledby="mm-cucumber-title mm-cucumber-desc">
+
 <title id="mm-cucumber-title">The BDD loop from conversation to executable spec</title>
+
 <desc id="mm-cucumber-desc">The Three Amigos collaborate to write a Gherkin feature file, step definitions bind that plain text to code, execution produces a pass or fail report, and the results feed back into the next round of collaborative refinement.</desc>
+
 <defs>
+
   <marker id="mm-cucumber-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="30" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="112" y="120" text-anchor="middle">Three Amigos</text>
+
 <text class="mm-node-sub" x="112" y="137" text-anchor="middle">business + dev + QA</text>
+
 <path class="mm-arrow" d="M195,125 L211,125" marker-end="url(#mm-cucumber-arrow)"/>
 
 <rect class="mm-n2" x="215" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="297" y="120" text-anchor="middle">Feature file</text>
+
 <text class="mm-node-sub" x="297" y="137" text-anchor="middle">Gherkin: Given/When/Then</text>
+
 <path class="mm-arrow" d="M380,125 L396,125" marker-end="url(#mm-cucumber-arrow)"/>
 
 <rect class="mm-n4" x="400" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="482" y="120" text-anchor="middle">Step definitions</text>
+
 <text class="mm-node-sub" x="482" y="137" text-anchor="middle">binds text to code</text>
+
 <path class="mm-arrow" d="M565,125 L581,125" marker-end="url(#mm-cucumber-arrow)"/>
 
 <rect class="mm-n1" x="585" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="667" y="120" text-anchor="middle">Test execution</text>
+
 <text class="mm-node-sub" x="667" y="137" text-anchor="middle">pass / fail report</text>
 
 <path class="mm-arrow" d="M667,160 C620,230 160,230 112,160" marker-end="url(#mm-cucumber-arrow)"/>
+
 <text class="mm-flow-label" x="390" y="225" text-anchor="middle">review and refine together</text>
+
 </svg>
 
 <p class="mental-model__caption">BDD starts as a conversation, not code: the Three Amigos agree on behavior in a Gherkin feature file written in Given/When/Then form, step definitions translate that plain English into executable code, and the resulting pass/fail report feeds back into the next round of collaborative refinement, so the feature file stays living documentation instead of a one-time spec.</p>
+
 </div>
 
 ## 1. What BDD Is and the Problem It Solves
@@ -475,6 +498,7 @@ purpose. Declarative steps push the "how" into step definitions/page
 objects and keep the feature file describing "what" and "why."
 
 **Q: How does `Background` differ from a `@Before` hook?**
+
 A: `Background` is Gherkin syntax living inside the feature file — steps
 that run before every `Scenario` in that file, visible to anyone reading the
 spec. A `@Before` hook is code-level setup (driver initialization, test data
@@ -527,6 +551,7 @@ definition's pattern.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Run one Scenario Outline as three scenarios" level="intermediate" stretch="Rewrite this imperative scenario declaratively: open /cart, click the element with id checkout, type 4111 into the field with id card, click the element with id pay, expect the text Thank you.">
 
 Create a Maven project with these test dependencies: `io.cucumber:cucumber-java` and `io.cucumber:cucumber-junit-platform-engine` (7.20.x), `org.junit.platform:junit-platform-suite`, and `org.junit.jupiter:junit-jupiter`. Add the runner class from the guide's setup section, pointing its glue at your own package. Then add this class and feature file (in `src/test/resources/features`):
@@ -561,6 +586,7 @@ Write the step definitions using Cucumber Expressions (`{double}` and `{word}`),
 **Done when:** `mvn test` reports `Tests run: 3` with no failures. Then change one cost in the table to a wrong value and confirm exactly one of the three rows fails while the other two still pass.
 
 </Exercises.Task>
+
 <Exercises.Task title="Scope a hook to a tag and filter the run" level="advanced">
 
 Add a hook that runs only for smoke scenarios, and add these two scenarios to the same feature:
@@ -595,24 +621,29 @@ mvn test -Dcucumber.filter.tags="@smoke and not @wip"
 **Done when:** the first run executes 5 scenarios, prints the hook line 5 times, and reports 1 failure. The filtered run passes, prints the hook line 4 times, and reports the `@wip` scenario as skipped.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The feature file only developers could read">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team's feature files spell out every UI action: navigate to a URL, type into the field with a given id, click the element with another id. The product owner stopped reading them months ago.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 A front-end refactor renamed a handful of element ids, and dozens of scenarios broke even though no behaviour had changed. The same steps were copy-pasted across scenarios, so each rename meant editing the feature files themselves instead of one place in the code.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Write declarative steps that describe intent, such as "a registered user logs in", and keep the mechanics inside step definitions or page objects. The scenarios stay readable to non-programmers and a UI change touches one class instead of every scenario.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

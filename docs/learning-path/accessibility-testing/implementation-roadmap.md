@@ -65,6 +65,7 @@ milestone tasks) → check (answer key) → commit your notes, tests and reports
 **Work on:** [Inspecting two pages](/docs/learning-path/accessibility-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] Name the four POUR principles with one example each.
 - [ ] Why does a `<div>` with `onclick` fail keyboard users?
 - [ ] Which WCAG level do most laws require?
@@ -86,6 +87,7 @@ Quick Reference: [Manual check routine](/docs/fundamentals/accessibility-testing
 **Then read:** [Best Practices](/docs/fundamentals/accessibility-testing/best-practices), sections 1–4.
 
 **Check yourself:**
+
 - [ ] What's the minimum contrast for normal text?
 - [ ] Why isn't a placeholder a label?
 - [ ] How must an error be shown so everyone gets it?
@@ -99,6 +101,7 @@ Quick Reference: [axe tags and rules](/docs/fundamentals/accessibility-testing/a
 **Work on:** [Automated scans](/docs/learning-path/accessibility-testing/milestones-and-mini-projects#milestone-3)
 
 **Check yourself:**
+
 - [ ] What share of your 14 issues did axe find?
 - [ ] What does axe's `incomplete` list mean?
 - [ ] What's the difference between the `wcag2aa` and `best-practice` tags?
@@ -112,6 +115,7 @@ Quick Reference: [Playwright assertions](/docs/fundamentals/accessibility-testin
 **Work on:** [A suite that locks in fixes](/docs/learning-path/accessibility-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] How do you test focus order in code?
 - [ ] What does `toHaveAccessibleDescription` check?
 
@@ -127,6 +131,7 @@ Quick Reference: [Screen-reader commands](/docs/fundamentals/accessibility-testi
 **Work on:** [Listening and resizing](/docs/learning-path/accessibility-testing/milestones-and-mini-projects#milestone-5)
 
 **Check yourself:**
+
 - [ ] How do you jump heading to heading in your screen reader?
 - [ ] What width do you test reflow at, and why that number?
 - [ ] Name three criteria added in WCAG 2.2.
@@ -143,6 +148,7 @@ Quick Reference: [Issue template](/docs/fundamentals/accessibility-testing/acces
 **Then read:** [Best Practices](/docs/fundamentals/accessibility-testing/best-practices), sections 5–10.
 
 **Check yourself:**
+
 - [ ] What makes an issue "blocker" severity?
 - [ ] Why group issues by component?
 - [ ] Why shouldn't an audit report promise legal compliance?

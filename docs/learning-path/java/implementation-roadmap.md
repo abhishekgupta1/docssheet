@@ -76,6 +76,7 @@ git push
 **Build:** [Temperature converter](/docs/learning-path/java/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] What's the difference between `int` and `Integer`?
 - [ ] Why does `7 / 2` give `3`, and how do you get `3.5`?
 - [ ] What does `static` mean on a method?
@@ -89,6 +90,7 @@ Quick Reference: [Sorting](/docs/fundamentals/java/java-quick-reference#sorting)
 **Build:** [Word counter](/docs/learning-path/java/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] When would you pick a `HashSet` over an `ArrayList`?
 - [ ] What does `map.merge(key, 1, Integer::sum)` do when the key is missing?
 - [ ] How do you sort by one field, then another?
@@ -102,6 +104,7 @@ Quick Reference: [Sorting](/docs/fundamentals/java/java-quick-reference#sorting)
 **Build:** [Password validator](/docs/learning-path/java/milestones-and-mini-projects#milestone-3)
 
 **Check yourself:**
+
 - [ ] What's the difference between a checked and an unchecked exception?
 - [ ] Why should you compare strings with `equals`, not `==`?
 - [ ] What does `try`-with-resources do for you?
@@ -114,6 +117,7 @@ Quick Reference: [Sorting](/docs/fundamentals/java/java-quick-reference#sorting)
 **Build:** [Retry helper](/docs/learning-path/java/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] What does the `<T>` in `static <T> T first(List<T> items)` mean?
 - [ ] Name three functional interfaces and what each takes and returns.
 - [ ] Why can't a lambda change a local variable from outside it?
@@ -131,6 +135,7 @@ Quick Reference: [Sorting](/docs/fundamentals/java/java-quick-reference#sorting)
 **Then read:** [Coding Best Practices](/docs/fundamentals/java/coding-best-practices), sections 1–5.
 
 **Check yourself:**
+
 - [ ] When would you use an `interface`, an `abstract class`, and a `record`?
 - [ ] What goes wrong if you override `equals` but not `hashCode`?
 - [ ] Why store money as `long` cents instead of `double`?
@@ -146,6 +151,7 @@ Quick Reference: [Collectors](/docs/fundamentals/java/java-quick-reference#colle
 **Build:** [Log analyzer](/docs/learning-path/java/milestones-and-mini-projects#milestone-6)
 
 **Check yourself:**
+
 - [ ] Why does nothing happen until a stream's last step?
 - [ ] What does `groupingBy` return?
 - [ ] When should a method return `Optional`, and when an empty list?
@@ -162,6 +168,7 @@ Quick Reference: [Collectors](/docs/fundamentals/java/java-quick-reference#colle
 **Build:** [Concurrent health checker](/docs/learning-path/java/milestones-and-mini-projects#milestone-7)
 
 **Check yourself:**
+
 - [ ] What's a race condition, and name two ways to prevent one?
 - [ ] When are virtual threads a good fit, and when aren't they?
 - [ ] How did putting the network call behind an interface make the tests possible?

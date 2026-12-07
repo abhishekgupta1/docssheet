@@ -35,52 +35,73 @@ image: /img/social/incident-management-setup.png
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-imsetup-title mm-imsetup-desc">
+
 <title id="mm-imsetup-title">The five-stage incident lifecycle, looping back into itself</title>
+
 <desc id="mm-imsetup-desc">Detect leads to Triage or Declare, then Mitigate, then Resolve, then Postmortem, whose lessons feed back into how the next incident is detected and triaged.</desc>
+
 <defs>
+
   <marker id="mm-imsetup-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="20" y="140" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="90" y="170" text-anchor="middle">Detect</text>
+
 <text class="mm-node-sub" x="90" y="187" text-anchor="middle">alert fires</text>
 
 <path class="mm-arrow" d="M160,175 L195,175" marker-end="url(#mm-imsetup-arrow)"/>
 
 <rect class="mm-n2" x="195" y="140" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="265" y="170" text-anchor="middle">Triage / Declare</text>
+
 <text class="mm-node-sub" x="265" y="187" text-anchor="middle">severity, IC assigned</text>
 
 <path class="mm-arrow" d="M335,175 L370,175" marker-end="url(#mm-imsetup-arrow)"/>
 
 <rect class="mm-n3" x="370" y="140" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="440" y="170" text-anchor="middle">Mitigate</text>
+
 <text class="mm-node-sub" x="440" y="187" text-anchor="middle">stop the bleeding</text>
 
 <path class="mm-arrow" d="M510,175 L545,175" marker-end="url(#mm-imsetup-arrow)"/>
 
 <rect class="mm-n4" x="545" y="140" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="615" y="170" text-anchor="middle">Resolve</text>
+
 <text class="mm-node-sub" x="615" y="187" text-anchor="middle">confirm normal</text>
 
 <path class="mm-arrow" d="M685,175 L720,175" marker-end="url(#mm-imsetup-arrow)"/>
 
 <rect class="mm-n5" x="620" y="20" width="140" height="70" rx="10"/>
+
 <text class="mm-node-title" x="690" y="50" text-anchor="middle">Postmortem</text>
+
 <text class="mm-node-sub" x="690" y="67" text-anchor="middle">blameless, owned actions</text>
 
 <path class="mm-arrow" d="M720,140 L690,90" marker-end="url(#mm-imsetup-arrow)"/>
 
 <path class="mm-arrow" stroke-dasharray="3,3" d="M620,45 C300,-25 60,45 90,140" marker-end="url(#mm-imsetup-arrow)"/>
+
 <text class="mm-flow-label" x="330" y="30" text-anchor="middle">action items feed the next incident's detection &amp; triage</text>
+
 </svg>
 
 <p class="mental-model__caption">Every incident runs through the same five stages — Detect, Triage/Declare, Mitigate, Resolve, Postmortem — and the postmortem is not the end of the loop but the start of the next one, since its owned action items are what make the next incident easier to detect and triage.</p>
+
 </div>
 
 ## Quick Reference
@@ -105,6 +126,7 @@ image: /img/social/incident-management-setup.png
 Every incident needs a number attached within minutes of declaration — the number drives who gets paged, how loud the alarm is, and how the org communicates externally. Most shops converge on a 4-level scheme (SEV1–SEV4 or P1–P4; same idea, different label).
 
 **SEV1 (Critical)**
+
 - Full outage of a customer-facing service, or
 - Data loss / data corruption in progress or already occurred, or
 - Security breach with active exploitation, or
@@ -112,16 +134,19 @@ Every incident needs a number attached within minutes of declaration — the num
 - Response: page immediately, IC required, exec/stakeholder notification, external status page updated within minutes.
 
 **SEV2 (Major)**
+
 - Significant feature degraded for a large subset of users (elevated error rate, major latency spike), or
 - A dependency is down but a workaround/fallback exists, or
 - SLO burn rate that will exhaust the monthly error budget within hours
 - Response: page primary on-call, IC usually assigned, internal comms mandatory, external status page optional depending on visibility.
 
 **SEV3 (Minor)**
+
 - Limited-scope issue affecting a small user segment, single non-critical feature, or internal tooling
 - Response: ticket + on-call awareness, no dedicated IC required, fixed during business hours unless it's trending worse.
 
 **SEV4 (Low / Cosmetic)**
+
 - Visual bugs, non-blocking errors, one-off anomalies with no user-facing impact
 - Response: backlog item, no paging, no incident channel.
 
@@ -310,6 +335,7 @@ The blameless framing isn't a courtesy — it's a functional requirement: postmo
 A runbook that reads well in a design review and a runbook that's usable at 3am under adrenaline are different documents. What makes the difference:
 
 **Usable at 3am:**
+
 ```markdown
 ## Runbook: payments-api high error rate
 
@@ -338,6 +364,7 @@ If not resolved in 15 min: page @payments-team-lead via PagerDuty service
 **Useless at 3am** (the anti-pattern): a wiki page describing system architecture, a paragraph explaining *why* the service might fail, a diagram of the payment flow, and a vague "investigate logs and take appropriate action" — with no exact commands, no decision tree, no explicit escalation trigger. This forces the on-call engineer to *think* — the one resource in shortest supply during a stressful 3am page.
 
 Design principles:
+
 - **Numbered, sequential steps** — not prose paragraphs. A stressed reader follows a checklist; they don't parse essays.
 - **Exact copy-pasteable commands**, not descriptions of commands ("check the pod status" is worse than the literal `kubectl get pods -n payments`).
 - **Explicit decision points**: "if X, go to step N; if Y, go to step M" — not implied judgment calls.

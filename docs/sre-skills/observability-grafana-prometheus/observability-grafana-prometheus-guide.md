@@ -31,6 +31,7 @@ this doc focuses on Prometheus and Grafana specifically.
 
 :::tip How to use this page
 Sections 1–4 are the core: where metrics fit, how Prometheus works, its data model, and PromQL. Sections 5–8 cover the golden signals, SLOs and error budgets, alerting, and Grafana. Sections 9–12 go deeper into long-term storage, logs, commercial APM and common pitfalls. Section 13 is interview practice and section 14 is a one-line summary. New to Prometheus? Read the [Prometheus & Grafana cheat sheet](/cheatsheets/observability-grafana-prometheus) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,39 +61,59 @@ Sections 1–4 are the core: where metrics fit, how Prometheus works, its data m
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 260" role="img" aria-labelledby="mm-promgraf-title mm-promgraf-desc">
+
 <title id="mm-promgraf-title">How metrics flow from exporters to dashboards and alerts</title>
+
 <desc id="mm-promgraf-desc">Exporters expose metrics that Prometheus scrapes and stores, which then fans out to Alertmanager for alerting and to Grafana for dashboards and queries.</desc>
+
 <defs>
+
   <marker id="mm-promgraf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="20" y="90" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="110" y="118" text-anchor="middle">Exporters</text>
+
 <text class="mm-node-sub" x="110" y="135" text-anchor="middle">/metrics endpoints</text>
 
 <rect class="mm-n5" x="300" y="90" width="200" height="70" rx="10"/>
+
 <text class="mm-node-title" x="400" y="118" text-anchor="middle">Prometheus</text>
+
 <text class="mm-node-sub" x="400" y="135" text-anchor="middle">scrape, store, evaluate</text>
 
 <rect class="mm-n4" x="590" y="20" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="680" y="46" text-anchor="middle">Alertmanager</text>
+
 <text class="mm-node-sub" x="680" y="62" text-anchor="middle">dedupe &amp; route alerts</text>
 
 <rect class="mm-n2" x="590" y="160" width="180" height="60" rx="10"/>
+
 <text class="mm-node-title" x="680" y="186" text-anchor="middle">Grafana</text>
+
 <text class="mm-node-sub" x="680" y="202" text-anchor="middle">dashboards &amp; queries</text>
 
 <path class="mm-arrow" d="M200,125 L298,125" marker-end="url(#mm-promgraf-arrow)"/>
+
 <path class="mm-arrow" d="M500,110 L588,60" marker-end="url(#mm-promgraf-arrow)"/>
+
 <path class="mm-arrow" d="M500,140 L588,180" marker-end="url(#mm-promgraf-arrow)"/>
+
 </svg>
 
 <p class="mental-model__caption">Prometheus sits in the middle of a pull-based pipeline: it scrapes every exporter on its own schedule, stores the result as time series, and that one store is what both Alertmanager evaluates for alerting rules and Grafana queries for every dashboard.</p>
+
 </div>
 
 ## 1. Where This Fits: Metrics in the Observability Stack
@@ -862,6 +883,7 @@ application code.
 
 **Q: Why does Prometheus use a pull model instead of push, and what's the
 trade-off?**
+
 A: Pulling lets Prometheus centrally control scrape cadence and gives a
 built-in liveness signal — a failed scrape (`up == 0`) is itself meaningful,
 whereas in a push system silence is ambiguous between "no traffic" and
@@ -870,6 +892,7 @@ behind NAT/firewalls well, which is why Pushgateway exists as a workaround
 for the batch-job case.
 
 **Q: When would you use `rate()` vs `irate()`?**
+
 A: `rate()` averages over the whole range window and correctly smooths
 noise and counter resets — the right default for alerting and dashboards.
 `irate()` only looks at the last two samples in the window, so it's more
@@ -878,6 +901,7 @@ thresholds; reserve it for ad-hoc exploration of fast-moving counters.
 
 **Q: Why can't you average Summary-type quantiles across instances, but you
 can with Histograms?**
+
 A: A Summary computes its quantiles client-side, per instance, before
 Prometheus ever sees them — those pre-computed numbers are not
 mathematically meaningful to average or merge. A Histogram instead exposes
@@ -895,6 +919,7 @@ you use RED for services and USE for the resources underneath them.
 
 **Q: How does Alertmanager grouping/inhibition reduce alert fatigue during
 an incident?**
+
 A: Grouping batches related firing alerts (e.g., many pods down at once)
 into a single notification instead of one page per series, using
 `group_by`/`group_wait`/`group_interval`. Inhibition suppresses a
@@ -904,6 +929,7 @@ a "critical: route down" page firing for it.
 
 **Q: Why is high cardinality dangerous, and where should high-cardinality
 data go instead?**
+
 A: Every unique label combination creates a new time series that Prometheus
 (or Mimir/Cortex) must store and index; unbounded values like user IDs or
 raw request paths can create millions of series, blowing up memory and query
@@ -913,6 +939,7 @@ via exemplars/trace IDs rather than being a metric label itself.
 
 **Q: What problem do Thanos/Mimir/Cortex solve that vanilla Prometheus
 doesn't?**
+
 A: Vanilla Prometheus's local TSDB has limited retention, no built-in HA, and
 no global query view across multiple Prometheus servers/clusters/regions.
 These systems add an object-storage-backed long-term store plus a global
@@ -922,6 +949,7 @@ distributed system instead of a single binary.
 
 **Q: A dashboard panel using `rate(x[1m])` looks noisy/spiky after we
 switched a job's scrape interval from 15s to 45s. Why?**
+
 A: The rate window is now too short relative to the new scrape interval —
 the rule of thumb is the window should be at least ~4x the scrape interval,
 so 45s scrapes need at least a 3m window, not 1m. With too short a window, a
@@ -931,6 +959,7 @@ single delayed or missed scrape swings the computed rate wildly or produces
 
 **Q: What's an error budget, and why is it more useful than just stating
 the SLO?**
+
 A: The error budget (`1 - SLO`) converts an abstract reliability target into
 a concrete, spendable allowance — a 99.9% SLO over 30 days is 43.2 minutes
 of allowed downtime-equivalent. Stated as a percentage, "99.9%" doesn't tell
@@ -941,6 +970,7 @@ and "keep it stable" be decided by the same number instead of an opinion.
 
 **Q: Why use a multi-window burn-rate alert instead of a single static
 threshold for an SLO-backed error rate?**
+
 A: A static threshold (`error rate > 5%`) fires the same way regardless of
 the SLO and can't tell a brief spike from a sustained leak. A burn-rate
 alert instead asks "at this rate, how fast would we exhaust the error
@@ -972,6 +1002,7 @@ rest of the Prometheus/Grafana stack matter more.
 
 **Q: When does it make sense to pay for Datadog/New Relic instead of
 running Prometheus + Grafana + ELK yourself?**
+
 A: It's a team-size-and-maturity question more than a "which is better"
 question. Datadog/New Relic trade a recurring, volume-scaled bill for
 managed scale, out-of-box instrumentation, and automatic cross-pillar
@@ -984,6 +1015,7 @@ OTel, keeping the backend choice swappable either way.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Query Prometheus about itself" level="intermediate" stretch="Shrink the rate window below four scrape intervals and describe what happens to the graph.">
 
 Run Prometheus locally (for example `docker run -p 9090:9090 prom/prometheus`), open the expression browser, and use Prometheus's own metrics. Write one query for the request rate per handler, and one for the p99 request duration per handler:
@@ -999,6 +1031,7 @@ histogram_quantile(0.99,
 **Done when:** both queries return one series per handler, and you can explain why the second sums `rate()` of the `_bucket` series by `le` before the quantile, instead of using raw bucket counts.
 
 </Exercises.Task>
+
 <Exercises.Task title="Turn a 99.95% SLO into numbers" level="advanced">
 
 A service has a 99.95% availability SLO over 30 days. Write its availability SLI in the guide's PromQL shape, then work out by hand: the error budget in minutes, the budget left after one 9-minute full outage, and how long the budget lasts at a 14.4x burn and at a 3x burn.
@@ -1006,24 +1039,29 @@ A service has a 99.95% availability SLO over 30 days. Write its availability SLI
 **Done when:** you get 21.6 minutes of budget, 12.6 minutes (about 58%) left after the outage, and roughly 2 days at 14.4x (30 divided by 14.4) and 10 days at 3x.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The alert that paged for nothing and missed the leak">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team pages on a static rule: error rate above 5% for five minutes. Deploys keep tripping it at 3am, so the on-call rotation starts ignoring it.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Brief blips during deploys crossed the threshold and paged. Meanwhile a slow 2% error leak never crossed 5%, and quietly consumed the month's error budget over about a week. The static rule treated a short spike and a sustained leak as the same thing, and could not tell either one what the SLO actually allowed.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Alert on burn rate against the SLO, using a long window to confirm the burn is sustained and a short one to confirm it is still happening. That pages on real budget risk and stays quiet for blips.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

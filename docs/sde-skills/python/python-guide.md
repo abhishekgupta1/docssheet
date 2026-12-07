@@ -63,54 +63,85 @@ first, then come back here.
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-python-title mm-python-desc">
+
 <title id="mm-python-title">Python's five pillars, one core language</title>
+
 <desc id="mm-python-desc">One dynamically typed core language fans out into five practical areas covered in this guide: data and types, object-oriented and functional constructs, concurrency, testing and error handling, and ops and DevOps automation scripting.</desc>
+
 <defs>
+
   <marker id="mm-python-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="290" y="16" width="200" height="56" rx="10"/>
+
 <text class="mm-node-title" x="390" y="40" text-anchor="middle">Python Core</text>
+
 <text class="mm-node-sub" x="390" y="56" text-anchor="middle">one language, many jobs</text>
 
 <path class="mm-arrow" d="M330,72 L92,134" marker-end="url(#mm-python-arrow)"/>
+
 <path class="mm-arrow" d="M360,72 L252,134" marker-end="url(#mm-python-arrow)"/>
+
 <path class="mm-arrow" d="M390,72 L395,134" marker-end="url(#mm-python-arrow)"/>
+
 <path class="mm-arrow" d="M420,72 L537,134" marker-end="url(#mm-python-arrow)"/>
+
 <path class="mm-arrow" d="M450,72 L697,134" marker-end="url(#mm-python-arrow)"/>
 
 <rect class="mm-n3" x="20" y="138" width="145" height="66" rx="10"/>
+
 <text class="mm-node-title" x="92" y="166" text-anchor="middle">Data &amp; Types</text>
+
 <text class="mm-node-sub" x="92" y="182" text-anchor="middle">mutable vs</text>
+
 <text class="mm-node-sub" x="92" y="195" text-anchor="middle">immutable</text>
 
 <rect class="mm-n2" x="180" y="138" width="145" height="66" rx="10"/>
+
 <text class="mm-node-title" x="252" y="166" text-anchor="middle">OOP &amp; Functions</text>
+
 <text class="mm-node-sub" x="252" y="182" text-anchor="middle">classes,</text>
+
 <text class="mm-node-sub" x="252" y="195" text-anchor="middle">decorators, gens</text>
 
 <rect class="mm-n4" x="340" y="138" width="110" height="66" rx="10"/>
+
 <text class="mm-node-title" x="395" y="166" text-anchor="middle">Concurrency</text>
+
 <text class="mm-node-sub" x="395" y="182" text-anchor="middle">threads /</text>
+
 <text class="mm-node-sub" x="395" y="195" text-anchor="middle">asyncio, GIL</text>
 
 <rect class="mm-n1" x="465" y="138" width="145" height="66" rx="10"/>
+
 <text class="mm-node-title" x="537" y="166" text-anchor="middle">Errors &amp; Testing</text>
+
 <text class="mm-node-sub" x="537" y="182" text-anchor="middle">exceptions,</text>
+
 <text class="mm-node-sub" x="537" y="195" text-anchor="middle">pytest</text>
 
 <rect class="mm-n6" x="625" y="138" width="145" height="66" rx="10"/>
+
 <text class="mm-node-title" x="697" y="166" text-anchor="middle">Automation</text>
+
 <text class="mm-node-sub" x="697" y="182" text-anchor="middle">subprocess,</text>
+
 <text class="mm-node-sub" x="697" y="195" text-anchor="middle">boto3, SSH</text>
+
 </svg>
 
 <p class="mental-model__caption">Everything in this guide branches from one dynamically typed core language into five areas that show up together in real production code: data and types, object-oriented and functional constructs, concurrency, testing and error handling, and ops automation scripting.</p>
+
 </div>
 
 ## 1. What Python Is, in Practical Terms
@@ -257,6 +288,7 @@ data-holding classes.
 **In short:** functions are values you can pass around; an inner function can remember variables from the function that made it.
 
 ### LEGB scope resolution
+
 When you use a name, Python looks for it in this order and stops at the first match ("LEGB" for short):
 
 1. **Local** — inside the current function
@@ -317,6 +349,7 @@ funcs = [lambda i=i: i for i in range(3)]
 ```
 
 ### Lambda
+
 `add = lambda a, b: a + b` — anonymous, single-expression functions; used
 mainly as short callback arguments (`sorted(items, key=lambda x: x.date)`).
 Avoid multi-line logic in lambdas — use a named `def` instead for readability.
@@ -371,6 +404,7 @@ def flaky_call(): ...
 ```
 
 ### Built-in decorators worth knowing
+
 `@staticmethod`, `@classmethod`, `@property`, `@functools.lru_cache`,
 `@functools.cached_property`, `@dataclass`, `@contextmanager` (from
 `contextlib`, turns a generator into a `with`-usable context manager).
@@ -488,7 +522,6 @@ class Animal:
     @property
     def display_name(self):                 # computed attribute, accessed like a field
         return self.name.title()
-
 
 class Dog(Animal):
     def speak(self):
@@ -950,6 +983,7 @@ pip install -e .            # editable install for local development
 - **String concatenation in a loop** (`s += x`) gets much slower as the text grows (O(n²): double the items, four times the work) — use
   `"".join(list_of_strings)` instead.
 - **`lru_cache`** memoizes pure functions trivially:
+
   ```python
   from functools import lru_cache
 
@@ -957,6 +991,7 @@ pip install -e .            # editable install for local development
   def fib(n):
       return n if n < 2 else fib(n-1) + fib(n-2)
   ```
+
 - For genuinely hot numeric code, drop to **NumPy** (vectorized C loops) or
   consider **Cython**/**Rust extensions** rather than hand-optimizing pure
   Python.
@@ -1394,7 +1429,6 @@ import requests
 
 logger = logging.getLogger("fleet_check")
 
-
 @dataclass
 class HostResult:
     host: str
@@ -1403,7 +1437,6 @@ class HostResult:
     ssh_error: str = ""
     http_error: str = ""
     latency_ms: float = 0.0
-
 
 def check_ssh(host, user, key_path, command, timeout):
     client = paramiko.SSHClient()
@@ -1421,7 +1454,6 @@ def check_ssh(host, user, key_path, command, timeout):
     finally:
         client.close()
 
-
 def check_http(url, timeout):
     start = time.monotonic()
     try:
@@ -1433,13 +1465,11 @@ def check_http(url, timeout):
     except requests.RequestException as e:
         return False, str(e), (time.monotonic() - start) * 1000
 
-
 def check_host(host, args):
     ssh_ok, ssh_err = check_ssh(host, args.ssh_user, args.ssh_key, "systemctl is-active myapp", args.ssh_timeout)
     http_ok, http_err, latency = check_http(f"http://{host}:{args.http_port}/healthz", args.http_timeout)
     return HostResult(host=host, ssh_ok=ssh_ok, http_ok=http_ok,
                        ssh_error=ssh_err, http_error=http_err, latency_ms=round(latency, 1))
-
 
 def run_checks(hosts, args):
     results = []
@@ -1452,7 +1482,6 @@ def run_checks(hosts, args):
             except Exception as e:
                 results.append(HostResult(host=host, ssh_ok=False, http_ok=False, ssh_error=str(e)))
     return results
-
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Check fleet health via SSH + HTTP")
@@ -1490,7 +1519,6 @@ def main(argv=None):
     logger.info("checked %d hosts, %d failures", len(results), len(failures))
     return 1 if failures else 0
 
-
 if __name__ == "__main__":
     sys.exit(main())
 ```
@@ -1521,6 +1549,7 @@ and an unattended pipeline.
 **In short:** short, spoken-style answers to the Python questions interviewers ask most.
 
 **Q: What is the GIL and why does it exist?**
+
 A: The Global Interpreter Lock ensures only one thread executes Python
 bytecode at a time in CPython, simplifying memory management (reference
 counting doesn't need to be thread-safe with fine-grained locks). It means
@@ -1542,6 +1571,7 @@ need random access or to iterate more than once; use lists when you need
 indexing, length, or multiple passes.
 
 **Q: `is` vs `==`?**
+
 A: `==` checks value equality (calls `__eq__`); `is` checks object identity
 (same memory address). Use `is` only for singleton checks (`None`, `True`,
 `False`); use `==` everywhere else. Relying on `is` for small int/string
@@ -1563,6 +1593,7 @@ integrating with blocking libraries that have no async equivalent.
 
 **Q: What's the difference between `@staticmethod`, `@classmethod`, and a
 regular instance method?**
+
 A: An instance method receives `self` (the instance) and can access/mutate
 instance state. A `@classmethod` receives `cls` (the class) instead —
 commonly used for alternate constructors that need to know the actual class
@@ -1579,6 +1610,7 @@ that turn out not to be fully independent.
 
 **Q: Why is `subprocess.run(cmd, shell=True)` dangerous with untrusted input,
 and what should you do instead?**
+
 A: With `shell=True`, the string is handed to a real shell, so any shell
 metacharacters in the input (`; rm -rf /`, backticks, `|`, `&&`) are
 interpreted, not treated as literal argument text — classic command
@@ -1597,6 +1629,7 @@ handleable failure the retry/backoff logic can act on.
 
 **Q: What does "idempotent" mean for an automation script, and why does it
 matter?**
+
 A: An operation is idempotent if running it once has the same end effect as
 running it multiple times — safe to retry, safe to double-run. It matters
 because unattended automation *will* eventually run twice: cron overlap, a
@@ -1610,13 +1643,13 @@ key rather than an appending `POST`).
 ---
 
 <Exercises>
+
 <Exercises.Task title="Write a retry decorator that keeps the function's identity" level="intermediate">
 
 Implement `retry(times=3)` so it calls the wrapped function up to `times` times and re-raises the last error if every attempt fails. Use `functools.wraps`. Then run this harness against it:
 
 ```python
 calls = {"flaky": 0, "broken": 0}
-
 
 @retry(times=3)
 def flaky():
@@ -1626,12 +1659,10 @@ def flaky():
         raise ConnectionError("try again")
     return "ok"
 
-
 @retry(times=3)
 def broken():
     calls["broken"] += 1
     raise ValueError("always fails")
-
 
 print(flaky(), calls["flaky"], flaky.__name__, flaky.__doc__)
 try:
@@ -1643,6 +1674,7 @@ except ValueError as error:
 **Done when:** it prints `ok 3 flaky Fails twice, then works.` and then `raised: always fails after 3 attempts`. The function name and docstring survive, which is what `functools.wraps` is for.
 
 </Exercises.Task>
+
 <Exercises.Task title="Measure the GIL: threads versus processes" level="advanced" stretch="Replace the CPU-bound loop with time.sleep(1) and compare threads again.">
 
 Run this on a multi-core machine. It does the same CPU-bound work sequentially, in four threads, and in four processes:
@@ -1653,26 +1685,21 @@ import time
 from multiprocessing import Pool
 from threading import Thread
 
-
 def count_down(n):
     while n > 0:
         n -= 1
 
-
 N = 20_000_000
 JOBS = 4
-
 
 def timed(label, fn):
     start = time.perf_counter()
     fn()
     print(f"{label:<14} {time.perf_counter() - start:.2f}s")
 
-
 def sequential():
     for _ in range(JOBS):
         count_down(N)
-
 
 def threaded():
     threads = [Thread(target=count_down, args=(N,)) for _ in range(JOBS)]
@@ -1681,11 +1708,9 @@ def threaded():
     for t in threads:
         t.join()
 
-
 def processes():
     with Pool(processes=JOBS) as pool:
         pool.map(count_down, [N] * JOBS)
-
 
 if __name__ == "__main__":
     print("cpu cores:", os.cpu_count())
@@ -1697,24 +1722,29 @@ if __name__ == "__main__":
 **Done when:** the four threads take about as long as the sequential run (on my 12-core machine roughly 1.7 seconds each), while the four processes finish clearly faster (about 0.6 to 0.75 seconds), and you can explain that difference using the GIL and say which tool you would choose for I/O-bound work instead.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The default config that changed for every tenant">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A service keeps a default settings dictionary that includes a list of enabled features. For each new customer it makes a copy and then adds that customer's extra features to the list.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The copy was made with `copy.copy`, which only copies the top level, so every customer's settings still shared the same inner list. Adding a feature for one customer quietly added it for all of them, and the bug only showed up when someone noticed a feature they had never enabled.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 A shallow copy shares nested objects. Use `copy.deepcopy` when nested data must be independent, or build fresh structures for each customer, and write a test that mutates one copy and checks the others.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

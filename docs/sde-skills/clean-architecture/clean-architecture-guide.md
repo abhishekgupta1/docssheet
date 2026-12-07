@@ -31,6 +31,7 @@ top-to-bottom.
 
 :::tip How to use this page
 The sections are numbered and build on each other. Sections 1–4 are the core ideas: the Dependency Rule, the four layers, dependency inversion, and the Hexagonal and Onion equivalence. Sections 5–7 are worked Python and Go examples and ways to enforce the boundary. Sections 8–10 cover DDD-lite, common mistakes, and why this matters, and section 11 is interview practice. New to this? Read the [Clean Architecture cheat sheet](/cheatsheets/clean-architecture) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,45 +61,67 @@ The sections are numbered and build on each other. Sections 1–4 are the core i
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 320" role="img" aria-labelledby="mm-ca-title mm-ca-desc">
+
 <title id="mm-ca-title">The four concentric layers of Clean Architecture</title>
+
 <desc id="mm-ca-desc">Four nested rings from innermost to outermost: Entities, Use Cases, Interface Adapters, and Frameworks and Drivers. Dependencies only point inward, from an outer ring toward the ring it wraps.</desc>
 
 <circle class="mm-n1" cx="170" cy="160" r="130"/>
+
 <circle class="mm-n4" cx="170" cy="160" r="98"/>
+
 <circle class="mm-n2" cx="170" cy="160" r="66"/>
+
 <circle class="mm-n3" cx="170" cy="160" r="34"/>
 
 <text class="mm-ring-label" x="170" y="182" text-anchor="middle">Entities</text>
+
 <text class="mm-ring-label" x="170" y="214" text-anchor="middle">Use Cases</text>
+
 <text class="mm-ring-label" x="170" y="246" text-anchor="middle">Adapters</text>
+
 <text class="mm-ring-label" x="170" y="278" text-anchor="middle">Frameworks</text>
 
 <line class="mm-arrow" stroke-dasharray="3,3" x1="300" y1="160" x2="430" y2="37"/>
+
 <line class="mm-arrow" stroke-dasharray="3,3" x1="268" y1="160" x2="430" y2="95"/>
+
 <line class="mm-arrow" stroke-dasharray="3,3" x1="236" y1="160" x2="430" y2="153"/>
+
 <line class="mm-arrow" stroke-dasharray="3,3" x1="204" y1="160" x2="430" y2="211"/>
 
 <rect class="mm-n1" x="430" y="30" width="14" height="14" rx="3"/>
+
 <text class="mm-node-title" x="452" y="41" text-anchor="start">Frameworks &amp; Drivers</text>
+
 <text class="mm-node-sub" x="452" y="56" text-anchor="start">web, DB, UI — outermost, most volatile</text>
 
 <rect class="mm-n4" x="430" y="88" width="14" height="14" rx="3"/>
+
 <text class="mm-node-title" x="452" y="99" text-anchor="start">Interface Adapters</text>
+
 <text class="mm-node-sub" x="452" y="114" text-anchor="start">controllers, presenters, gateways</text>
 
 <rect class="mm-n2" x="430" y="146" width="14" height="14" rx="3"/>
+
 <text class="mm-node-title" x="452" y="157" text-anchor="start">Use Cases</text>
+
 <text class="mm-node-sub" x="452" y="172" text-anchor="start">application-specific business rules</text>
 
 <rect class="mm-n3" x="430" y="204" width="14" height="14" rx="3"/>
+
 <text class="mm-node-title" x="452" y="215" text-anchor="start">Entities</text>
+
 <text class="mm-node-sub" x="452" y="230" text-anchor="start">core domain rules — innermost, most stable</text>
+
 </svg>
 
 <p class="mental-model__caption">Draw it as rings, not layers: the Dependency Rule says source code can only point inward, from an outer ring toward the ring it wraps — Frameworks may depend on Adapters, Adapters on Use Cases, Use Cases on Entities, but never the reverse. Entities never import a database driver; a database adapter always imports the port an inner layer defined.</p>
+
 </div>
 
 ## 1. What Clean Architecture Is, in Practical Terms
@@ -267,25 +290,20 @@ from decimal import Decimal
 from enum import Enum
 from uuid import UUID, uuid4
 
-
 class OrderStatus(Enum):
     PENDING = "pending"
     PAID = "paid"
     SHIPPED = "shipped"
     CANCELLED = "cancelled"
 
-
 class DomainError(Exception):
     """Base class for business-rule violations. Not an HTTP error, not a DB error."""
-
 
 class InsufficientStockError(DomainError):
     pass
 
-
 class InvalidOrderStateError(DomainError):
     pass
-
 
 @dataclass
 class OrderLine:
@@ -302,7 +320,6 @@ class OrderLine:
     @property
     def subtotal(self) -> Decimal:
         return self.unit_price * self.quantity
-
 
 @dataclass
 class Order:
@@ -349,7 +366,6 @@ from uuid import UUID
 
 from domain.entities import Order
 
-
 class OrderRepository(ABC):
     """Port. The use case only ever talks to THIS interface."""
 
@@ -358,7 +374,6 @@ class OrderRepository(ABC):
 
     @abstractmethod
     def save(self, order: Order) -> None: ...
-
 
 class InventoryChecker(ABC):
     """Second port — demonstrates a use case can depend on multiple ports."""
@@ -381,18 +396,15 @@ from uuid import UUID
 from domain.entities import InsufficientStockError, Order, OrderLine
 from domain.ports import InventoryChecker, OrderRepository
 
-
 @dataclass
 class PlaceOrderRequest:
     customer_id: UUID
     items: list[tuple[str, int, Decimal]]  # (sku, qty, unit_price)
 
-
 @dataclass
 class PlaceOrderResponse:
     order_id: UUID
     total: Decimal
-
 
 class PlaceOrderUseCase:
     def __init__(self, orders: OrderRepository, inventory: InventoryChecker):
@@ -431,7 +443,6 @@ import psycopg2.extras
 
 from domain.entities import Order, OrderLine, OrderStatus
 from domain.ports import OrderRepository
-
 
 class PostgresOrderRepository(OrderRepository):
     def __init__(self, conn: psycopg2.extensions.connection):
@@ -485,7 +496,6 @@ from uuid import UUID
 from domain.entities import Order
 from domain.ports import InventoryChecker, OrderRepository
 
-
 class InMemoryOrderRepository(OrderRepository):
     def __init__(self) -> None:
         self._store: dict[UUID, Order] = {}
@@ -495,7 +505,6 @@ class InMemoryOrderRepository(OrderRepository):
 
     def save(self, order: Order) -> None:
         self._store[order.id] = order
-
 
 class FakeInventoryChecker(InventoryChecker):
     def __init__(self, stock: dict[str, int]):
@@ -518,7 +527,6 @@ from application.place_order import PlaceOrderRequest, PlaceOrderUseCase
 from domain.entities import InsufficientStockError
 from tests.fakes import FakeInventoryChecker, InMemoryOrderRepository
 
-
 def test_place_order_succeeds_with_stock():
     orders = InMemoryOrderRepository()
     inventory = FakeInventoryChecker(stock={"WIDGET-1": 10})
@@ -533,7 +541,6 @@ def test_place_order_succeeds_with_stock():
 
     assert response.total == Decimal("19.98")
     assert orders.get(response.order_id) is not None
-
 
 def test_place_order_fails_without_stock():
     orders = InMemoryOrderRepository()
@@ -840,6 +847,7 @@ there" reintroduces the exact coupling the pattern exists to prevent.
 ## 11. Interview-Ready Q&A
 
 **Q: What is the Dependency Rule, in one sentence?**
+
 A: Source code dependencies can only point inward — an inner layer (domain,
 use cases) must never import, reference, or know the name of anything
 declared in an outer layer (interface adapters, frameworks/drivers),
@@ -847,6 +855,7 @@ including data formats like ORM decorators or JSON tags.
 
 **Q: How does Dependency Inversion make the Dependency Rule enforceable
 when the use case genuinely needs to talk to a database?**
+
 A: The use case defines an abstract port (e.g., an `OrderRepository`
 interface) that it depends on; the concrete adapter (e.g.,
 `PostgresOrderRepository`), living in the outer ring, implements that
@@ -870,6 +879,7 @@ depends on the port interface, not a concrete implementation.
 
 **Q: Why is a `Controller → Service → Repository` stack not automatically
 "Clean Architecture"?**
+
 A: Layering alone says nothing about dependency direction. If the "service"
 layer imports ORM models, catches database-specific exceptions, or takes
 framework request objects as parameters, the dependency arrow points
@@ -878,6 +888,7 @@ layered architecture, not a Clean one, regardless of what the folders are
 named.
 
 **Q: When would you avoid applying Clean Architecture?**
+
 A: On small, low-complexity CRUD apps — a handful of endpoints over a
 couple of tables with no meaningful business rules gets no benefit from
 four layers, a port per repository, and a composition root; it only adds
@@ -905,6 +916,7 @@ a wiki page doesn't survive the first few sprints.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Test a use case through a port, then add a rule" level="intermediate" stretch="Write a second adapter that stores orders in a JSON file and run the same tests against it.">
 
 Create this small package (`shop/__init__.py` is an empty file). The domain owns the rule, the use case owns the port, and the adapter satisfies it.
@@ -914,10 +926,8 @@ Create this small package (`shop/__init__.py` is an empty file). The domain owns
 ```python
 from dataclasses import dataclass
 
-
 class NotPaidError(Exception):
     pass
-
 
 @dataclass
 class Order:
@@ -938,7 +948,6 @@ from abc import ABC, abstractmethod
 
 from shop.domain import Order
 
-
 class OrderRepository(ABC):
     """The port: owned by the inner layer, implemented by an outer one."""
 
@@ -947,7 +956,6 @@ class OrderRepository(ABC):
 
     @abstractmethod
     def save(self, order: Order) -> None: ...
-
 
 class ShipOrder:
     def __init__(self, orders: OrderRepository):
@@ -965,7 +973,6 @@ class ShipOrder:
 ```python
 from shop.domain import Order
 from shop.usecases import OrderRepository
-
 
 class InMemoryOrderRepository(OrderRepository):
     def __init__(self):
@@ -987,7 +994,6 @@ from shop.domain import NotPaidError, Order
 from shop.infrastructure import InMemoryOrderRepository
 from shop.usecases import ShipOrder
 
-
 class ShipOrderTest(unittest.TestCase):
     def setUp(self):
         self.repo = InMemoryOrderRepository()
@@ -1005,7 +1011,6 @@ class ShipOrderTest(unittest.TestCase):
             self.use_case.execute("B2")
         self.assertEqual(self.repo.get("B2").status, "new")
 
-
 if __name__ == "__main__":
     unittest.main()
 ```
@@ -1015,6 +1020,7 @@ Run `python3 -m unittest test_ship`. Then add a new business rule, that an order
 **Done when:** the two original tests pass with no database anywhere, and the new rule passes with changes only in `shop/domain.py` and the test file, leaving the use case and the adapter untouched.
 
 </Exercises.Task>
+
 <Exercises.Task title="Make the Dependency Rule fail the build" level="advanced">
 
 Run `pip install import-linter`, and save this as `.importlinter` in the project root:
@@ -1038,24 +1044,29 @@ Run `lint-imports`. Then add a forbidden import at the top of `shop/domain.py`, 
 **Done when:** the first run reports the contract as `KEPT` and exits `0`, and the second reports it as `BROKEN` and exits non-zero, naming `shop.domain -> shop.infrastructure` and the line number. That non-zero exit is what lets CI reject the import instead of a reviewer having to notice it.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The business rule that needed a database to test">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team's order rules live in a service class that imports the ORM model directly and catches the database library's own errors. Each test of a rule needs a running database.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The tests were slow and awkward, so people wrote fewer of them, and a rule change shipped without one. Later, moving to a different data store meant touching business logic that had nothing to do with storage, because the domain objects were the database rows.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Keep a plain domain object and define the storage as a port owned by the use case, with the ORM mapping inside an adapter. The rules then test in milliseconds against an in-memory fake, and the store becomes a swappable detail.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

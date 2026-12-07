@@ -8,9 +8,11 @@ image: /img/mental-model-share.png
 ---
 
 # Python for SRE
+
 ## How the Fundamentals Help You Keep Systems Reliable
 
 **SRE** means **Site Reliability Engineer**.
+
 An SRE keeps production systems running, fast, and safe. An SRE automates manual work, watches systems, responds to incidents, and makes releases safer.
 
 This guide shows how each Python fundamental helps in real SRE work.
@@ -90,6 +92,7 @@ those on a local cluster (such as `kind` or `minikube`), never production.
 **Fundamentals used:** `argparse`, functions, the main guard, exit codes, logging, exceptions.
 
 **How it works:**
+
 1. Read options with `argparse`. The tool gets a `--help` page for free.
 2. Add a `--dry-run` option. It shows what the tool **would** do without changing anything.
 3. Put the logic in functions. Keep `main()` short.
@@ -98,6 +101,7 @@ those on a local cluster (such as `kind` or `minikube`), never production.
 6. Catch expected errors and show a short message. Do not show a long error trace to the user for known problems.
 
 **Code:**
+
 ```python
 #!/usr/bin/env python3
 """Restart a service on a list of hosts."""
@@ -155,6 +159,7 @@ echo $?     # shows the exit code: 0 means success
 **Fundamentals used:** generators, file I/O, regex with named groups, `Counter`, `heapq`, dataclasses.
 
 **How it works:**
+
 1. Read the file **one line at a time** with a generator. Memory use stays small, even for huge files.
 2. Use a compiled **regex** with named groups to pull out fields.
 3. Skip lines that do not match.
@@ -163,6 +168,7 @@ echo $?     # shows the exit code: 0 means success
 6. Support `.gz` files, because old logs are often compressed.
 
 **Code:**
+
 ```python
 import gzip
 import heapq
@@ -238,6 +244,7 @@ def summarise(path: Path) -> dict:
 **Fundamentals used:** functions, exceptions, dataclasses, `ThreadPoolExecutor`, `as_completed`, sorting.
 
 **How it works:**
+
 1. Write one function that checks **one** host. It never raises; it returns a result object with `ok` True or False.
 2. Use a **thread pool** to run many checks at the same time. Health checks spend most of their time waiting for the network, so threads are a good fit.
 3. Always set a **timeout** on network calls. Without one, a stuck server can block the script forever.
@@ -245,6 +252,7 @@ def summarise(path: Path) -> dict:
 5. Print a summary and return a non-zero exit code if any host failed.
 
 **Code:**
+
 ```python
 import sys
 import time
@@ -300,6 +308,7 @@ if __name__ == "__main__":
 **Fundamentals used:** `subprocess`, lists, exceptions, dataclasses, `shlex`.
 
 **How it works:**
+
 1. Use `subprocess.run` and pass the command as a **list** of words, not one string.
 2. Do not use `shell=True` with any text that comes from users or files. It can let someone run any command (command injection).
 3. Use `capture_output=True, text=True` to get the output as text.
@@ -307,6 +316,7 @@ if __name__ == "__main__":
 5. Use `check=True` to raise an error if the command fails, or check `returncode` yourself.
 
 **Code:**
+
 ```python
 import shlex
 import subprocess
@@ -333,6 +343,7 @@ if result.code != 0:
 ```
 
 **Unsafe vs safe:**
+
 ```python
 service = user_input
 subprocess.run(f"systemctl restart {service}", shell=True)      # unsafe
@@ -348,6 +359,7 @@ subprocess.run(["systemctl", "restart", service], check=True)   # safe
 **Fundamentals used:** `shutil`, maths (percent), dicts, conditions, JSON, file I/O (state file), environment variables.
 
 **How it works:**
+
 1. Get disk usage with `shutil.disk_usage`.
 2. Compare the percent with **warning** and **critical** limits.
 3. Save which alerts were already sent in a small JSON **state file**.
@@ -355,6 +367,7 @@ subprocess.run(["systemctl", "restart", service], check=True)   # safe
 5. Read the webhook URL from an environment variable.
 
 **Code:**
+
 ```python
 import json
 import os
@@ -411,6 +424,7 @@ if __name__ == "__main__":
 **Fundamentals used:** YAML/JSON parsing, dicts, sets, type checks, lists of error messages, `pathlib`, exit codes.
 
 **How it works:**
+
 1. Load the file into a dict.
 2. Use **set difference** to find missing and unknown keys.
 3. Check the type and range of each value.
@@ -418,6 +432,7 @@ if __name__ == "__main__":
 5. Exit with code `1` if there are any problems, so the CI pipeline stops.
 
 **Code:**
+
 ```python
 import sys
 from pathlib import Path
@@ -489,6 +504,7 @@ Always use `yaml.safe_load`, not `yaml.load`. The safe version cannot run code h
 **p95** (the 95th percentile) means "95% of requests were faster than this". It shows what slow users experience, which an average hides.
 
 **How it works:**
+
 1. Create the metrics once, when the program starts.
 2. Wrap the work in a **decorator** that measures time and counts success or failure.
 3. Use `finally` so the numbers are updated even when there is an error.
@@ -496,6 +512,7 @@ Always use `yaml.safe_load`, not `yaml.load`. The safe version cannot run code h
 5. Keep **labels** to a small set of values (method, endpoint, status). Do not use user IDs as labels. Too many label values slow down the monitoring system.
 
 **Code:**
+
 ```python
 import functools
 import time
@@ -542,12 +559,14 @@ if __name__ == "__main__":
 **Fundamentals used:** logging, classes (custom formatter), dicts, JSON, `extra` fields.
 
 **How it works:**
+
 1. Write each log line as **JSON** instead of free text. Each value has a name.
 2. Add a **correlation ID** (request ID) so you can follow one request across many services.
 3. Use levels correctly: `INFO` for normal events, `WARNING` for unusual but handled events, `ERROR` for failures.
 4. Never log passwords, tokens, or personal data.
 
 **Code:**
+
 ```python
 import json
 import logging
@@ -581,6 +600,7 @@ log.info("deployment started", extra={"request_id": "abc123", "host": "web1"})
 ```
 
 Output:
+
 ```json
 {"ts": "2026-09-24T10:15:02", "level": "INFO", "logger": "deployer", "msg": "deployment started", "request_id": "abc123", "host": "web1"}
 ```
@@ -590,6 +610,7 @@ Output:
 ## 10. Use Case: Calculate SLOs and Error Budgets
 
 **Words to know:**
+
 - **SLI (Service Level Indicator)** – a measurement. Example: the percent of requests that succeed.
 - **SLO (Service Level Objective)** – the target for an SLI. Example: 99.9% of requests succeed over 30 days.
 - **Error budget** – how much failure is allowed. With a 99.9% SLO, 0.1% of requests may fail.
@@ -600,6 +621,7 @@ Output:
 **Fundamentals used:** arithmetic, functions, dataclasses, properties, conditions, f-strings.
 
 **Code:**
+
 ```python
 from dataclasses import dataclass
 
@@ -664,12 +686,14 @@ print(f"Burn rate (last hour): {burn_rate(40, 10_000, 0.999):.1f}")   # 4.0
 **Fundamentals used:** classes, methods, loops, conditions, exceptions, list comprehensions, the official client library.
 
 **How it works:**
+
 1. Load the cluster login with `config.load_kube_config()` (on your laptop) or `config.load_incluster_config()` (inside the cluster).
 2. Wrap the API calls in a small **class**, so scripts stay short and tests can use a fake class.
 3. Use comprehensions to filter pods.
 4. Handle `ApiException` so one failure does not stop the whole job.
 
 **Code:**
+
 ```python
 from kubernetes import client, config
 from kubernetes.client.rest import ApiException
@@ -733,17 +757,20 @@ Using the **Eviction** API (not delete) respects Pod Disruption Budgets — rule
 **Fundamentals used:** classes, loops, conditions, functions passed as parameters, exceptions, logging.
 
 **Words to know:**
+
 - **Blue-green** – two full environments. "Blue" is live; "green" gets the new version. When green is healthy, switch all traffic to it. Keep blue ready for a quick switch back.
 - **Canary** – send a small share of traffic (for example 5%) to the new version first. Increase step by step while it stays healthy.
 - **Rollback** – go back to the last good version.
 
 **How it works (canary):**
+
 1. Deploy the new version next to the old one.
 2. For each traffic step (5%, 25%, 50%, 100%): set the traffic, wait, then check the error rate and speed.
 3. If a check fails, move all traffic back and stop.
 4. The functions that set traffic and read metrics are passed in as **parameters**. This lets the same logic work with any load balancer, and makes it easy to test.
 
 **Code:**
+
 ```python
 import logging
 import time
@@ -787,6 +814,7 @@ class CanaryRollout:
 ```
 
 Test with fakes (no real traffic, no waiting):
+
 ```python
 def test_rolls_back_when_errors_rise():
     traffic = []
@@ -808,11 +836,13 @@ def test_rolls_back_when_errors_rise():
 **Fundamentals used:** classes, state (attributes), time, exceptions, conditions.
 
 **How it works (a circuit breaker has three states):**
+
 1. **Closed** – normal. Calls go through. Count failures in a row.
 2. **Open** – too many failures. Calls fail at once without trying. This gives the other service time to recover.
 3. **Half-open** – after a wait, allow one test call. If it works, go back to Closed. If it fails, go back to Open.
 
 **Code:**
+
 ```python
 import time
 
@@ -868,12 +898,14 @@ def charge(order):
 **Fundamentals used:** dicts mapping names to functions, functions, exceptions, f-strings, `datetime`, Markdown text output.
 
 **How it works:**
+
 1. Write each check as a small **function** that returns a short text result.
 2. Keep a **dict** that maps each alert name to its list of checks. This is a runbook as code.
 3. Run every check. If a check fails, record the error and continue.
 4. Build a short report and post it to the incident channel.
 
 **Code:**
+
 ```python
 from datetime import datetime, timezone
 from typing import Callable
@@ -924,6 +956,7 @@ Start with checks that only **read** data. Add automatic fixes (restart, scale u
 **Fundamentals used:** context managers (to always undo the change), `random`, functions, loops, time, exceptions.
 
 **How it works:**
+
 1. Write a **hypothesis**: "If one checkout pod is killed, the error rate stays below 1%."
 2. Check the system is healthy before you start (the "steady state").
 3. Inject the failure inside a **context manager**, so the system is always put back, even if the script crashes.
@@ -932,6 +965,7 @@ Start with checks that only **read** data. Add automatic fixes (restart, scale u
 6. Write down what you learned.
 
 **Code:**
+
 ```python
 import logging
 import random
@@ -987,6 +1021,7 @@ Run chaos experiments in a test environment first. Tell the team before you run 
 **Fundamentals used:** `pathlib`, `datetime`, generators, conditions, `--dry-run`, logging.
 
 **How it works:**
+
 1. Find files with `Path.rglob`.
 2. Compare each file's modified time with a cut-off date.
 3. Use a **generator** to list candidates, so huge folders do not fill memory.
@@ -994,6 +1029,7 @@ Run chaos experiments in a test environment first. Tell the team before you run 
 5. Log every file you delete and the total space freed.
 
 **Code:**
+
 ```python
 import argparse
 import logging

@@ -30,6 +30,7 @@ The examples use TypeScript. Go through **Part 1** in order. Move to **Part 2**
 once you can write a test with locators and assertions, and to **Part 3** when
 you are building a suite or running it in CI. Type the examples yourself
 instead of copying them.
+
 :::
 
 ## Contents {#contents}

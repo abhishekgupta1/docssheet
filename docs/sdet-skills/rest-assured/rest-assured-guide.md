@@ -31,6 +31,7 @@ top-to-bottom.
 
 :::tip How to use this page
 Sections 1-4 are the core: what Rest Assured is, the `given()/when()/then()` pattern, reusable request specifications, and JSON assertions. Sections 5-12 go deeper into XML, authentication, POJO serialization, schema validation, TestNG/JUnit integration, logging, filters, and a comparison with Postman. Section 13 is interview practice and section 14 is a one-line summary. New to Rest Assured? Read the [Rest Assured cheat sheet](/cheatsheets/rest-assured) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,36 +61,55 @@ Sections 1-4 are the core: what Rest Assured is, the `given()/when()/then()` pat
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 230" role="img" aria-labelledby="mm-restassured-title mm-restassured-desc">
+
 <title id="mm-restassured-title">The given / when / then flow of a Rest Assured test</title>
+
 <desc id="mm-restassured-desc">A test declares setup in Given, performs the HTTP action in When, and asserts on the response in Then; values extracted in Then can feed back into the When of a chained follow-up request.</desc>
+
 <defs>
+
   <marker id="mm-restassured-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="60" y="80" width="200" height="80" rx="10"/>
+
 <text class="mm-node-title" x="160" y="112" text-anchor="middle">Given</text>
+
 <text class="mm-node-sub" x="160" y="129" text-anchor="middle">baseUri, headers, auth</text>
+
 <path class="mm-arrow" d="M260,120 L306,120" marker-end="url(#mm-restassured-arrow)"/>
 
 <rect class="mm-n2" x="310" y="80" width="200" height="80" rx="10"/>
+
 <text class="mm-node-title" x="410" y="112" text-anchor="middle">When</text>
+
 <text class="mm-node-sub" x="410" y="129" text-anchor="middle">the HTTP action</text>
+
 <path class="mm-arrow" d="M510,120 L556,120" marker-end="url(#mm-restassured-arrow)"/>
 
 <rect class="mm-n4" x="560" y="80" width="200" height="80" rx="10"/>
+
 <text class="mm-node-title" x="660" y="112" text-anchor="middle">Then</text>
+
 <text class="mm-node-sub" x="660" y="129" text-anchor="middle">assert status, JSON path</text>
 
 <path class="mm-arrow" d="M660,160 C660,200 410,200 410,160" marker-end="url(#mm-restassured-arrow)"/>
+
 <text class="mm-flow-label" x="535" y="195" text-anchor="middle">extract value, chain next request</text>
+
 </svg>
 
 <p class="mental-model__caption">Every Rest Assured test reads as one sentence: Given sets up the request with a base URI, headers, and auth, When performs the actual HTTP call, and Then asserts on the response using status codes, JSON path expressions, or schema validation — values extracted in Then can feed straight back into the When of the next chained request.</p>
+
 </div>
 
 ## 1. What Rest Assured Is, in Practical Terms
@@ -575,6 +595,7 @@ regression suite that lives in the codebase.
 ## 13. Interview-Ready Q&A
 
 **Q: Walk me through the anatomy of a Rest Assured test.**
+
 A: It follows the `given().when().then()` BDD pattern. `given()` sets up
 the request — base URI, headers, auth, path/query params, body. `when()`
 fires the HTTP call (`get`, `post`, etc.) against an endpoint. `then()`
@@ -585,6 +606,7 @@ review.
 
 **Q: How do you avoid duplicating base URI/auth/headers across every test
 in a large suite?**
+
 A: `RequestSpecification`, built via `RequestSpecBuilder`, centralizes
 common request setup (base URI, default headers, content type, auth) in one
 place and is reused via `.spec(mySpec)` or set globally as
@@ -594,6 +616,7 @@ centralizes common assertions like "always 2xx, always JSON, always under
 
 **Q: How would you validate that an API response's entire shape hasn't
 changed, not just individual field values?**
+
 A: JSON Schema validation via `matchesJsonSchemaInClasspath("schema.json")`
 — it checks required fields, types, and structure against a schema file in
 one assertion, catching contract-breaking changes (a field removed, a type
@@ -603,6 +626,7 @@ field explicitly.
 
 **Q: What's the difference between `.auth().basic()` and
 `.auth().preemptive().basic()`?**
+
 A: Plain `.auth().basic()` waits for the server to challenge with a 401 and
 a `WWW-Authenticate` header before sending credentials on a retried request
 — the standard HTTP basic-auth handshake. `.auth().preemptive().basic()`
@@ -613,6 +637,7 @@ in practice almost every time.
 
 **Q: How do you handle an API that requires a bearer token obtained from a
 separate login/token endpoint?**
+
 A: Make the token-acquisition call first (typically in `@BeforeClass`/
 `@BeforeAll`), extract the token from that response, and inject it as a
 default `Authorization: Bearer <token>` header via
@@ -622,6 +647,7 @@ per test to avoid hammering the auth endpoint and hitting rate limits.
 
 **Q: How do you deserialize a JSON response directly into a Java object,
 and why would you prefer that over path-based assertions?**
+
 A: `response.as(MyDto.class)` (Jackson/Gson under the hood) deserializes
 the body into a POJO in one call, as long as field names match (or are
 mapped via annotations). It's preferable when you need to do further logic
@@ -641,6 +667,7 @@ HttpClient wire logging for byte-level detail.
 
 **Q: When would you choose Rest Assured over Postman for a given testing
 task, and vice versa?**
+
 A: Rest Assured for anything that needs to run unattended in CI as part of
 a regression or contract-test gate — it's just JUnit/TestNG code, versions
 cleanly in git, and integrates with the rest of the Java test stack.
@@ -652,6 +679,7 @@ Newman, but the day-to-day interaction model is GUI-first.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Chain calls with a reusable request specification" level="intermediate" stretch="Add a ResponseSpecification that expects a JSON content type and reuse it in both tests.">
 
 Start the small server from the Postman guide's exercise (it listens on port 4010). In a Maven project with `io.rest-assured:rest-assured` 5.5.x and `org.junit.jupiter:junit-jupiter` 5.10.x as test dependencies, write a test that creates an order and then fetches it, using one shared `RequestSpecification`:
@@ -675,6 +703,7 @@ given().spec(SPEC).pathParam("id", id).log().ifValidationFails()
 **Done when:** `mvn test` passes, the second request uses the id returned by the first, and neither request repeats the base URI or content type.
 
 </Exercises.Task>
+
 <Exercises.Task title="Validate the whole response against a JSON schema" level="advanced">
 
 Add `io.rest-assured:json-schema-validator` 5.5.x. Save this as `src/test/resources/schemas/order-schema.json`:
@@ -696,24 +725,29 @@ Fetch an order and validate it with `.body(matchesJsonSchemaInClasspath("schemas
 **Done when:** the first run passes, and the second fails with a message reporting `object has missing required properties (["price"])`, so you can see how a schema catches a missing field that a status-code check would not.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The renamed field nobody noticed">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* An API team renames a response field. The consumer's tests check the status code and the `id`, and they keep passing.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The renamed field was not one the tests looked at, so nothing failed until a downstream consumer that actually read it started misbehaving. Field-by-field assertions only cover the fields someone remembered to assert on.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Validate the whole response shape against a JSON schema, and deserialize into POJOs so structural drift such as a renamed field or a changed type shows up in the tests, not in production.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

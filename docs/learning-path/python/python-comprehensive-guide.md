@@ -8,6 +8,7 @@ image: /img/mental-model-share.png
 ---
 
 # Python Comprehensive Guide
+
 ## For SRE, SDET, and SDE Professionals
 
 **In short:** the whole Python learning path on one page — lessons, code, a
@@ -65,6 +66,7 @@ Each milestone in Phase 1 below is self-contained: **learning objectives → top
 **If you're demotivated:** jump to [Why These Topics Matter, by Role](#why-these-topics-matter-roi-by-role) — these aren't busy-work exercises, they're the day-to-day requirements of the SDET/SDE/SRE job you're targeting.
 
 **After Milestone 7 (picking your role):**
+
 ```text
 SDET (Test Automation Engineer):
 ├─ Read: SDET Track (Milestones 8–13)
@@ -117,17 +119,20 @@ END (Milestone 13+)
 1. **Code everything.** Don't just read — type, run, modify, break, fix. This is how you learn programming.
 2. **Write tests, not just code.** Understanding tests is crucial for SDET/SDE/SRE roles.
 3. **Commit to git after each milestone:**
+
    ```bash
    git add .
    git commit -m "Milestone N: [topic] - completed mini-project with X tests passing"
    git push origin main
    ```
+
 4. **Review previous code.** Each milestone, review the previous milestone's code — you'll notice your own improvement.
 5. **Ask "why?" constantly.** Why this pattern instead of that one? Why does the test work this way? Why do professionals write code like this?
 
 ---
 
 ## PHASE 1: CORE PYTHON FOUNDATIONS
+
 ### Milestones 1–7 — Everyone
 
 | Milestone | Topic | Mini-Project | Code Lines | Tests |
@@ -148,6 +153,7 @@ END (Milestone 13+)
 **In short:** set up Python properly, then learn values, types, and type hints.
 
 ### Learning Objectives
+
 - Understand Python philosophy and design decisions
 - Set up a production-grade development environment
 - Learn variables, data types, and basic operations
@@ -156,6 +162,7 @@ END (Milestone 13+)
 ### Topics
 
 #### 1.1 Python Basics & Environment
+
 ```
 ├─ Python philosophy (PEP 20 - The Zen of Python)
 ├─ Installation & virtual environments (venv, poetry)
@@ -166,6 +173,7 @@ END (Milestone 13+)
 ```
 
 #### 1.2 Data Types & Variables
+
 ```text
 ├─ Basic types: int (whole number), float (decimal), str (text), bool (True/False)
 ├─ Type hints, e.g.  timeout: int = 30  or  name: str
@@ -189,14 +197,17 @@ class Config:
 ```
 
 ### Key Gotchas (For SDET/SDE)
+
 - Import errors from circular imports
 - Mutable default arguments: `def func(list=[]):` ❌ → use `list=None; if list is None: list = []` ✅
 - Old Python 2 examples online (e.g. `print "hi"` without brackets) — always use Python 3
 
 ### Mini-Project: Configuration Management System
+
 **Goal:** Set up a professional Python environment and write a type-hinted config handler.
 
 #### Project Structure
+
 ```
 week1_project/
 ├── .venv/                    # Virtual environment
@@ -208,12 +219,12 @@ week1_project/
 ```
 
 #### Implementation (`src/config.py`)
+
 ```python
 """Configuration management system with type hints."""
 from typing import Optional, Dict, Any
 from pathlib import Path
 import json
-
 
 class Config:
     """Application configuration handler."""
@@ -249,7 +260,6 @@ class Config:
         """Check if running in production."""
         return not self.debug and self.timeout > 60
 
-
 # Test it
 if __name__ == "__main__":
     config = Config(debug=True, timeout=30)
@@ -259,6 +269,7 @@ if __name__ == "__main__":
 ```
 
 ### Deliverables Checklist
+
 - [ ] Virtual environment created and activated
 - [ ] Project structure setup (.venv, .gitignore, pyproject.toml)
 - [ ] Type-hinted Python class with methods
@@ -267,6 +278,7 @@ if __name__ == "__main__":
 - [ ] Git initialized with first commit
 
 ### Verification Steps
+
 ```bash
 # Setup
 python -m venv .venv
@@ -281,6 +293,7 @@ mypy src/config.py  # Should pass type checking
 ```
 
 ### Assessment Criteria
+
 - [ ] Can create/activate a venv
 - [ ] Understands the difference between `int` and `float`
 - [ ] Knows when to use type hints
@@ -293,6 +306,7 @@ mypy src/config.py  # Should pass type checking
 **In short:** learn the four collection types — `list`, `tuple`, `set`, `dict` — and when each is the right choice.
 
 ### Learning Objectives
+
 - Master list, dict, set, and tuple usage
 - Understand performance characteristics
 - Learn comprehensions (list, dict, set)
@@ -301,6 +315,7 @@ mypy src/config.py  # Should pass type checking
 ### Topics
 
 #### 2.1 Lists, Tuples, Sets
+
 ```python
 # Core patterns professionals use:
 
@@ -329,6 +344,7 @@ has_user = "alice" in active_users  # instant, however big the set is
 ```
 
 #### 2.2 Dictionaries
+
 ```python
 # Dictionaries are the bread and butter:
 
@@ -367,6 +383,7 @@ class User:
 ```
 
 #### 2.3 Comprehensions
+
 ```python
 # List comprehension
 numbers = [1, 2, 3, 4, 5]
@@ -386,14 +403,17 @@ sum_squares = sum(x**2 for x in range(1000000))
 ```
 
 ### Key Gotchas
+
 - Lists are mutable: `a = [1, 2]; b = a; b.append(3)` → `a` is also changed
 - Dict keys must be values that can't change: a `tuple` works as a key, a `list` doesn't
 - Set operations: `&` (intersection), `|` (union), `-` (difference)
 
 ### Mini-Project: JSON API Response Parser
+
 **Goal:** Master dictionaries, lists, and comprehensions with real data.
 
 #### Project Structure
+
 ```
 week2_project/
 ├── data/
@@ -404,6 +424,7 @@ week2_project/
 ```
 
 #### Sample Data (`data/sample_response.json`)
+
 ```json
 {
   "users": [
@@ -432,12 +453,12 @@ week2_project/
 ```
 
 #### Implementation (`src/parser.py`)
+
 ```python
 """Parse and transform API responses."""
 import json
 from pathlib import Path
 from typing import List, Dict, Set
-
 
 class APIResponseParser:
     """Parse JSON API responses."""
@@ -498,7 +519,6 @@ class APIResponseParser:
         )
         return sorted_users[:n]
 
-
 if __name__ == "__main__":
     parser = APIResponseParser("data/sample_response.json")
 
@@ -511,16 +531,15 @@ if __name__ == "__main__":
 ```
 
 #### Test File (`test_parser.py`)
+
 ```python
 """Test the parser."""
 import pytest
 from src.parser import APIResponseParser
 
-
 @pytest.fixture
 def parser():
     return APIResponseParser("data/sample_response.json")
-
 
 def test_get_user_names(parser):
     names = parser.get_user_names()
@@ -528,30 +547,25 @@ def test_get_user_names(parser):
     assert "Alice" in names
     assert "Bob" in names
 
-
 def test_get_users_by_role(parser):
     by_role = parser.get_users_by_role()
     assert "admin" in by_role
     assert "Alice" in by_role["admin"]
     assert "Bob" not in by_role["admin"]
 
-
 def test_get_admin_emails(parser):
     emails = parser.get_admin_emails()
     assert "alice@example.com" in emails
     assert "bob@example.com" not in emails
 
-
 def test_get_unique_roles(parser):
     roles = parser.get_unique_roles()
     assert roles == {"admin", "user"}
-
 
 def test_get_login_stats(parser):
     stats = parser.get_login_stats()
     assert stats["Alice"] == 45
     assert stats["Bob"] == 12
-
 
 def test_get_top_users(parser):
     top = parser.get_top_users(1)
@@ -559,6 +573,7 @@ def test_get_top_users(parser):
 ```
 
 ### Performance Exercise
+
 ```python
 # Which is faster? Create a benchmark
 import timeit
@@ -584,6 +599,7 @@ print(f"Loop: {t1:.4f}s, Comprehension: {t2:.4f}s")
 ```
 
 ### Deliverables Checklist
+
 - [ ] Load and parse a JSON file
 - [ ] Extract data using list comprehensions
 - [ ] Create lookup dicts using dict comprehensions
@@ -593,6 +609,7 @@ print(f"Loop: {t1:.4f}s, Comprehension: {t2:.4f}s")
 - [ ] Run tests and verify all pass
 
 ### Assessment Criteria
+
 - [ ] Know which collection to use for what problem
 - [ ] Can explain why `x in my_set` is faster than `x in my_list`
 - [ ] Can use comprehensions fluently
@@ -605,6 +622,7 @@ print(f"Loop: {t1:.4f}s, Comprehension: {t2:.4f}s")
 **In short:** make decisions with `if`, repeat work with loops, and handle errors without crashing.
 
 ### Learning Objectives
+
 - Master if/elif/else patterns
 - Understand loops (for, while)
 - Learn comprehensions and generators
@@ -613,6 +631,7 @@ print(f"Loop: {t1:.4f}s, Comprehension: {t2:.4f}s")
 ### Topics
 
 #### 3.1 Conditionals
+
 ```python
 # 1. Basic if/elif/else
 status = check_service()
@@ -648,6 +667,7 @@ def process_user(user):
 ```
 
 #### 3.2 Loops
+
 ```python
 # 1. For loops (most common)
 for user in users:
@@ -687,6 +707,7 @@ else:
 ```
 
 #### 3.3 Error Handling Basics
+
 ```python
 # 1. Try/except
 try:
@@ -715,28 +736,29 @@ if age < 0:
 ```
 
 ### Assessment Criteria
+
 - [ ] Can write guard clauses
 - [ ] Understand Pythonic truthiness
 - [ ] Know when to use for vs while
 - [ ] Understand exception handling patterns
 
 ### Mini-Project: Text-Based Email Validator & Classifier
+
 **Goal:** Master conditionals, guard clauses, and error handling.
 
 #### Implementation (`email_validator.py`)
+
 ```python
 """Email validation and classification system."""
 import re
 from typing import Tuple, Optional
 from enum import Enum
 
-
 class EmailType(Enum):
     """Email domain classifications."""
     CORPORATE = "corporate"
     PERSONAL = "personal"
     UNKNOWN = "unknown"
-
 
 class EmailValidator:
     """Validate and classify emails."""
@@ -817,7 +839,6 @@ class EmailValidator:
 
         return results
 
-
 # Test cases
 if __name__ == "__main__":
     test_emails = [
@@ -847,6 +868,7 @@ if __name__ == "__main__":
 ```
 
 #### Test Cases
+
 ```python
 def test_valid_emails():
     assert EmailValidator.validate("alice@example.com")[0] == True
@@ -870,11 +892,13 @@ def test_guard_clauses():
 ```
 
 ### Deliverables Checklist
+
 - [ ] Build a simple form validator
 - [ ] Implement retry logic with exponential backoff
 - [ ] Create a filtering/sorting utility
 
 ### Key Concepts Practiced
+
 - Guard clauses (early returns)
 - if/elif/else chains (avoiding deep nesting)
 - Truthiness checks
@@ -889,6 +913,7 @@ def test_guard_clauses():
 **In short:** write reusable functions, then closures and decorators — functions that build or wrap other functions.
 
 ### Learning Objectives
+
 - Master function definition and parameters
 - Understand scope and closures
 - Learn lambda and functional patterns
@@ -897,6 +922,7 @@ def test_guard_clauses():
 ### Topics
 
 #### 4.1 Function Basics
+
 ```python
 # 1. Simple function
 def greet(name):
@@ -937,6 +963,7 @@ def is_valid_email(email: str) -> bool:
 ```
 
 #### 4.2 Scope & Closures
+
 ```python
 # 1. Global scope
 DEBUG = True
@@ -986,6 +1013,7 @@ user_limiter = rate_limiter(10)  # 10 calls per period
 ```
 
 #### 4.3 Lambda & Functional Programming
+
 ```python
 # 1. Lambda (anonymous functions)
 square = lambda x: x ** 2
@@ -1014,6 +1042,7 @@ emails_list = list(user_emails.values())  # Preferred
 ```
 
 #### 4.4 Decorators (Introduction)
+
 ```python
 # 1. Basic decorator pattern
 def log_calls(func):
@@ -1065,15 +1094,18 @@ def timing(func):
 ```
 
 ### Assessment Criteria
+
 - [ ] Understand scope rules
 - [ ] Can write decorators
 - [ ] Know when to use lambdas vs named functions
 - [ ] Understand closure use cases
 
 ### Mini-Project: Rate Limiter & Retry Handler
+
 **Goal:** Master decorators, closures, and functional patterns.
 
 #### Implementation (`rate_limiter.py`)
+
 ```python
 """Rate limiting and retry mechanisms."""
 import time
@@ -1081,9 +1113,7 @@ from functools import wraps
 from typing import Callable, Any, TypeVar
 from datetime import datetime, timedelta
 
-
 T = TypeVar('T')
-
 
 def rate_limit(max_calls: int, period_seconds: int) -> Callable:
     """
@@ -1119,7 +1149,6 @@ def rate_limit(max_calls: int, period_seconds: int) -> Callable:
 
     return decorator
 
-
 def retry(max_attempts: int = 3, backoff_factor: float = 2) -> Callable:
     """
     Decorator that retries function on failure.
@@ -1154,7 +1183,6 @@ def retry(max_attempts: int = 3, backoff_factor: float = 2) -> Callable:
 
     return decorator
 
-
 # Closure-based rate limiter (alternative pattern)
 def create_rate_limiter(max_calls: int, period_seconds: int):
     """
@@ -1178,7 +1206,6 @@ def create_rate_limiter(max_calls: int, period_seconds: int):
         return True
 
     return is_allowed
-
 
 # Test usage
 if __name__ == "__main__":
@@ -1229,6 +1256,7 @@ if __name__ == "__main__":
 ```
 
 #### Advanced: Decorator Stacking
+
 ```python
 @retry(max_attempts=3)
 @rate_limit(max_calls=5, period_seconds=60)
@@ -1240,6 +1268,7 @@ def robust_api_call(endpoint: str):
 ```
 
 ### Deliverables Checklist
+
 - [ ] Write pure functions with type hints
 - [ ] Implement closure-based factory
 - [ ] Create a simple decorator (retry or logging)
@@ -1252,6 +1281,7 @@ def robust_api_call(endpoint: str):
 **In short:** group data and behaviour into classes, and reuse code through inheritance.
 
 ### Learning Objectives
+
 - Master class definition and instance creation
 - Understand inheritance and polymorphism
 - Learn special methods (`__init__`, `__str__`, etc.)
@@ -1260,6 +1290,7 @@ def robust_api_call(endpoint: str):
 ### Topics
 
 #### 5.1 Classes & Objects
+
 ```python
 # 1. Basic class definition
 class User:
@@ -1323,6 +1354,7 @@ print(len(u1))  # 5 (length of "Alice")
 ```
 
 #### 5.2 Inheritance & Polymorphism
+
 ```python
 # 1. Basic inheritance
 class Animal:
@@ -1400,6 +1432,7 @@ class FileStore(DataStore):
 ```
 
 #### 5.3 Properties & Advanced Patterns
+
 ```python
 # 1. Properties (getters/setters)
 class User:
@@ -1462,15 +1495,18 @@ class User:
 ```
 
 ### Assessment Criteria
+
 - [ ] Understand when to use OOP vs functions
 - [ ] Can design class hierarchies
 - [ ] Know special methods and their purpose
 - [ ] Understand properties and descriptors
 
 ### Mini-Project: User Management System with Inheritance
+
 **Goal:** Master OOP patterns and special methods.
 
 #### Implementation (`user_system.py`)
+
 ```python
 """User management system with OOP."""
 from dataclasses import dataclass, field
@@ -1478,14 +1514,12 @@ from typing import List, Optional
 from datetime import datetime
 from enum import Enum
 
-
 class UserRole(Enum):
     """User roles in the system."""
     ADMIN = "admin"
     MODERATOR = "moderator"
     USER = "user"
     GUEST = "guest"
-
 
 class User:
     """Base user class."""
@@ -1521,7 +1555,6 @@ class User:
         """Get user information."""
         return f"{self.username} <{self.email}>"
 
-
 class AdminUser(User):
     """Admin user with special permissions."""
 
@@ -1545,7 +1578,6 @@ class AdminUser(User):
         parent_info = super().get_info()
         return f"{parent_info} [ADMIN Level {self.admin_level}]"
 
-
 @dataclass
 class ModeratorUser(User):
     """Moderator user (using dataclass)."""
@@ -1561,7 +1593,6 @@ class ModeratorUser(User):
 
     def get_info(self) -> str:
         return f"{self.username} (Moderator, {self.report_count} reports)"
-
 
 class UserManager:
     """Manage user collection."""
@@ -1604,7 +1635,6 @@ class UserManager:
             return True
         return False
 
-
 # Test it
 if __name__ == "__main__":
     manager = UserManager()
@@ -1634,6 +1664,7 @@ if __name__ == "__main__":
 ```
 
 ### Deliverables Checklist
+
 - [ ] Create class hierarchy with inheritance
 - [ ] Implement special methods (`__init__`, `__str__`, `__eq__`)
 - [ ] Use abstract base classes for interfaces
@@ -1646,6 +1677,7 @@ if __name__ == "__main__":
 **In short:** split code into modules, and use generators and context managers for big data and safe clean-up.
 
 ### Learning Objectives
+
 - Understand Python's module system
 - Master exception handling patterns
 - Learn generators and iterators
@@ -1654,6 +1686,7 @@ if __name__ == "__main__":
 ### Topics
 
 #### 6.1 Modules & Packages
+
 ```python
 # 1. Importing modules
 import math
@@ -1688,6 +1721,7 @@ if __name__ == "__main__":
 ```
 
 #### 6.2 Exception Handling (Advanced)
+
 ```python
 # 1. Custom exceptions
 class ValidationError(Exception):
@@ -1729,6 +1763,7 @@ finally:
 ```
 
 #### 6.3 Generators & Iterators
+
 ```python
 # 1. Generator function (yields values one at a time)
 def count_up_to(max):
@@ -1790,6 +1825,7 @@ for log_entry in parse_logs('app.log'):
 ```
 
 #### 6.4 Context Managers
+
 ```python
 # 1. With statement (automatic resource management)
 with open("file.txt") as f:
@@ -1852,15 +1888,18 @@ with redirect_stdout(f):
 ```
 
 ### Assessment Criteria
+
 - [ ] Understand module import system
 - [ ] Can write custom exceptions
 - [ ] Know when to use generators (memory efficiency)
 - [ ] Can create context managers
 
 ### Mini-Project: Log Parser with Generators
+
 **Goal:** Practice generators, context managers, and exceptions.
 
 #### Project Structure
+
 ```
 week6_project/
 ├── logs/
@@ -1872,19 +1911,17 @@ week6_project/
 ```
 
 #### Implementation (`src/exceptions.py`)
+
 ```python
 """Custom exceptions for log parsing."""
-
 
 class LogError(Exception):
     """Base exception for log parsing errors."""
     pass
 
-
 class InvalidLogFormat(LogError):
     """Raised when log line has invalid format."""
     pass
-
 
 class LogFileError(LogError):
     """Raised when log file cannot be read."""
@@ -1892,6 +1929,7 @@ class LogFileError(LogError):
 ```
 
 #### Implementation (`src/log_parser.py`)
+
 ```python
 """Parse log files efficiently with generators."""
 import re
@@ -1900,7 +1938,6 @@ from datetime import datetime
 from typing import Generator, Dict, Optional
 from dataclasses import dataclass
 from .exceptions import InvalidLogFormat, LogFileError
-
 
 @dataclass
 class LogEntry:
@@ -1911,7 +1948,6 @@ class LogEntry:
 
     def __str__(self) -> str:
         return f"[{self.level}] {self.timestamp}: {self.message}"
-
 
 class LogParser:
     """Parse and process log files."""
@@ -1980,7 +2016,6 @@ class LogParser:
             if log.level == "ERROR" and log.timestamp >= timestamp:
                 yield log
 
-
 class LogManager:
     """Context manager for log file operations."""
 
@@ -2010,7 +2045,6 @@ class LogManager:
         """Find all error logs."""
         return [log for log in self.logs if log.level == "ERROR"]
 
-
 # Usage
 if __name__ == "__main__":
     print("=== Using Context Manager ===")
@@ -2035,6 +2069,7 @@ if __name__ == "__main__":
 ```
 
 ### Deliverables Checklist
+
 - [ ] Create a package with multiple modules
 - [ ] Write custom exceptions for your domain
 - [ ] Implement a generator for large data processing
@@ -2047,6 +2082,7 @@ if __name__ == "__main__":
 **In short:** read and write files, find text patterns with regex, log what happens, and measure speed.
 
 ### Learning Objectives
+
 - Master file operations and path handling
 - Understand regular expressions
 - Learn performance profiling
@@ -2055,6 +2091,7 @@ if __name__ == "__main__":
 ### Topics
 
 #### 7.1 File I/O & Path Handling
+
 ```python
 # 1. Modern path handling (pathlib)
 from pathlib import Path
@@ -2109,6 +2146,7 @@ with open("data.json", "w") as f:
 ```
 
 #### 7.2 Regular Expressions
+
 ```python
 import re
 
@@ -2151,6 +2189,7 @@ print(match.group('month'))  # 01
 ```
 
 #### 7.3 Logging & Debugging
+
 ```python
 import logging
 from pathlib import Path
@@ -2209,6 +2248,7 @@ p.sort_stats('cumulative').print_stats(10)  # Top 10 functions
 ```
 
 #### 7.4 Performance Profiling
+
 ```python
 import time
 import timeit
@@ -2272,15 +2312,18 @@ def process_data(data):
 ```
 
 ### Assessment Criteria
+
 - [ ] Can use pathlib fluently
 - [ ] Understand regex patterns and groups
 - [ ] Know logging levels and formats
 - [ ] Can identify performance bottlenecks
 
 ### Mini-Project: Data Processing Pipeline
+
 **Goal:** Practice file I/O, regex, and profiling.
 
 #### Implementation
+
 ```python
 """Data processing pipeline for CSV analysis."""
 import csv
@@ -2289,7 +2332,6 @@ from pathlib import Path
 from typing import List, Dict
 import time
 from functools import wraps
-
 
 def timing_decorator(func):
     """Measure function execution time."""
@@ -2301,7 +2343,6 @@ def timing_decorator(func):
         print(f"{func.__name__} took {duration:.4f}s")
         return result
     return wrapper
-
 
 class DataProcessor:
     """Process CSV data with validation."""
@@ -2361,7 +2402,6 @@ class DataProcessor:
         """Save results to file."""
         Path(filepath).write_text(str(results))
 
-
 # Usage
 if __name__ == "__main__":
     csv_data = """name,email,phone
@@ -2380,6 +2420,7 @@ Diana,diana@example.com,invalid"""
 ```
 
 ### Deliverables Checklist
+
 - [ ] Write file I/O code for CSV/JSON processing
 - [ ] Use regex to parse/validate data
 - [ ] Implement structured logging
@@ -2390,9 +2431,11 @@ Diana,diana@example.com,invalid"""
 ## END OF PHASE 1 CHECKPOINT
 
 ### Cumulative Skills Checkpoint
+
 By the end of Milestone 7, you should be able to:
 
 **Programming Fundamentals:**
+
 - Write type-hinted Python code
 - Use all collection types appropriately
 - Write functions with good design
@@ -2401,6 +2444,7 @@ By the end of Milestone 7, you should be able to:
 - Handle exceptions properly
 
 **Real-World Applications:**
+
 - Read/write files (text, JSON, CSV)
 - Use regular expressions for validation/parsing
 - Profile code performance
@@ -2408,6 +2452,7 @@ By the end of Milestone 7, you should be able to:
 - Organize code in modules/packages
 
 **Professional Code Quality:**
+
 - Write unit tests
 - Use decorators effectively
 - Understand generators for memory efficiency
@@ -2443,6 +2488,7 @@ github.com/[username]/python-mastery/
 **Portfolio value:** 7 complete working projects · ~2,000 lines of clean code · 40+ passing tests · performance benchmarks · professional git history · real-world patterns demonstrated.
 
 ### Milestone 7 Checkpoint (Everyone)
+
 - [ ] 7 mini-projects completed and tested
 - [ ] 40+ test cases passing
 - [ ] Understanding of Pythonic code patterns
@@ -2452,6 +2498,7 @@ github.com/[username]/python-mastery/
 ---
 
 ## PHASE 2: Choose Your Professional Path
+
 ### Milestones 8–16
 
 *(Pick your track: SDET, SDE, or SRE. Each track builds directly on the Phase 1 foundation above.)*
@@ -2459,6 +2506,7 @@ github.com/[username]/python-mastery/
 ---
 
 ## SDET TRACK: Advanced Testing & Test Automation
+
 ### Milestones 8–13
 
 **Your focus:** Building reliable test frameworks and automation suites.
@@ -2475,6 +2523,7 @@ github.com/[username]/python-mastery/
 **Job context:** SDETs spend 50–80% of their time on advanced testing, mocking, and CI/CD. This track teaches the professional patterns used in production test suites at companies like Google, Meta, Amazon, and Microsoft.
 
 **Mini-projects (Milestones 8–13):**
+
 - Milestone 8: Pytest framework with 50+ tests
 - Milestone 9: Mocking library for test isolation
 - Milestone 10: CI/CD pipeline setup
@@ -2488,12 +2537,14 @@ github.com/[username]/python-mastery/
 **Why it matters:** SDETs spend 80% of their time building tests. SDEs must write testable code. SREs need chaos/failure tests.
 
 ### Learning Objectives
+
 - Master the pytest framework and plugins
 - Understand fixtures and conftest
 - Learn parametrization for data-driven testing
 - Understand test markers and filtering
 
 #### 8.1 Pytest Fundamentals & Fixtures
+
 ```python
 # conftest.py (shared fixtures across tests)
 import pytest
@@ -2554,6 +2605,7 @@ def test_file_operations(temp_file):
 ```
 
 #### 8.2 Parametrization & Data-Driven Testing
+
 ```python
 import pytest
 
@@ -2627,6 +2679,7 @@ def test_from_csv(data):
 ```
 
 #### 8.3 Test Markers & Filtering
+
 ```python
 import pytest
 
@@ -2678,6 +2731,7 @@ def test_known_bug():
 ```
 
 #### 8.4 Test Organization & Best Practices
+
 ```python
 # Good test organization
 # tests/
@@ -2736,6 +2790,7 @@ class TestAPIIntegration:
 ```
 
 ### Test Categories by Role
+
 ```
 ├─ UNIT TESTS (SDET/SDE focus)
 │  ├─ Single function/method
@@ -2767,12 +2822,14 @@ class TestAPIIntegration:
 ```
 
 ### Deliverables Checklist
+
 - [ ] Create comprehensive test suite with fixtures
 - [ ] Use parametrization for data-driven tests
 - [ ] Organize tests into unit/integration/e2e
 - [ ] Create shared conftest.py
 
 ### Assessment Criteria
+
 - [ ] Can design fixture hierarchy
 - [ ] Understand parametrization patterns
 - [ ] Know test organization best practices
@@ -2785,12 +2842,14 @@ class TestAPIIntegration:
 ## MILESTONE 9: Mocking & Test Isolation
 
 ### Learning Objectives
+
 - Master the `unittest.mock` library
 - Understand `patch`, `MagicMock`, and `side_effect`
 - Learn when to mock vs integrate
 - Develop test isolation strategies
 
 #### 9.1 Mock Basics & Patch
+
 ```python
 from unittest.mock import Mock, MagicMock, patch
 
@@ -2832,6 +2891,7 @@ def test_get_user(mock_query):
 ```
 
 #### 9.2 Advanced Mock Patterns
+
 ```python
 from unittest.mock import Mock, MagicMock, patch, call
 
@@ -2897,6 +2957,7 @@ def test_retry_logic(mock_request):
 ```
 
 #### 9.3 Testing with External Dependencies
+
 ```python
 import pytest
 from unittest.mock import patch, MagicMock
@@ -2950,6 +3011,7 @@ def test_with_spy(mock_logger):
 ```
 
 #### 9.4 Test Isolation & Strategies
+
 ```python
 # Strategy 1: Isolation by dependency injection
 class UserService:
@@ -3004,6 +3066,7 @@ def test_user_workflow_e2e():  # E2E: use real DB, real cache
 ```
 
 ### Real-World Mocking Scenarios
+
 ```python
 # SCENARIO 1: Testing without hitting a real external API
 @patch('requests.get')
@@ -3044,12 +3107,14 @@ async def test_async_operation():
 ```
 
 ### Deliverables Checklist
+
 - [ ] Test retry logic with mocked failures
 - [ ] Mock HTTP requests and verify calls
 - [ ] Test database operations with mocks
 - [ ] Identify and fix over-mocked tests
 
 ### Assessment Criteria
+
 - [ ] Understand when to mock vs integrate
 - [ ] Can configure complex mock behaviors
 - [ ] Know call tracking and assertions
@@ -3064,6 +3129,7 @@ async def test_async_operation():
 **Why it matters:** Tests are useless if they don't run automatically.
 
 ### Learning Objectives
+
 - Set up GitHub Actions for Python testing
 - Understand CI/CD best practices
 - Create test reports and dashboards
@@ -3108,6 +3174,7 @@ async def test_async_operation():
 ```
 
 ### Real Example: SDET's GitHub Actions Workflow
+
 ```yaml
 name: Test Suite
 on: [push, pull_request]
@@ -3154,6 +3221,7 @@ jobs:
 ```
 
 ### Deliverables Checklist
+
 - [ ] Create `.github/workflows/test.yml`
 - [ ] Set up matrix testing (multiple Python versions)
 - [ ] Integrate coverage reporting
@@ -3168,6 +3236,7 @@ jobs:
 **Why it matters:** SDETs build frameworks, not just tests.
 
 ### Learning Objectives
+
 - Master Selenium WebDriver
 - Implement Page Object Model (POM)
 - Handle waits and synchronization
@@ -3209,6 +3278,7 @@ jobs:
 ```
 
 ### Example: Page Object Model with Fixtures
+
 ```python
 @pytest.fixture(scope="session")
 def browser():
@@ -3232,6 +3302,7 @@ def test_login(login_page, username, password, should_succeed):
 ```
 
 ### Deliverables Checklist
+
 - [ ] Create POM-based test suite
 - [ ] Implement explicit/implicit waits
 - [ ] Build cross-browser test matrix
@@ -3246,6 +3317,7 @@ def test_login(login_page, username, password, should_succeed):
 **Why it matters:** Modern APIs are async.
 
 ### Learning Objectives
+
 - Understand async testing
 - Learn performance testing
 - Master test coverage analysis
@@ -3303,6 +3375,7 @@ async def test_async_exception_handling():
 ```
 
 ### Deliverables Checklist
+
 - [ ] Write async/await tests
 - [ ] Create a load test scenario (Locust)
 - [ ] Achieve >90% coverage
@@ -3315,25 +3388,30 @@ async def test_async_exception_handling():
 ## MILESTONE 13: Cross-Functional Patterns & SDET Capstone
 
 ### Learning Objectives
+
 - Integrate testing with deployment
 - Implement smoke tests
 - Build comprehensive test strategy
 - Complete SDET capstone project
 
 ### 13.1 Testing in Production
+
 - Smoke tests after deployment
 - Canary testing strategy
 - Feature flag testing
 - Production incident testing
 
 ### 13.2 Test Strategy & Organization
+
 - Test pyramid (unit/integration/e2e ratio)
 - Test data management
 - Test flakiness elimination
 - Test metrics and dashboards
 
 ### Deliverable: SDET Capstone Project
+
 Build a complete test automation suite for a real application:
+
 - Unit tests (>80% coverage)
 - Integration tests (key workflows)
 - E2E tests (critical paths)
@@ -3342,6 +3420,7 @@ Build a complete test automation suite for a real application:
 - Documentation
 
 ### Milestone 13 Checkpoint (SDET)
+
 - [ ] Test suite with 100+ tests
 - [ ] CI/CD pipeline running tests automatically
 - [ ] Automation framework (Selenium, pytest, POM)
@@ -3351,6 +3430,7 @@ Build a complete test automation suite for a real application:
 ---
 
 ## SDE TRACK: Backend Development & Production Readiness
+
 ### Milestones 8–13
 
 **Your focus:** Building production services and systems.
@@ -3367,6 +3447,7 @@ Build a complete test automation suite for a real application:
 **Job context:** SDEs need deployment, packaging, and security knowledge daily.
 
 **Mini-projects (Milestones 8–13):**
+
 - Milestone 8: Package publishing to PyPI
 - Milestone 9: Async task queue (Celery)
 - Milestone 10: Database ORM integration
@@ -3381,6 +3462,7 @@ Build a complete test automation suite for a real application:
 **Why it matters:** SDEs ship code as packages.
 
 ### Coverage
+
 ```
 ├─ PACKAGE STRUCTURE
 │  ├─ src/ layout best practices
@@ -3432,6 +3514,7 @@ Build a complete test automation suite for a real application:
 ```
 
 ### Real Example: Modern Package Structure
+
 ```
 my_package/
 ├─ pyproject.toml          # Modern packaging config
@@ -3452,6 +3535,7 @@ my_package/
 ```
 
 ### `pyproject.toml` Example
+
 ```toml
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -3488,6 +3572,7 @@ Homepage = "https://github.com/you/my-package"
 **Why it matters:** SDEs build async systems; SREs monitor them.
 
 ### Coverage
+
 ```
 ├─ MESSAGE QUEUE CONCEPTS
 │  ├─ Async task processing
@@ -3530,6 +3615,7 @@ Homepage = "https://github.com/you/my-package"
 ```
 
 ### Real Example: Celery Task for Email
+
 ```python
 import smtplib
 from unittest.mock import patch
@@ -3578,6 +3664,7 @@ def monitor_tasks():
 ## MILESTONE 10: Databases
 
 **Coverage (foundational — deliberately not a DBA-level deep dive; see [Scope](#scope-what-this-guide-deliberately-doesnt-cover)):**
+
 - SQL basics and SQLite for local/simple use cases
 - SQLAlchemy ORM: models, sessions, basic relationships, connection handling
 - Query optimization basics (indexing, `EXPLAIN`)
@@ -3586,6 +3673,7 @@ def monitor_tasks():
 **Mini-project:** Add an ORM-backed persistence layer to your Milestone 9 async service — store task results in SQLite via SQLAlchemy, write tests using an in-memory database.
 
 **Deliverables Checklist**
+
 - [ ] Model your domain with SQLAlchemy
 - [ ] Read/write through a repository layer (not raw SQL scattered through the app)
 - [ ] Write tests against an in-memory/test database, not production
@@ -3595,6 +3683,7 @@ def monitor_tasks():
 ## MILESTONE 11: REST APIs
 
 **Coverage (foundational — Flask/FastAPI basics cover the majority of SDE use cases; deep framework internals are out of scope, see [Scope](#scope-what-this-guide-deliberately-doesnt-cover)):**
+
 - Building endpoints with FastAPI or Flask
 - Request/response validation with Pydantic
 - Error handling and status codes
@@ -3603,6 +3692,7 @@ def monitor_tasks():
 **Mini-project:** Wrap your Milestone 10 persistence layer in a REST API with FastAPI: CRUD endpoints, input validation, structured error responses, and endpoint tests with `TestClient`.
 
 **Deliverables Checklist**
+
 - [ ] CRUD endpoints with proper status codes
 - [ ] Request validation (reject bad input before it hits business logic)
 - [ ] Endpoint tests using FastAPI's `TestClient` / Flask's test client
@@ -3614,6 +3704,7 @@ def monitor_tasks():
 **Why it matters:** Security vulnerabilities are career-ending.
 
 ### Coverage
+
 ```
 ├─ INPUT VALIDATION & SANITIZATION
 │  ├─ SQL injection prevention
@@ -3667,6 +3758,7 @@ def monitor_tasks():
 ```
 
 ### Real Example: Secure Authentication
+
 Store a slow, salted *hash* of each password — never the password itself. The standard library can do it:
 
 ```python
@@ -3700,6 +3792,7 @@ In real projects a maintained library such as `argon2-cffi` or `bcrypt` is even 
 ## MILESTONE 13: SDE Capstone — Production Microservice
 
 Combine Milestones 8–12 into a single deployable service:
+
 - Published as an installable package (Milestone 8 patterns)
 - Background work handled via Celery (Milestone 9 patterns)
 - Persisted through SQLAlchemy (Milestone 10 patterns)
@@ -3708,6 +3801,7 @@ Combine Milestones 8–12 into a single deployable service:
 - See [Deployment Strategies](#deployment-strategies-sdesre-shared) below for how to ship it safely
 
 ### Milestone 13 Checkpoint (SDE)
+
 - [ ] Package published to PyPI (or a private index)
 - [ ] REST API with proper error handling
 - [ ] Async tasks with Celery
@@ -3721,6 +3815,7 @@ Combine Milestones 8–12 into a single deployable service:
 **Why it matters:** Deployment is where things break. This section applies to both the SDE capstone above and the SRE track below.
 
 ### Coverage
+
 ```
 ├─ DEPLOYMENT PATTERNS
 │  ├─ Blue-Green Deployment — zero-downtime switching between versions
@@ -3763,6 +3858,7 @@ Combine Milestones 8–12 into a single deployable service:
 ```
 
 ### Real Example: Blue-Green Deployment in Python
+
 ```python
 import time
 from typing import List
@@ -3841,6 +3937,7 @@ class DeploymentManager:
 ---
 
 ## SRE TRACK: Infrastructure, Monitoring & Reliability
+
 ### Milestones 8–16
 
 **Your focus:** Infrastructure automation and production reliability.
@@ -3857,6 +3954,7 @@ class DeploymentManager:
 **Job context:** SREs automate infrastructure, monitor systems, and ensure reliability.
 
 **Mini-projects (Milestones 8–16):**
+
 - Milestone 8: Infrastructure as code (Terraform + Python)
 - Milestone 9: Kubernetes automation
 - Milestone 10: Monitoring stack setup (Prometheus)
@@ -3871,6 +3969,7 @@ class DeploymentManager:
 **Why it matters:** SREs automate everything.
 
 ### Coverage
+
 ```
 ├─ INFRASTRUCTURE AS CODE
 │  ├─ Terraform + Python (provisioning)
@@ -3903,6 +4002,7 @@ class DeploymentManager:
 ```
 
 ### Real Example: Kubernetes Automation
+
 ```python
 from kubernetes import client, config
 
@@ -3964,6 +4064,7 @@ spec:
 **Why it matters:** "You can't manage what you can't measure."
 
 ### Coverage
+
 ```
 ├─ METRICS COLLECTION
 │  ├─ Prometheus client library
@@ -4007,6 +4108,7 @@ spec:
 ```
 
 ### Real Example: Metrics & Monitoring
+
 ```python
 from prometheus_client import Counter, Histogram, Gauge, start_http_server
 import time
@@ -4125,6 +4227,7 @@ PERFORMANCE & OPTIMIZATION
 ## MILESTONES 13–16: SRE Capstone — Production-Ready Platform
 
 Combine Milestones 8–12 into an end-to-end reliability system:
+
 - Infrastructure provisioned as code (Terraform/CDK)
 - Services running on Kubernetes with autoscaling and health checks
 - Full metrics/logging/tracing stack (Prometheus + structured logs + OpenTelemetry)
@@ -4133,6 +4236,7 @@ Combine Milestones 8–12 into an end-to-end reliability system:
 - Deployment via the [blue-green pattern](#deployment-strategies-sdesre-shared) above, with automated rollback
 
 ### Milestone 13+ Checkpoint (SRE)
+
 - [ ] Infrastructure as code
 - [ ] Kubernetes automation
 - [ ] Monitoring stack
@@ -4142,9 +4246,11 @@ Combine Milestones 8–12 into an end-to-end reliability system:
 ---
 
 ## PHASE 3: Cross-Functional Patterns, Mastery & Interview Prep
+
 ### Milestones 17+ — Everyone
 
 ### Cross-Functional Patterns (All Roles)
+
 ```
 ├─ Testing in Production — smoke tests, canary testing, feature-flag testing
 ├─ Deployment Safety — blue-green, canary rollouts (see Deployment Strategies above)
@@ -4154,6 +4260,7 @@ Combine Milestones 8–12 into an end-to-end reliability system:
 ```
 
 ### Interview & System Design
+
 - Canonical questions by role (SDET: test strategy design; SDE: API/service design; SRE: incident postmortems)
 - System design case studies
 - Production incident walk-throughs
@@ -4162,18 +4269,21 @@ Combine Milestones 8–12 into an end-to-end reliability system:
 ### Next Steps After Completing This Guide
 
 **For SDET:**
+
 1. Contribute to open-source test automation projects
 2. Build a comprehensive test suite for a side project
 3. Study design patterns specific to testing
 4. Specialize in API testing or performance testing
 
 **For SDE:**
+
 1. Ship a production package to PyPI
 2. Deploy an application with all studied patterns
 3. Contribute to open-source Python projects
 4. Build a microservice with async patterns
 
 **For SRE:**
+
 1. Design monitoring/alerting for a production system
 2. Implement infrastructure as code
 3. Conduct chaos engineering experiments
@@ -4186,18 +4296,21 @@ Combine Milestones 8–12 into an end-to-end reliability system:
 Traditionally, "advanced testing," "mocking," "CI/CD," "deployment," and "infrastructure automation" get treated as optional extras layered on top of "real" Python. For SDET/SDE/SRE roles, that's backwards — they're core job requirements:
 
 **SDET (Software Development Engineer in Test):**
+
 - Advanced testing: core of the job
 - CI/CD integration: every day
 - Mocking: essential for test isolation
 - Message queues: testing async services
 
 **SDE (Software Development Engineer):**
+
 - Package publishing: shipping code to production
 - Deployment: how code reaches users
 - Message queues: building microservices
 - Security: protecting user data
 
 **SRE (Site Reliability Engineer):**
+
 - Advanced testing: chaos testing, failure injection
 - Security: infrastructure hardening
 - Deployment: infrastructure as code
@@ -4234,6 +4347,7 @@ This Guide's Approach:
 ```
 
 **Why this works:**
+
 1. **Efficiency** — foundational content isn't repeated three times
 2. **Relevance** — each role gets the deep dives it actually needs
 3. **Scalability** — the path grows with you (advanced topics can be layered on)
@@ -4247,6 +4361,7 @@ This Guide's Approach:
 No single guide can cover all of Python. Rather than being 2,000 pages of mediocre coverage, this guide aims for **~95% completeness for SRE/SDET/SDE work** and is explicit about the remaining 5%.
 
 ### Intentionally Out of Scope (wrong audience, not this guide's job)
+
 - **Data Science & ML** (NumPy, Pandas, scikit-learn, TensorFlow/PyTorch, Jupyter) — different mental model, different curriculum. See Kaggle Learn / fast.ai.
 - **Desktop GUI development** (Tkinter, PyQt, Kivy) — not part of backend/ops work.
 - **Mobile development** (Kivy, BeeWare) — Python isn't the primary mobile language.
@@ -4258,7 +4373,9 @@ No single guide can cover all of Python. Rather than being 2,000 pages of medioc
 - **GraphQL, dedicated message-queue deep dives (Kafka/RabbitMQ internals)** — domain-specific and library-specific rather than core Python.
 
 ### Covered at Foundational Depth, Not Expert Depth
+
 These get enough coverage to be productive, with a pointer to go deeper only if your role demands it:
+
 - **Web frameworks** — Flask/FastAPI basics are covered (Milestone 11); Django's full ecosystem, FastAPI's advanced dependency injection, and deep web-security topics are not.
 - **Databases** — SQLite + SQLAlchemy basics are covered (Milestone 10); complex SQL (joins, window functions, query tuning), PostgreSQL-specific features, and NoSQL (MongoDB, Elasticsearch) are not.
 - **Async patterns** — `async`/`await`, `asyncio.gather`, `wait_for` are covered; event-loop internals, custom synchronization primitives, and mixing sync/async via executors are not.
@@ -4279,6 +4396,7 @@ These get enough coverage to be productive, with a pointer to go deeper only if 
 ## Portfolio You'll Build
 
 ### After Milestone 7
+
 ```
 github.com/[username]/python-mastery/
 ├── milestone1-config-manager/
@@ -4290,11 +4408,13 @@ github.com/[username]/python-mastery/
 ├── milestone7-data-pipeline/
 └── README.md
 ```
+
 7 complete, working projects · ~2,000 lines of clean code · 40+ passing tests · performance benchmarks · professional git history.
 
 ### After Milestone 13 (Your Role Track)
 
 **SDET Portfolio Addition:**
+
 ```
 ├── test-automation-suite/     Full Selenium/pytest framework
 ├── ci-cd-pipeline/            GitHub Actions workflow
@@ -4302,6 +4422,7 @@ github.com/[username]/python-mastery/
 ```
 
 **SDE Portfolio Addition:**
+
 ```
 ├── published-package/         On PyPI
 ├── async-service/             Celery + FastAPI service
@@ -4309,6 +4430,7 @@ github.com/[username]/python-mastery/
 ```
 
 **SRE Portfolio Addition:**
+
 ```
 ├── infrastructure-as-code/    Terraform + Python
 ├── kubernetes-automation/     Production K8s setup
@@ -4320,6 +4442,7 @@ github.com/[username]/python-mastery/
 ## Resources, Tools & Recommended Reading
 
 ### External Tools You'll Want
+
 ```bash
 # Code quality
 pip install black        # Code formatter
@@ -4337,11 +4460,13 @@ pip install line-profiler
 ```
 
 ### Recommended Reading (Alongside)
+
 - **"Fluent Python" by Luciano Ramalho** — deep dives into Pythonic patterns
 - **"Clean Code" by Robert C. Martin** — code organization and naming
 - **"Pragmatic Programmer" by Hunt & Thomas** — professional development mindset
 
 ### Video Supplements (Optional)
+
 - Real Python videos (for visual learners)
 - Talk Python Podcast (for inspiration)
 - Raymond Hettinger talks on YouTube (advanced patterns)
@@ -4351,17 +4476,20 @@ pip install line-profiler
 ## Troubleshooting Guide
 
 ### Problem: This milestone's content seems too hard
+
 1. Re-read that milestone's Topics section from the beginning
 2. Slow down — don't rush the mini-project
 3. Write more tests; understand each one
 
 ### Problem: I'm skipping topics because I "already know Python"
+
 1. Re-read [Why These Topics Matter, by Role](#why-these-topics-matter-roi-by-role)
 2. Extend mini-projects with additional features
 3. Write more tests (edge cases, error scenarios)
 4. Don't skip Milestones 1–7 even if you know the basics — the mini-projects encode professional patterns, not just syntax
 
 ### Problem: I'm losing motivation
+
 1. Re-read the "why these topics matter" section for your role
 2. Look at your portfolio — you've built real projects
 3. Talk about what you're learning
@@ -4369,6 +4497,7 @@ pip install line-profiler
 5. Remember: this is a marathon, not a sprint
 
 ### Problem: I don't have enough time
+
 1. Do less, but stay consistent
 2. Combine milestones if topics are similar (Milestones 2–3 can combine)
 3. Focus on Milestones 1–7 core, postpone the role track
@@ -4379,12 +4508,14 @@ pip install line-profiler
 ## Next Steps
 
 **Today, right now:**
+
 1. Skim this guide (done!)
 2. Create a project directory: `mkdir -p python-mastery/week1 && cd python-mastery/week1`
 3. Initialize git: `git init && git config user.name "Your Name"`
 4. Set up a virtual environment: `python -m venv .venv && source .venv/bin/activate`
 
 **First step (Milestone 1):**
+
 1. Read the [Milestone 1](#milestone-1-getting-started--fundamentals) section above
 2. Build the Config Manager mini-project
 3. Write and run the tests: `python -m pytest test_*.py -v`
@@ -4392,12 +4523,14 @@ pip install line-profiler
 5. Move to Milestone 2
 
 **After Milestone 7:**
+
 - [ ] 7 mini-projects built and tested
 - [ ] 50+ tests passing
 - [ ] GitHub repo with clean git history
 - [ ] README.md in root explaining the project portfolio
 
 **After Milestone 13 (your role):**
+
 - [ ] Role-specific deep dive completed
 - [ ] Capstone project built
 - [ ] Interview-ready portfolio

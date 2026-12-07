@@ -86,6 +86,7 @@ api-testing-portfolio/
 **Work on:** [Exploring two APIs](/docs/learning-path/api-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] What's the difference between a 401 and a 403?
 - [ ] Why is a 500 always worth a bug report?
 - [ ] What does the `Accept` header ask for?
@@ -100,6 +101,7 @@ Quick Reference: [Auth](/docs/fundamentals/api-testing/api-testing-quick-referen
 **Work on:** [A booking's life cycle](/docs/learning-path/api-testing/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] Why read data back after a write?
 - [ ] What's the difference between `PUT` and `PATCH`?
 - [ ] Is Base64 encryption? Why does that matter for Basic auth?
@@ -117,6 +119,7 @@ Quick Reference: [Negative test ideas](/docs/fundamentals/api-testing/api-testin
 **Then read:** [Best Practices](/docs/fundamentals/api-testing/best-practices), sections 1–5.
 
 **Check yourself:**
+
 - [ ] What should an API return for a missing required field?
 - [ ] Why is "silently accepted" often worse than "rejected"?
 - [ ] What makes an API bug report reproducible in seconds?
@@ -131,6 +134,7 @@ Quick Reference: [Postman scripts](/docs/fundamentals/api-testing/api-testing-qu
 **Work on:** [A collection that runs from the command line](/docs/learning-path/api-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] How does one request pass a value (like a token) to the next?
 - [ ] Why keep credentials in an environment file, not the collection?
 - [ ] How does Newman make a CI job fail?
@@ -147,6 +151,7 @@ Quick Reference: [Same request, five tools](/docs/fundamentals/api-testing/api-t
 **Then read:** [Best Practices](/docs/fundamentals/api-testing/best-practices), sections 6–12.
 
 **Check yourself:**
+
 - [ ] Why should a test for a known API bug assert the *correct* behaviour?
 - [ ] What does a schema check catch that value checks miss?
 - [ ] Why fetch the token in a fixture?
@@ -163,6 +168,7 @@ Quick Reference: [Security checks](/docs/fundamentals/api-testing/api-testing-qu
 **Work on:** [Three investigations](/docs/learning-path/api-testing/milestones-and-mini-projects#milestone-6)
 
 **Check yourself:**
+
 - [ ] Why isn't HTTP 200 enough to pass a GraphQL test?
 - [ ] What is BOLA, and how do you test for it?
 - [ ] Why keep load tiny on shared demo APIs?

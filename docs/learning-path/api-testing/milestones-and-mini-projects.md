@@ -56,6 +56,7 @@ B=https://restful-booker.herokuapp.com
 | 8 | Ping Restful Booker: `GET $B/ping` | 201 (an unusual choice for a health check — note it) |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```bash
@@ -97,6 +98,7 @@ delete, reading back.
 | 8 | Read it again | 404 |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```bash
@@ -153,6 +155,7 @@ on `POST /auth`, `POST /booking`, `GET /booking`, `GET /booking/{id}`,
 | 8 | Write a report for each bug in the [API bug format](/docs/fundamentals/api-testing/api-testing-quick-reference#api-bug-report) | 7+ reports |
 
 <details>
+
 <summary>Answer key — 9 findings</summary>
 
 | # | Finding | Actual | Should be | Severity (suggested) |
@@ -195,6 +198,7 @@ environments, running from the command line.
 | 6 | Export both and run with Newman | 4 requests, 6 assertions, 0 failed |
 
 <details>
+
 <summary>Solution</summary>
 
 ```json title="postman/booker.postman_collection.json"
@@ -322,6 +326,7 @@ marking known bugs. Pick **Python** (below) or **TypeScript** (the
 | 7 | Mark task 6 as known bugs so the suite is green but honest | `2 xfailed` |
 
 <details>
+
 <summary>Solution</summary>
 
 ```python title="tests/test_booking.py"
@@ -345,7 +350,6 @@ BOOKING_SCHEMA = {
     },
 }
 
-
 def a_booking(**overrides):
     """Valid booking data; override only what the test is about."""
     booking = {
@@ -357,12 +361,10 @@ def a_booking(**overrides):
     }
     return booking | overrides
 
-
 @pytest.fixture
 def token():
     res = requests.post(f"{BASE_URL}/auth", json={"username": "admin", "password": "password123"})
     return res.json()["token"]
-
 
 def test_create_then_read():
     sent = a_booking(totalprice=220)
@@ -375,7 +377,6 @@ def test_create_then_read():
     assert read.json() == sent                          # stored exactly what we sent
     validate(read.json(), BOOKING_SCHEMA)               # and in the agreed shape
 
-
 def test_delete_needs_a_valid_token(token):
     booking_id = requests.post(f"{BASE_URL}/booking", json=a_booking(), headers=HEADERS).json()["bookingid"]
 
@@ -385,7 +386,6 @@ def test_delete_needs_a_valid_token(token):
     deleted = requests.delete(f"{BASE_URL}/booking/{booking_id}", cookies={"token": token})
     assert deleted.status_code == 201                   # this API uses 201 for a delete
     assert requests.get(f"{BASE_URL}/booking/{booking_id}").status_code == 404
-
 
 @pytest.mark.parametrize("field, bad_value", [
     ("totalprice", "abc"),
@@ -411,7 +411,6 @@ import pytest
 import requests
 
 from test_booking import BASE_URL, HEADERS, a_booking
-
 
 @pytest.mark.xfail(reason="BUG-API-03/04: wrong types are accepted", strict=True)
 @pytest.mark.parametrize("field, bad_value", [
@@ -470,6 +469,7 @@ assert what the API **should** do.
 | 9 | Change the p95 threshold to 200 ms and run again | The threshold fails and k6 exits non-zero |
 
 <details>
+
 <summary>Solutions</summary>
 
 ```bash

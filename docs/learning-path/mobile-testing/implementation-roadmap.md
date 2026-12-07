@@ -17,6 +17,7 @@ device, or a device-cloud account.
 Read this page once to see the plan. Then, for each milestone, follow the same
 four steps: **learn → do → check → commit**. Come back here whenever you're
 unsure what to do next.
+
 :::
 
 ## Before you start {#before}
@@ -66,6 +67,7 @@ Times assume about 5 hours a week.
 **Do:** [Build a device matrix](/docs/learning-path/mobile-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] What are the four app types, and how do you test each?
 - [ ] What three things must every device matrix include?
 - [ ] When is an emulator enough, and when do you need a real device?
@@ -82,6 +84,7 @@ Quick Reference: [Playwright emulation](/docs/fundamentals/mobile-testing/mobile
 **Then read:** [Best Practices](/docs/fundamentals/mobile-testing/best-practices), sections 1–2, 5.
 
 **Check yourself:**
+
 - [ ] What does `tap()` do that `click()` doesn't?
 - [ ] Why is a hover-only menu a mobile bug?
 - [ ] How do you emulate a rotation?
@@ -98,6 +101,7 @@ Quick Reference: [Playwright emulation](/docs/fundamentals/mobile-testing/mobile
 **Then read:** [Best Practices](/docs/fundamentals/mobile-testing/best-practices), sections 3–4, 6.
 
 **Check yourself:**
+
 - [ ] Name four interruptions an app must survive.
 - [ ] What are the four permission states to test?
 - [ ] Why test the offline→online sync path?
@@ -112,6 +116,7 @@ Quick Reference: [adb](/docs/fundamentals/mobile-testing/mobile-testing-quick-re
 **Do:** [Command-line device control](/docs/learning-path/mobile-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] How do you grant and revoke a permission from the command line?
 - [ ] How do you fire a deep link on Android and iOS?
 - [ ] How do you simulate low battery or airplane mode?
@@ -129,6 +134,7 @@ the [Appium guide](/docs/sdet-skills/appium/appium-guide)
 **Then read:** [Best Practices](/docs/fundamentals/mobile-testing/best-practices), section 7.
 
 **Check yourself:**
+
 - [ ] Which locator strategy is best on mobile, and why?
 - [ ] How do capabilities relate to Playwright projects?
 - [ ] How do you background the app to test an interruption?
@@ -144,6 +150,7 @@ Quick Reference: [Store readiness](/docs/fundamentals/mobile-testing/mobile-test
 **Then read:** [Best Practices](/docs/fundamentals/mobile-testing/best-practices), sections 8–10.
 
 **Check yourself:**
+
 - [ ] Why measure performance on a low-end device?
 - [ ] Name three things that get an app rejected from a store.
 - [ ] What goes in a mobile test report?

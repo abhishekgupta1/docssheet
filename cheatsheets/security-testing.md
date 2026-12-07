@@ -27,13 +27,14 @@ good intentions. The examples target [OWASP Juice Shop](https://owasp.org/www-pr
 
 :::
 
-
 <LevelBadge level="intermediate" />
 
 <nav class="cheat-jump-nav" aria-label="Security testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/security-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/security-testing/security-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/security-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page
@@ -404,6 +405,7 @@ missing in section 5).
 :::warning
 Only run XSS payloads on apps you're authorised to test. `alert(1)` is a
 harmless proof; never use real attack payloads against systems you don't own.
+
 :::
 
 </div>

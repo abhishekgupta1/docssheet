@@ -14,6 +14,7 @@ to trust. They apply to everyone who tests: QA engineers, SDETs, developers
 and product owners doing acceptance.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example, where it helps. Examples use the

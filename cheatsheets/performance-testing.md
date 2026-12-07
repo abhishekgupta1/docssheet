@@ -22,13 +22,14 @@ those runs (yours will differ a little). Want the longer story? The
 performance testing guide
 covers the service end to end.
 
-
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Performance testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/performance-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/performance-testing/performance-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/performance-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page
@@ -98,6 +99,7 @@ brew install k6                    # or see grafana.com/docs/k6/latest/set-up/in
 ```
 
 <details>
+
 <summary>The lab's code (<code>app/server.js</code>)</summary>
 
 ```js title="app/server.js"
@@ -199,6 +201,7 @@ searches under 300 ms at 50 requests per second". Without one, you just
 collect numbers.
 
 **Try it:** start the lab and time one request:
+
 `curl -s -o /dev/null -w "%{time_total}s\n" "localhost:3333/api/search?q=product"`.
 Is that fast? Fast compared to what?
 

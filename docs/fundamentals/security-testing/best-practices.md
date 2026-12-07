@@ -13,17 +13,20 @@ the systems you test) safe, and that turn findings into fixes. They apply to
 testers adding security checks, and to specialists running full assessments.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 
 :::danger The first rule
 Only test systems you own or have **written permission** to test. Nothing on
 this page overrides that.
+
 :::
 
 :::tip How to use this page
 Read it once after Part 2 of the [security cheat sheet](/cheatsheets/security-testing),
 then use [the checklists at the end](#11-checklists) before and after every engagement.
+
 :::
 
 ---

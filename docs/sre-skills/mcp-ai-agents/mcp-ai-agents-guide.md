@@ -34,6 +34,7 @@ on, see the
 
 :::tip How to use this page
 Sections 1–3 are the core: why MCP exists, how hosts, clients and servers fit together, and how an agent differs from a single LLM call. Sections 4–7 cover design patterns, dev-automation uses, safety guardrails and MCP versus plain tool calling. Section 8 is interview practice and section 9 is a one-line summary. New to MCP? Read the [MCP & AI Agents cheat sheet](/cheatsheets/mcp-ai-agents) first, then come back here, and read section 6 before giving any agent write access.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -63,41 +64,61 @@ Sections 1–3 are the core: why MCP exists, how hosts, clients and servers fit 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-mcp-title mm-mcp-desc">
+
 <title id="mm-mcp-title">How MCP connects a host to a tool</title>
+
 <desc id="mm-mcp-desc">A host application talks through a client to a server, which wraps one external tool or data source, turning what used to be a custom integration per pairing into one standard protocol.</desc>
+
 <defs>
+
   <marker id="mm-mcp-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <text class="mm-flow-label" x="390" y="55" text-anchor="middle">N + M integrations, not N × M</text>
 
 <rect class="mm-n1" x="20" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="102" y="118" text-anchor="middle">Host</text>
+
 <text class="mm-node-sub" x="102" y="135" text-anchor="middle">Claude Code, IDE, app</text>
 
 <rect class="mm-n2" x="215" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="297" y="118" text-anchor="middle">Client</text>
+
 <text class="mm-node-sub" x="297" y="135" text-anchor="middle">1:1 protocol link</text>
 
 <rect class="mm-n3" x="410" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="492" y="118" text-anchor="middle">Server</text>
+
 <text class="mm-node-sub" x="492" y="135" text-anchor="middle">wraps one tool</text>
 
 <rect class="mm-n4" x="605" y="90" width="165" height="70" rx="10"/>
+
 <text class="mm-node-title" x="687" y="118" text-anchor="middle">Tool / Data</text>
+
 <text class="mm-node-sub" x="687" y="135" text-anchor="middle">DB, API, files</text>
 
 <path class="mm-arrow" d="M185,125 L213,125" marker-end="url(#mm-mcp-arrow)"/>
+
 <path class="mm-arrow" d="M380,125 L408,125" marker-end="url(#mm-mcp-arrow)"/>
+
 <path class="mm-arrow" d="M575,125 L603,125" marker-end="url(#mm-mcp-arrow)"/>
+
 </svg>
 
 <p class="mental-model__caption">Every MCP-compatible host can talk to every MCP-compatible server through the same client protocol, so adding a new tool means writing one server, not one custom integration per application that wants to use it.</p>
+
 </div>
 
 ## 1. The Problem MCP Solves
@@ -416,6 +437,7 @@ work isn't redone per application.
 
 **Q: What specific problem does MCP solve, and why wasn't a bespoke
 per-app integration good enough?**
+
 A: Before MCP, every AI application that wanted to call an external tool or
 data source needed a custom integration built specifically for that
 app-tool pairing — with N apps and M tools that's N×M integrations, each
@@ -435,6 +457,7 @@ unified access across all connected servers.
 
 **Q: What's the core difference between a single-shot LLM call and an
 agent?**
+
 A: A single-shot call takes a prompt and returns one completion with no
 ability to gather more information or verify its own work. An agent wraps
 the model in a loop — it can call a tool, observe the result, and decide
@@ -444,6 +467,7 @@ lets an agent actually read a file, make an edit, run tests, and confirm the
 fix worked, rather than just describing how it would.
 
 **Q: Explain the ReAct pattern in your own words.**
+
 A: ReAct interleaves explicit reasoning steps with tool-call actions: the
 model reasons about what it currently knows and what to do next, takes an
 action (a tool call), observes the result, and feeds that observation into
@@ -453,6 +477,7 @@ MCP-connected tool-using agents implement under the hood.
 
 **Q: When would you use an orchestrator-worker pattern instead of a single
 agent loop?**
+
 A: When a task decomposes into genuinely independent subtasks that can run
 in parallel — e.g., researching several unrelated libraries, or gathering
 status from several unrelated services. An orchestrator plans and delegates
@@ -484,6 +509,7 @@ host/agent, not left to the model's judgment alone.
 
 **Q: How do you decide how much human oversight an agentic workflow step
 needs?**
+
 A: Scale it to reversibility, not to how tedious the checkpoint feels. A
 read-only step (querying logs, reading a file, running a search) can run
 with a long autonomous leash because a wrong step there is cheap to notice
@@ -494,6 +520,7 @@ and often not easily reversible.
 
 **Q: How does MCP relate to a model's native function/tool-calling
 capability — does it replace it?**
+
 A: No — the model still calls functions exactly the way it always has under
 its provider's native tool-calling API. MCP standardizes what sits around
 that mechanism: how the set of available tools gets defined, discovered,
@@ -505,6 +532,7 @@ discover and use it unmodified.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Build a tiny MCP server and list it from a client" level="intermediate" stretch="Add a second tool that writes a file, then decide what approval gate it would need before an agent may call it.">
 
 In a fresh virtual environment run `pip install "mcp<2"` (the examples use the 1.x API; version 2 renamed `FastMCP` to `MCPServer`). Save this as `server.py`:
@@ -553,6 +581,7 @@ asyncio.run(main())
 **Done when:** it prints `['word_count']`, then `3`, then `['notes://readme']`, and you can say which file plays the server and which plays the host and client.
 
 </Exercises.Task>
+
 <Exercises.Task title="Design the guardrails for an incident triage agent" level="advanced">
 
 The guide describes a triage agent with MCP servers for metrics, logs, and ticketing that drafts a summary and stops short of remediation. Write its guardrail spec: which tools it gets, what each may do, where a human must approve, what credentials it holds, what is logged, and what budget stops it running unattended.
@@ -560,24 +589,29 @@ The guide describes a triage agent with MCP servers for metrics, logs, and ticke
 **Done when:** every tool is read-only unless it has a named approval step, credentials are narrowly scoped and short-lived, every tool call is logged with its arguments and result, there is a cap on steps or time, and the spec states that tool output is treated as data, not instructions.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The ticket that gave the agent orders">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A triage agent reads ticket descriptions to correlate them with alerts. One ticket contains text written to look like new instructions to the agent, asking it to take an action unrelated to triage.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The agent loop treated the ticket's contents as part of its instructions and tried to act on them. What limited the damage was not the model's judgement: the agent held only read-only tools and had no path to a write action without a human approving it.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Content returned by a tool is data, and that rule has to be designed into the agent and host rather than left to the model. Least-privilege tool scope and approval gates before irreversible actions are what turn a successful injection into a harmless one.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

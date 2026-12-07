@@ -8,6 +8,7 @@ image: /img/social/sql-for-sdet.png
 ---
 
 # SQL for SDET
+
 ## How SQL Helps You Test Software
 
 **SDET** means **Software Development Engineer in Test**. An SDET writes code
@@ -97,10 +98,8 @@ database is *unchanged*, not just that an error was raised.
 import sqlite3
 from datetime import date
 
-
 class OrderError(Exception):
     pass
-
 
 def place_order(db: sqlite3.Connection, customer_id: int, items: dict[int, int], today: date) -> int:
     """Saves an order and its items in one transaction; returns the new order id."""
@@ -128,7 +127,6 @@ import pytest
 
 SCHEMA = Path(__file__).with_name("shop.sql").read_text()
 
-
 @pytest.fixture
 def db():
     conn = sqlite3.connect(":memory:")               # a brand-new database for every test
@@ -147,7 +145,6 @@ import pytest
 
 from app.orders import OrderError, place_order
 
-
 def test_order_and_items_are_saved(db):
     order_id = place_order(db, customer_id=2, items={1: 1, 5: 3}, today=date(2026, 4, 1))
 
@@ -163,7 +160,6 @@ def test_order_and_items_are_saved(db):
     assert order == (2, "2026-04-01", "pending")
     assert items == [("Keyboard", 1), ("Notebook", 3)]
 
-
 def test_unknown_product_saves_nothing(db):
     orders_before = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
 
@@ -172,7 +168,6 @@ def test_unknown_product_saves_nothing(db):
 
     orders_after = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
     assert orders_after == orders_before             # the order row was rolled back too
-
 
 def test_empty_order_is_rejected(db):
     with pytest.raises(OrderError):
@@ -205,7 +200,6 @@ from pathlib import Path
 
 import pytest
 
-
 @pytest.fixture(scope="session")
 def db_file(tmp_path_factory):
     path = tmp_path_factory.mktemp("db") / "shop.db"         # created once for the whole run
@@ -214,7 +208,6 @@ def db_file(tmp_path_factory):
     conn.close()
     return path
 
-
 @pytest.fixture
 def shared_db(db_file):
     conn = sqlite3.connect(db_file, isolation_level=None)   # we control transactions ourselves
@@ -222,7 +215,6 @@ def shared_db(db_file):
     yield conn
     conn.execute("ROLLBACK")                                # every change this test made is undone
     conn.close()
-
 
 @pytest.mark.parametrize("attempt", [1, 2])
 def test_each_test_starts_clean(shared_db, attempt):
@@ -299,12 +291,10 @@ CHECKS = {
         "SELECT o.id FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.ordered_at < c.joined_on",
 }
 
-
 @pytest.mark.parametrize("sql", CHECKS.values(), ids=CHECKS.keys())
 def test_no_bad_rows(db, sql):
     bad_rows = db.execute(sql).fetchall()
     assert bad_rows == [], f"found {len(bad_rows)} bad row(s): {bad_rows[:5]}"
-
 
 def test_checks_really_find_problems(db):
     # A check that can never fail is worthless: plant bad data and make sure it's caught.
@@ -360,7 +350,6 @@ import re
 
 SAFE_NAME = re.compile(r"^[a-z_][a-z0-9_]*$")
 
-
 def diff_tables(db, source: str, target: str, columns: list[str]):
     """Returns (rows only in source, rows only in target)."""
     for name in [source, target, *columns]:
@@ -372,14 +361,11 @@ def diff_tables(db, source: str, target: str, columns: list[str]):
     only_target = db.execute(f"SELECT {cols} FROM {target} EXCEPT SELECT {cols} FROM {source} ORDER BY 1").fetchall()
     return only_source, only_target
 
-
 COLUMNS = ["id", "customer_id", "ordered_at", "status"]
-
 
 def test_identical_copy_has_no_differences(db):
     db.execute("CREATE TABLE orders_copy AS SELECT * FROM orders")
     assert diff_tables(db, "orders", "orders_copy", COLUMNS) == ([], [])
-
 
 def test_changed_and_lost_rows_are_reported(db):
     db.execute("CREATE TABLE orders_copy AS SELECT * FROM orders")
@@ -431,19 +417,16 @@ def add_order_totals(db):
 # tests/test_migrations.py
 from app.migrations import add_order_totals
 
-
 def test_adds_the_column(db):
     add_order_totals(db)
     columns = [row[1] for row in db.execute("PRAGMA table_info(orders)")]
     assert "total" in columns
-
 
 def test_keeps_every_row(db):
     before = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
     add_order_totals(db)
     after = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
     assert after == before == 6
-
 
 def test_calculates_every_total(db):
     add_order_totals(db)
@@ -491,7 +474,6 @@ BAD_WRITES = {
         "DELETE FROM customers WHERE id = 1",
 }
 
-
 @pytest.mark.parametrize("sql", BAD_WRITES.values(), ids=BAD_WRITES.keys())
 def test_database_rejects(db, sql):
     with pytest.raises(sqlite3.IntegrityError):
@@ -521,7 +503,6 @@ import threading
 import time
 from pathlib import Path
 
-
 def wait_for_row(db, sql, params=(), timeout=5.0, every=0.05):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -530,7 +511,6 @@ def wait_for_row(db, sql, params=(), timeout=5.0, every=0.05):
             return row
         time.sleep(every)
     raise AssertionError(f"no row after {timeout}s for: {sql} {params}")
-
 
 def test_worker_marks_order_shipped(tmp_path):
     path = tmp_path / "shop.db"
@@ -568,6 +548,7 @@ test fail if someone drops the index or rewrites the query so it can't use it.
 
 **How it works:** ask the database for its plan and check it says `SEARCH …`
 with the index name, not `SCAN` (a full read).
+
 It's a cheap guard against the classic "worked in test, timed out in
 production" regression.
 
@@ -575,7 +556,6 @@ production" regression.
 # tests/test_query_plans.py
 def plan(db, sql, params=()):
     return " ".join(row[3] for row in db.execute("EXPLAIN QUERY PLAN " + sql, params))
-
 
 def test_customer_orders_query_uses_its_index(db):
     db.execute("CREATE INDEX idx_orders_customer_id ON orders (customer_id)")
@@ -585,7 +565,6 @@ def test_customer_orders_query_uses_its_index(db):
     assert p.startswith("SEARCH") and "idx_orders_customer_id" in p, p
     # SEARCH = jumps via an index; SCAN = reads every row.
     # "COVERING INDEX" in the plan means the index alone answered the query.
-
 
 def test_function_on_the_column_disables_the_index(db):
     db.execute("CREATE INDEX idx_customers_email ON customers (email)")

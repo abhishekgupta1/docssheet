@@ -39,6 +39,7 @@ is organized around those five ideas.
 
 :::tip How to use this page
 This guide is organised as eleven numbered sections and is provider-agnostic. Sections 1-5 are the core design topics: high availability, network topology, compute choice, load balancing, and autoscaling. Sections 6-8 cover infrastructure as code, disaster recovery, and cost. Section 9 is a worked 3-tier reference architecture, section 10 is interview Q&A, and section 11 is a one-line summary. New to this topic? Start with the [Cloud Infrastructure cheat sheet](/cheatsheets/cloud-infrastructure), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -68,49 +69,75 @@ This guide is organised as eleven numbered sections and is provider-agnostic. Se
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-cloudinfra-title mm-cloudinfra-desc">
+
 <title id="mm-cloudinfra-title">The five ideas cloud infrastructure design is organized around</title>
+
 <desc id="mm-cloudinfra-desc">Cloud infrastructure design fans out into five recurring concerns: failure domains, blast radius, RTO and RPO, stateless versus stateful, and cost per unit of reliability.</desc>
+
 <defs>
+
   <marker id="mm-cloudinfra-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="270" y="16" width="240" height="56" rx="10"/>
+
 <text class="mm-node-title" x="390" y="40" text-anchor="middle">Infrastructure Design</text>
+
 <text class="mm-node-sub" x="390" y="56" text-anchor="middle">provider-agnostic patterns</text>
 
 <path class="mm-arrow" d="M320,72 L110,134" marker-end="url(#mm-cloudinfra-arrow)"/>
+
 <path class="mm-arrow" d="M355,72 L255,134" marker-end="url(#mm-cloudinfra-arrow)"/>
+
 <path class="mm-arrow" d="M390,72 L390,134" marker-end="url(#mm-cloudinfra-arrow)"/>
+
 <path class="mm-arrow" d="M425,72 L535,134" marker-end="url(#mm-cloudinfra-arrow)"/>
+
 <path class="mm-arrow" d="M460,72 L680,134" marker-end="url(#mm-cloudinfra-arrow)"/>
 
 <rect class="mm-n1" x="20" y="138" width="150" height="66" rx="10"/>
+
 <text class="mm-node-title" x="95" y="166" text-anchor="middle">Failure Domains</text>
+
 <text class="mm-node-sub" x="95" y="182" text-anchor="middle">what fails together</text>
 
 <rect class="mm-n2" x="180" y="138" width="150" height="66" rx="10"/>
+
 <text class="mm-node-title" x="255" y="166" text-anchor="middle">Blast Radius</text>
+
 <text class="mm-node-sub" x="255" y="182" text-anchor="middle">how much breaks</text>
 
 <rect class="mm-n3" x="340" y="138" width="100" height="66" rx="10"/>
+
 <text class="mm-node-title" x="390" y="166" text-anchor="middle">RTO / RPO</text>
+
 <text class="mm-node-sub" x="390" y="182" text-anchor="middle">recovery targets</text>
 
 <rect class="mm-n4" x="460" y="138" width="150" height="66" rx="10"/>
+
 <text class="mm-node-title" x="535" y="166" text-anchor="middle">Stateless vs.</text>
+
 <text class="mm-node-sub" x="535" y="182" text-anchor="middle">Stateful</text>
 
 <rect class="mm-n6" x="620" y="138" width="150" height="66" rx="10"/>
+
 <text class="mm-node-title" x="695" y="166" text-anchor="middle">Cost per</text>
+
 <text class="mm-node-sub" x="695" y="182" text-anchor="middle">reliability unit</text>
+
 </svg>
 
 <p class="mental-model__caption">Senior infrastructure design decisions all trace back to one of these five questions, regardless of which cloud provider's console you're looking at — the primitives are the same, only the names change.</p>
+
 </div>
 
 ## 1. High Availability Design
@@ -454,6 +481,7 @@ Notes on the diagram:
 ## 10. Interview-Ready Q&A
 
 **Q: When should you go multi-region instead of multi-AZ?**
+
 A: Multi-AZ already covers the far more common failure mode — a single data
 center or AZ going down — with relatively low complexity, since AZs are
 low-latency-linked within a region. Multi-region protects against a
@@ -465,6 +493,7 @@ deliberate decision, not a default.
 
 **Q: Walk through the compute decision framework — how do you choose
 between VMs, containers, and serverless?**
+
 A: Start with the workload shape. Event-driven, spiky, or low-frequency
 work goes serverless — zero idle cost, but cold starts and execution-time
 limits. Long-running stateless services that need portability and fast
@@ -475,6 +504,7 @@ be containerized. Most real systems use all three simultaneously.
 
 **Q: What's the difference between L4 and L7 load balancing, and when do
 you pick each?**
+
 A: L4 routes purely on IP and TCP/UDP port, with no visibility into HTTP —
 it's used for non-HTTP protocols, extreme throughput needs, or when you
 need a static IP for allowlisting. L7 routes on HTTP method, path, host
@@ -535,6 +565,7 @@ meet — not just the existence of a backup job.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Match three workloads to a DR pattern" level="intermediate">
 
 Using the guide's DR pattern table, choose a pattern for each workload and write one sentence on why the cheaper patterns don't fit:
@@ -546,6 +577,7 @@ Using the guide's DR pattern table, choose a pattern for each workload and write
 **Done when:** each choice is consistent with the table's RTO and RPO columns, and for each one you can name the cheaper pattern that fails and the number it fails on.
 
 </Exercises.Task>
+
 <Exercises.Task title="Design health checks that do not amplify failures" level="advanced" stretch="Say which of your two checks maps to liveness and which to readiness, and what each triggers.">
 
 A service depends on a database it cannot work without, and on a recommendations API that is nice to have. Write down the rules for its `/healthz` endpoint: what makes it report unhealthy, what does not, and what interval, timeout, and consecutive-failure threshold you would configure on the load balancer.
@@ -553,24 +585,29 @@ A service depends on a database it cannot work without, and on a recommendations
 **Done when:** losing the database connection fails the check, a slow recommendations API does not, and your threshold requires more than one failed check before removing an instance, with a stated reason.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The backup nobody had restored">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team takes nightly snapshots and copies them to a second region. On paper the disaster recovery plan is complete, but nobody has ever restored from those backups.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 During the first real drill the data restored, but the servers around it had been built by hand over the years. Recreating them took far longer than the recovery time the business had been told to expect.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 An untested backup is a hypothesis, not a backup. Schedule restore tests, and keep the infrastructure as code so that rebuilding it is a `terraform apply` measured in hours rather than a manual effort measured in days.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

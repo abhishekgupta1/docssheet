@@ -35,6 +35,7 @@ Each use case has the same parts:
 Have a Java service you can run on your computer (a Spring Boot demo is fine).
 Most use cases here are commands you run against it. Read
 [Advanced Java for SRE](/docs/role-guides/sre/advanced-java-for-sre) afterwards.
+
 :::
 
 ---
@@ -233,6 +234,7 @@ Fixes: bound the size, set an expiry (use Caffeine), or stop keeping the data.
 :::warning Heap dumps hold secrets
 A dump contains everything in memory: passwords, tokens, personal data. Store it
 securely and delete it when done.
+
 :::
 
 **Try it:** write the leak above, run it with `-Xmx64m`, and find the growing
@@ -388,6 +390,7 @@ Key JVM metrics to chart and alert on:
 :::warning Watch label cardinality
 Do not put user IDs or full URLs in metric labels. Every unique value creates a
 new time series, and Prometheus runs out of memory.
+
 :::
 
 See [Observability with Grafana & Prometheus](/docs/sre-skills/observability-grafana-prometheus/observability-grafana-prometheus-guide).
@@ -623,6 +626,7 @@ Runtime.getRuntime().addShutdownHook(new Thread(() -> {
 :::warning PID 1 in containers
 If a shell script starts Java, the signal may never reach the JVM. Use the
 `ENTRYPOINT ["java", ...]` form, so Java is the main process.
+
 :::
 
 **Try it:** start a request that takes 10 seconds, send `SIGTERM`, and check the

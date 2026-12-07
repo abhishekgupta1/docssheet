@@ -35,6 +35,7 @@ documentation before depending on it in production tooling.
 
 :::tip How to use this page
 The sections are numbered and build on each other. Sections 1–5 are the core: what Kiro is, specs versus vibe coding, EARS acceptance criteria, steering, and hooks. Sections 6–8 cover MCP, how Kiro differs from autocomplete tools, and fitting it into a team's workflow. Section 9 lists common mistakes and section 10 is interview practice. New to Kiro? Read the [Kiro cheat sheet](/cheatsheets/kiro) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -64,65 +65,95 @@ The sections are numbered and build on each other. Sections 1–5 are the core: 
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-kiro-title mm-kiro-desc">
+
 <title id="mm-kiro-title">Kiro's spec-first pipeline</title>
+
 <desc id="mm-kiro-desc">An idea becomes requirements, then a design, then a checkbox task list, each behind a review gate, before any implementation code is touched. Steering, hooks, and MCP supply persistent context, automation, and tool access that feed into that same pipeline.</desc>
+
 <defs>
+
   <marker id="mm-kiro-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="10" y="50" width="100" height="60" rx="10"/>
+
 <text class="mm-node-title" x="60" y="85" text-anchor="middle">Idea</text>
 
 <path class="mm-arrow" d="M110,80 L146,80" marker-end="url(#mm-kiro-arrow)"/>
 
 <rect class="mm-n5" x="150" y="40" width="140" height="80" rx="10"/>
+
 <text class="mm-node-title" x="220" y="75" text-anchor="middle">Requirements</text>
+
 <text class="mm-node-sub" x="220" y="92" text-anchor="middle">user stories, EARS</text>
 
 <path class="mm-arrow" d="M290,80 L326,80" marker-end="url(#mm-kiro-arrow)"/>
+
 <text class="mm-flow-label" x="308" y="68" text-anchor="middle">review gate</text>
 
 <rect class="mm-n2" x="330" y="40" width="120" height="80" rx="10"/>
+
 <text class="mm-node-title" x="390" y="75" text-anchor="middle">Design</text>
+
 <text class="mm-node-sub" x="390" y="92" text-anchor="middle">architecture, data</text>
 
 <path class="mm-arrow" d="M450,80 L486,80" marker-end="url(#mm-kiro-arrow)"/>
+
 <text class="mm-flow-label" x="468" y="68" text-anchor="middle">review gate</text>
 
 <rect class="mm-n1" x="490" y="40" width="120" height="80" rx="10"/>
+
 <text class="mm-node-title" x="550" y="75" text-anchor="middle">Tasks</text>
+
 <text class="mm-node-sub" x="550" y="92" text-anchor="middle">checkbox steps</text>
 
 <path class="mm-arrow" d="M610,80 L646,80" marker-end="url(#mm-kiro-arrow)"/>
+
 <text class="mm-flow-label" x="628" y="68" text-anchor="middle">review gate</text>
 
 <rect class="mm-n4" x="650" y="40" width="120" height="80" rx="10"/>
+
 <text class="mm-node-title" x="710" y="75" text-anchor="middle">Implementation</text>
+
 <text class="mm-node-sub" x="710" y="92" text-anchor="middle">code changes</text>
 
 <path class="mm-arrow" d="M150,210 L215,124" marker-end="url(#mm-kiro-arrow)"/>
+
 <path class="mm-arrow" d="M390,210 L530,124" marker-end="url(#mm-kiro-arrow)"/>
+
 <path class="mm-arrow" d="M630,210 L700,124" marker-end="url(#mm-kiro-arrow)"/>
 
 <rect class="mm-n6" x="60" y="210" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="150" y="240" text-anchor="middle">Steering</text>
+
 <text class="mm-node-sub" x="150" y="257" text-anchor="middle">persistent project context</text>
 
 <rect class="mm-n1" x="300" y="210" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="390" y="240" text-anchor="middle">Hooks</text>
+
 <text class="mm-node-sub" x="390" y="257" text-anchor="middle">event-triggered automations</text>
 
 <rect class="mm-n2" x="540" y="210" width="180" height="70" rx="10"/>
+
 <text class="mm-node-title" x="630" y="240" text-anchor="middle">MCP</text>
+
 <text class="mm-node-sub" x="630" y="257" text-anchor="middle">pluggable tool access</text>
+
 </svg>
 
 <p class="mental-model__caption">Kiro never lets the agent touch implementation code until an idea has passed through reviewed requirements, design, and task-list gates in that order, while steering context, event-triggered hooks, and MCP tool access feed into that same spec-first pipeline from below.</p>
+
 </div>
 
 ## 1. What Kiro Is
@@ -507,6 +538,7 @@ diff and a durable answer to "why does this code exist."
 
 **Q: What problem does Kiro's spec-driven workflow solve that plain
 AI-autocomplete tools like Cursor or Copilot don't?**
+
 A: Autocomplete-style tools capture intent only in the chat transcript —
 once the session ends, there's no durable record of what was requested or
 why. Kiro forces intent into checked-in artifacts (`requirements.md`,
@@ -516,6 +548,7 @@ to the requirement that justified it, without re-deriving intent from a
 diff alone.
 
 **Q: Walk through Kiro's spec workflow end to end.**
+
 A: A feature idea first becomes `requirements.md` — user stories with
 EARS-format acceptance criteria — which the agent stops on for approval.
 Once approved, it proposes `design.md`: architecture, data models, sequence
@@ -527,6 +560,7 @@ listed requirement before the agent moves to the next.
 
 **Q: What is EARS format and why does Kiro use it instead of free-form
 requirements prose?**
+
 A: EARS (Easy Approach to Requirements Syntax) expresses acceptance
 criteria as structured statements — `WHEN <trigger> THE SYSTEM SHALL <response>`,
 `IF <precondition> THEN THE SYSTEM SHALL <response>`,
@@ -564,6 +598,7 @@ matters most.
 
 **Q: When would you *not* use Kiro's spec-driven flow, and just use
 something like Cursor instead?**
+
 A: For small, self-contained changes — a one-line bug fix, a quick
 prototype, fast exploratory iteration — the overhead of writing
 requirements and a design doc doesn't pay for itself. Spec-driven
@@ -573,6 +608,7 @@ traceable artifact is worth more than raw iteration speed.
 
 **Q: Is everything about Kiro's implementation fixed, or should you expect
 it to change?**
+
 A: Kiro is a relatively new, fast-evolving product, so exact file
 extensions, JSON shapes, menu names, and UI flows have already shifted
 between preview and GA and can shift again. The durable part is the
@@ -584,6 +620,7 @@ being relied on in production tooling.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Turn vague criteria into EARS statements" level="intermediate" stretch="Number your statements, then write two task lines that each cite the requirement numbers they satisfy.">
 
 Rewrite each of these as one or more EARS statements, using the guide's three forms (`WHEN ... THE SYSTEM SHALL ...`, `IF ... THEN THE SYSTEM SHALL ...`, `WHILE ... THE SYSTEM SHALL ...`):
@@ -595,6 +632,7 @@ Rewrite each of these as one or more EARS statements, using the guide's three fo
 **Done when:** every statement has a concrete trigger, precondition, or state and an observable response, none of them contains a word like fast, secure, or gracefully, and you could write an automated test from each one.
 
 </Exercises.Task>
+
 <Exercises.Task title="Write a scoped steering file" level="advanced">
 
 Create `.kiro/steering/testing-conventions.md` that loads only when test files are in context, using the same front matter shape as the guide's API-conventions example, with a `fileMatchPattern` for your test files and three rules. Then decide which of your other steering files should be `always` and which `manual`.
@@ -602,24 +640,29 @@ Create `.kiro/steering/testing-conventions.md` that loads only when test files a
 **Done when:** the front matter sets `inclusion: fileMatch` and a `fileMatchPattern`, each rule is specific enough to check in code review (not "write good tests"), you can say when the file loads and when it does not, and the file is committed to the repository so the whole team inherits it.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The steering file three migrations out of date">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team sets up steering files once, at the start of a project. Over the following year the stack changes several times, but nobody revisits `tech.md`.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The file still described a state-management library the team had since moved away from. Every new spec and agent session followed it, so generated code kept reproducing the deprecated pattern, and reviewers found themselves explaining the current convention in one pull request after another.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Steering is living documentation. Review it at major refactors, keep it in the repository so everyone's agent sessions inherit the same constraints, and treat a stale `tech.md` as actively misleading rather than merely incomplete.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

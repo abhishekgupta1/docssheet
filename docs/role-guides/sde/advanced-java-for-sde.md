@@ -16,6 +16,7 @@ real software. Part of the [Role Guides](/docs/role-guides/role-guides-overview)
 Read [Java for SDE](/docs/role-guides/sde/java-for-sde) first. Each section
 has **In short** (the idea), an **Example**, and **Try it** (a small exercise).
 The sections are independent. Jump to what your project needs.
+
 :::
 
 ---

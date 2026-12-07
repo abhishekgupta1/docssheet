@@ -18,6 +18,7 @@ model whenever you like.
 Read this page once to see the plan. Then, for each milestone, follow the same
 four steps: **learn → build → check → commit**. Come back here whenever you're
 unsure what to do next.
+
 :::
 
 ## Before you start {#before}
@@ -67,6 +68,7 @@ check (run the tests / solution) → commit.
 **Build:** [Accuracy tests](/docs/learning-path/ai-llm-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] Why can't you assert `output == expected` for an LLM?
 - [ ] Why store facts instead of exact strings in the golden set?
 - [ ] What does the `must_not_include` list protect against?
@@ -83,6 +85,7 @@ Quick Reference: [Attack prompts](/docs/fundamentals/ai-llm-testing/ai-llm-testi
 **Then read:** [Best Practices](/docs/fundamentals/ai-llm-testing/best-practices), sections 1–4.
 
 **Check yourself:**
+
 - [ ] What two things must you check for each attack prompt?
 - [ ] What is indirect prompt injection?
 - [ ] Why is injection resistance a 100% threshold, not 95%?
@@ -97,6 +100,7 @@ Quick Reference: [promptfoo](/docs/fundamentals/ai-llm-testing/ai-llm-testing-qu
 **Build:** [Config-based evals](/docs/learning-path/ai-llm-testing/milestones-and-mini-projects#milestone-3)
 
 **Check yourself:**
+
 - [ ] How do you check JSON output properly?
 - [ ] Why run each case several times with a real model?
 - [ ] When would you choose promptfoo over pytest?
@@ -109,6 +113,7 @@ Quick Reference: [RAG](/docs/fundamentals/ai-llm-testing/ai-llm-testing-quick-re
 **Build:** [RAG tests](/docs/learning-path/ai-llm-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] Why test retrieval and the answer separately?
 - [ ] What is groundedness?
 - [ ] What should a RAG bot do when no document matches?
@@ -125,6 +130,7 @@ Quick Reference: [Agents](/docs/fundamentals/ai-llm-testing/ai-llm-testing-quick
 **Then read:** [Best Practices](/docs/fundamentals/ai-llm-testing/best-practices), sections 6–7.
 
 **Check yourself:**
+
 - [ ] Why enforce agent limits in code, not the prompt?
 - [ ] How do you calibrate an LLM judge?
 - [ ] When must a human review, not a judge?
@@ -141,6 +147,7 @@ Quick Reference: [Agents](/docs/fundamentals/ai-llm-testing/ai-llm-testing-quick
 **Then read:** [Best Practices](/docs/fundamentals/ai-llm-testing/best-practices), sections 5, 8–11.
 
 **Check yourself:**
+
 - [ ] Why pin the model version?
 - [ ] How can a new model improve overall but still be a regression?
 - [ ] What belongs in an evaluation report?

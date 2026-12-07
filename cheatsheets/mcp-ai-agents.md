@@ -6,6 +6,7 @@ tags: [mcp, ai-agents, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/mcp-ai-agents.png
 ---
+
 # MCP & AI agents cheatsheet
 
 Learn MCP and AI agents step by step, from what the protocol is to running
@@ -27,6 +28,7 @@ safety and guardrail detail.
 Go through **Part 1** in order. Move to **Part 2** when you want to connect a
 real server. **Part 3** covers agents and safety. Try each exercise with an MCP
 host you already use.
+
 :::
 
 ## Contents {#contents}

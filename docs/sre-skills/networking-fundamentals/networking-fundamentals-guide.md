@@ -31,6 +31,7 @@ you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1–5 are the core: the layered models, IP addressing, TCP and UDP, DNS, and HTTP with TLS. Sections 6–9 are applied topics: load balancing, troubleshooting tools, firewalls and NAT, and the failures an SRE debugs most often. Section 10 is interview practice and section 11 is a one-line summary. New to networking? Read the [Networking cheat sheet](/cheatsheets/networking-fundamentals) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,38 +61,57 @@ Sections 1–5 are the core: the layered models, IP addressing, TCP and UDP, DNS
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 280" role="img" aria-labelledby="mm-netosi-title mm-netosi-desc">
+
 <title id="mm-netosi-title">The networking stack as ordered layers</title>
+
 <desc id="mm-netosi-desc">A request passes down through application, transport, network, and link/physical layers to send, and back up through the same layers on the receiving end.</desc>
+
 <defs>
+
   <marker id="mm-netosi-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="190" y="20" width="400" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="41" text-anchor="middle">Application (7)</text>
+
 <text class="mm-node-sub" x="390" y="57" text-anchor="middle">HTTP, DNS, SSH, TLS</text>
 
 <rect class="mm-n2" x="190" y="80" width="400" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="101" text-anchor="middle">Transport (4)</text>
+
 <text class="mm-node-sub" x="390" y="117" text-anchor="middle">TCP, UDP</text>
 
 <rect class="mm-n3" x="190" y="140" width="400" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="161" text-anchor="middle">Network (3)</text>
+
 <text class="mm-node-sub" x="390" y="177" text-anchor="middle">IP, ICMP, routing</text>
 
 <rect class="mm-n4" x="190" y="200" width="400" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="221" text-anchor="middle">Link / Physical (1-2)</text>
+
 <text class="mm-node-sub" x="390" y="237" text-anchor="middle">Ethernet, MAC, cables</text>
 
 <path class="mm-arrow" d="M650,30 L650,245" marker-end="url(#mm-netosi-arrow)"/>
+
 <text class="mm-flow-label" x="650" y="265" text-anchor="middle">each layer wraps the one above it</text>
+
 </svg>
 
 <p class="mental-model__caption">A layer never needs to know how the layer below it works, only that it works — which is exactly why "DNS resolves but the connection times out" points below layer 4 while "connects fine but returns a 500" is purely a layer 7 problem, and the model tells you where to stop looking once a layer is confirmed healthy.</p>
+
 </div>
 
 ## 1. The OSI and TCP/IP Models
@@ -318,6 +338,7 @@ nc -zv example.com 443                        # quick TCP port reachability chec
 ```
 
 **Diagnostic order that actually works under pressure:**
+
 1. `ping` — is the network path up at all? (note: many hosts block ICMP —
    a failed ping doesn't always mean the host is down)
 2. `dig`/`nslookup` — does the name resolve, and to the IP you expect?
@@ -360,12 +381,14 @@ connection state; security groups don't.
 ## 9. Common Failure Scenarios an SRE Debugs
 
 ### DNS propagation delay
+
 A record was changed but some clients still resolve the old IP. Cause: TTL
 hadn't expired on caching resolvers holding the old value. Mitigation:
 **lower the TTL well in advance** of a planned cutover (hours ahead, not at
 the moment of change), then raise it back afterward.
 
 ### Connection timeout vs. connection refused
+
 | Symptom | Meaning | Likely cause |
 |---|---|---|
 | **Connection timeout** | No response at all — packets go unanswered | Firewall silently dropping traffic, host unreachable/down, wrong security group, asymmetric routing |
@@ -376,6 +399,7 @@ means "investigate the network path," a refusal means "the host is
 reachable — investigate whether the service is even running."
 
 ### TLS certificate expiry
+
 Requests start failing with certificate validation errors at a predictable
 moment (the `notAfter` date) — the single most preventable class of
 outage, caught by automated cert-expiry monitoring/alerting well before the
@@ -388,12 +412,14 @@ echo | openssl s_client -connect example.com:443 2>/dev/null \
 ```
 
 ### Asymmetric routing / half-open connections
+
 A connection appears established on one side but the return path takes a
 different route (or is blocked) — common after a load balancer/NAT gateway
 change, presents as intermittent hangs rather than clean failures, and is
 diagnosed by comparing `tcpdump` captures on both ends of the connection.
 
 ### Port exhaustion
+
 A host or NAT gateway runs out of ephemeral source ports under very high
 connection churn (common with short-lived outbound connections at scale),
 presenting as sudden connection failures under load with no obvious
@@ -406,6 +432,7 @@ fixed with connection pooling/reuse or a wider ephemeral port range.
 
 **Q: Walk me through what happens between typing a URL and the page
 loading.**
+
 A: The browser first resolves the hostname via DNS (checking local cache,
 then recursive resolver, walking root → TLD → authoritative if
 uncached) to get an IP. It opens a TCP connection to that IP on port 443 via
@@ -416,6 +443,7 @@ browser then parses the HTML and repeats this process (often with cached
 DNS/reused connections) for every additional resource the page references.
 
 **Q: Why does DNS use UDP instead of TCP?**
+
 A: A DNS query/response is small and fits in a single packet in the common
 case, so UDP's lack of handshake and acknowledgment overhead makes lookups
 much faster — critical since DNS resolution sits on the front of nearly
@@ -427,6 +455,7 @@ reliability guarantees.
 **Q: What's the practical difference between a connection timeout and a
 connection refused error, and how does that change your first debugging
 step?**
+
 A: A refused connection means a TCP RST came back immediately — the host is
 reachable and something (or nothing) is listening on that port, so you
 investigate whether the service is actually running and bound to the right
@@ -449,6 +478,7 @@ throughput or non-HTTP traffic.
 **Q: A service's TLS certificate is about to expire. What's the actual
 failure mode for clients, and how should this be prevented rather than just
 fixed?**
+
 A: Once the cert passes its `notAfter` date, TLS clients that validate
 certificates properly will reject the handshake outright with a
 certificate-expired error — this isn't a degraded/slow failure, it's a hard
@@ -461,6 +491,7 @@ exactly the kind of thing that gets missed during a busy quarter.
 
 **Q: What's CIDR notation and why does `/24` matter as a default in cloud
 networking?**
+
 A: CIDR notation (`a.b.c.d/n`) specifies an IP range by fixing the first
 `n` bits as the network prefix, leaving `32-n` bits for host addresses —
 `/24` fixes the first 24 bits, leaving 8 bits (256 addresses, 254 usable)
@@ -471,6 +502,7 @@ space efficiency and having enough room to grow.
 
 **Q: How would you distinguish "the network is slow" from "the application
 is slow" when a user reports high latency?**
+
 A: Start with `ping`/`mtr` to check raw network latency and packet loss to
 the host independent of the application; if that's clean, use `curl -w`
 with timing breakdowns (DNS lookup time, TCP connect time, TLS handshake
@@ -481,6 +513,7 @@ application/backend doing the actual work slowly.
 
 **Q: Security groups vs. NACLs in a cloud VPC — what's the practical
 difference?**
+
 A: Security groups are stateful and attached at the instance/interface
 level — allowing inbound traffic automatically permits the corresponding
 outbound return traffic without a separate rule. NACLs are stateless and
@@ -494,6 +527,7 @@ per-instance access control.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Carve a /24 into eight subnets" level="beginner" stretch="Repeat with 10.20.0.0/16 split into /20 subnets and state how many you get.">
 
 Split `192.168.10.0/24` into `/27` subnets **by hand**. Write each subnet's address range and its usable host count using `2^(32 - prefix) - 2`. Then check yourself:
@@ -505,6 +539,7 @@ python3 -c "import ipaddress; print([str(s) for s in ipaddress.ip_network('192.1
 **Done when:** your list has 8 subnets from `192.168.10.0/27` to `192.168.10.224/27`, each with 30 usable hosts, and it matches the script's output.
 
 </Exercises.Task>
+
 <Exercises.Task title="Walk the diagnostic order against a real host" level="intermediate">
 
 Pick any public HTTPS site and run the guide's tools in its order: `ping -c 4`, `dig`, `nc -zv HOST 443`, then `curl -o /dev/null -s -w "%{time_total}\n" https://HOST`. Finish by reading the certificate expiry:
@@ -516,24 +551,29 @@ echo | openssl s_client -connect HOST:443 2>/dev/null | openssl x509 -noout -end
 **Done when:** you have written one sentence per tool stating which layer it tested and what it told you, and you have a `notAfter` date for the certificate.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The cutover half the users never saw">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team moves a service to a new IP and changes the DNS A record at the moment of cutover. The new servers are healthy, yet for hours some users keep reaching the old ones.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The record had a long TTL. Caching resolvers that had already looked it up kept serving the old address until their copy expired, so different users saw different answers depending on when they last resolved.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Lower the TTL hours before a planned cutover, make the change, then raise the TTL back afterwards. Lowering it at the moment of change is too late, because resolvers are still holding the old value.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

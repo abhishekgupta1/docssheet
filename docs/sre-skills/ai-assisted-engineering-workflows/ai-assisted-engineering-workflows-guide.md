@@ -30,6 +30,7 @@ Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 This guide is organised as ten numbered sections. Sections 1-4 are the core: what AI-assisted engineering means, where it fits in SRE work, how to write prompts, and which tasks you should not automate blindly. Sections 5-8 cover productivity wins, overreliance risks, team rollout, and a checklist you can reuse. Section 9 is interview practice, and section 10 is a one-line summary. New to this topic? Start with the [AI-Assisted Engineering cheat sheet](/cheatsheets/ai-assisted-engineering-workflows), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,45 +60,67 @@ This guide is organised as ten numbered sections. Sections 1-4 are the core: wha
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-aiworkflows-title mm-aiworkflows-desc">
+
 <title id="mm-aiworkflows-title">How AI assistance funnels into human judgment</title>
+
 <desc id="mm-aiworkflows-desc">Agentic tools, inline completions, and chat-based assistants all feed into a human review and decision step before a change is applied.</desc>
+
 <defs>
+
   <marker id="mm-aiworkflows-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n1" x="20" y="20" width="220" height="60" rx="10"/>
+
 <text class="mm-node-title" x="130" y="46" text-anchor="middle">Agentic tools</text>
+
 <text class="mm-node-sub" x="130" y="62" text-anchor="middle">Claude Code, Cursor</text>
 
 <rect class="mm-n2" x="280" y="20" width="220" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="46" text-anchor="middle">Inline completions</text>
+
 <text class="mm-node-sub" x="390" y="62" text-anchor="middle">Copilot, autocomplete</text>
 
 <rect class="mm-n3" x="540" y="20" width="220" height="60" rx="10"/>
+
 <text class="mm-node-title" x="650" y="46" text-anchor="middle">Chat-based</text>
+
 <text class="mm-node-sub" x="650" y="62" text-anchor="middle">explain, brainstorm</text>
 
 <path class="mm-arrow" d="M130,80 L300,150" marker-end="url(#mm-aiworkflows-arrow)"/>
+
 <path class="mm-arrow" d="M390,80 L390,150" marker-end="url(#mm-aiworkflows-arrow)"/>
+
 <path class="mm-arrow" d="M650,80 L480,150" marker-end="url(#mm-aiworkflows-arrow)"/>
 
 <rect class="mm-n5" x="250" y="150" width="280" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="176" text-anchor="middle">Human judgment</text>
+
 <text class="mm-node-sub" x="390" y="193" text-anchor="middle">review, keep, or reject</text>
 
 <path class="mm-arrow" d="M390,210 L390,238" marker-end="url(#mm-aiworkflows-arrow)"/>
 
 <rect class="mm-n4" x="290" y="240" width="200" height="50" rx="10"/>
+
 <text class="mm-node-title" x="390" y="264" text-anchor="middle">Shipped change</text>
+
 <text class="mm-node-sub" x="390" y="280" text-anchor="middle">human stays accountable</text>
+
 </svg>
 
 <p class="mental-model__caption">Every AI-assisted workflow, whatever the tool, funnels through the same choke point: a human who has context about the real system reviews and decides, so the assistant proposes but never ships anything on its own.</p>
+
 </div>
 
 ## 1. What "AI-Assisted Engineering" Actually Means Here
@@ -378,6 +401,7 @@ Before using AI assistance on a task, ask:
 
 **Q: Where do AI coding assistants add the most value in an SRE's day-to-day
 work?**
+
 A: High-value, lower-risk uses: reading and explaining unfamiliar code fast,
 drafting first-pass postmortems and runbooks from raw incident material,
 scaffolding boilerplate (tests, CI configs, DTOs), and pattern-matching
@@ -387,6 +411,7 @@ verify once produced.
 
 **Q: What's your rule for when an AI-proposed change needs human approval
 before it lands?**
+
 A: Anything read-only or investigative — querying logs, summarizing metrics,
 drafting a document — can run with light oversight. Anything that writes or
 is irreversible — a deploy, a config push, an IAM policy change, a database
@@ -396,6 +421,7 @@ human-authored infra change, not skipped because "the AI already checked it."
 
 **Q: Why is an AI-generated IAM policy or Terraform change worth extra
 scrutiny, not less?**
+
 A: Models tend toward overly permissive defaults (wildcard resources/actions)
 because a broad policy "just works" in the common case the model is
 optimizing for, without the organizational context to know the narrower
@@ -406,6 +432,7 @@ correctness.
 
 **Q: How do you write a prompt that gets a materially better result on a
 debugging task?**
+
 A: Give concrete context instead of vague intent — the actual error message,
 stack trace, and relevant code, plus any pattern you've noticed (e.g., "only
 fails in CI, 1 in 20 runs"). State constraints ("don't just add a sleep()"),
@@ -416,6 +443,7 @@ have and it doesn't.
 
 **Q: What's the risk of over-relying on AI assistants for code you don't
 fully understand yourself?**
+
 A: Two compounding risks: skill atrophy (you lose the ability to solve the
 underlying problem yourself when the AI is wrong, unavailable, or the
 problem is genuinely novel), and false confidence (AI output reads fluent
@@ -426,6 +454,7 @@ agree with this" bar as any other contribution.
 
 **Q: Should you paste production logs or customer data into a public AI
 chat tool to get help debugging?**
+
 A: Generally no, unless your organization has explicitly approved that tool
 for that data classification — pasting proprietary code, secrets, or
 customer/PII data into a third-party tool can violate data-handling policy
@@ -435,6 +464,7 @@ handling guarantees, or scrub sensitive fields before pasting.
 
 **Q: How is reviewing an AI-agent's multi-file diff different from
 reviewing a single AI-generated function?**
+
 A: A large agentic change can be locally plausible in every individual file
 while being incoherent as a whole — the agent optimizes each edit against
 its immediate context, not necessarily the full cross-file picture a human
@@ -445,6 +475,7 @@ individually looks fine.
 
 **Q: What's a concrete example of a task you'd deliberately NOT delegate to
 an AI assistant, and why?**
+
 A: Applying an IAM policy change or a production database migration
 directly, without a human review gate — even if the assistant is technically
 capable of executing it. The failure mode (overly broad permissions, an
@@ -454,6 +485,7 @@ system's risk tolerance and rollback plan.
 
 **Q: How would you know if AI-assisted development is actually helping your
 team, versus just feeling faster?**
+
 A: Track outcome signals, not activity signals — review iteration count on
 AI-assisted PRs compared to baseline, and escaped-defect rate tied back to
 AI-assisted changes, rather than something like lines of AI-suggested code
@@ -465,6 +497,7 @@ win, regardless of how fast the first draft felt.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Rewrite a weak prompt with the five techniques" level="intermediate" stretch="Run both prompts on an assistant and note where the weaker one guessed.">
 
 Take this weak prompt: **"Make the pipeline faster."** Rewrite it for a real pipeline of yours, applying the guide's techniques: concrete context, explicit constraints, a plan before code, a specified output shape, and permission to flag uncertainty.
@@ -472,6 +505,7 @@ Take this weak prompt: **"Make the pipeline faster."** Rewrite it for a real pip
 **Done when:** your prompt pastes actual data (timings or a log), states what must not change, asks for an outline before any code, names the output format (for example a unified diff), and tells the assistant to say so when it is unsure a config option exists.
 
 </Exercises.Task>
+
 <Exercises.Task title="Review an AI-generated IAM policy like a junior's pull request" level="advanced">
 
 An assistant was asked to let a reports job read files under `daily/` in the `reports-bucket` bucket, and it produced this:
@@ -490,24 +524,29 @@ Tighten it, then list the checks you would run before it is applied to anything 
 **Done when:** the policy grants only `s3:GetObject` on `arn:aws:s3:::reports-bucket/daily/*`, and your check list includes a plan or diff, a policy scanner, and an explicit human approval before apply.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The flag that did not exist">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* An engineer asks an assistant for a command to change a setting in a lesser-known CLI tool. The answer looks right, uses a tidy flag, and goes straight into a maintenance script.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The flag did not exist in the installed version of the tool. The assistant had produced something plausible-sounding, and nobody had checked it against the documentation or a dry run. The script failed on its first real run.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Models invent plausible flags, keys, and methods, especially for less common tools or versions newer than their training. Check generated commands against real documentation or a dry run before they touch anything that matters, and ask the assistant to say when it is unsure.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

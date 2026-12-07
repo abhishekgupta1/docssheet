@@ -64,44 +64,67 @@ Section 9's testing uses are expanded in [SQL for SDET](/docs/role-guides/sdet/s
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-sql-title mm-sql-desc">
+
 <title id="mm-sql-title">SQL's four sub-languages</title>
+
 <desc id="mm-sql-desc">SQL splits into four sub-languages around one core: DDL for defining schema objects, DML for manipulating data, DCL for controlling access, and TCL for controlling transactions.</desc>
+
 <defs>
+
   <marker id="mm-sql-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="305" y="115" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="390" y="145" text-anchor="middle">SQL</text>
+
 <text class="mm-node-sub" x="390" y="162" text-anchor="middle">relational query language</text>
 
 <path class="mm-arrow" d="M330,130 L210,60" marker-end="url(#mm-sql-arrow)"/>
+
 <path class="mm-arrow" d="M450,130 L585,60" marker-end="url(#mm-sql-arrow)"/>
+
 <path class="mm-arrow" d="M330,170 L210,235" marker-end="url(#mm-sql-arrow)"/>
+
 <path class="mm-arrow" d="M450,170 L585,235" marker-end="url(#mm-sql-arrow)"/>
 
 <rect class="mm-n3" x="20" y="20" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="115" y="50" text-anchor="middle">DDL</text>
+
 <text class="mm-node-sub" x="115" y="67" text-anchor="middle">CREATE, ALTER, DROP</text>
 
 <rect class="mm-n2" x="590" y="20" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="685" y="50" text-anchor="middle">DML</text>
+
 <text class="mm-node-sub" x="685" y="67" text-anchor="middle">SELECT, INSERT, UPDATE</text>
 
 <rect class="mm-n4" x="20" y="215" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="115" y="245" text-anchor="middle">DCL</text>
+
 <text class="mm-node-sub" x="115" y="262" text-anchor="middle">GRANT, REVOKE</text>
 
 <rect class="mm-n6" x="590" y="215" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="685" y="245" text-anchor="middle">TCL</text>
+
 <text class="mm-node-sub" x="685" y="262" text-anchor="middle">COMMIT, ROLLBACK</text>
+
 </svg>
 
 <p class="mental-model__caption">SQL isn't one language but four working together: DDL shapes the schema itself, DML reads and writes the rows inside it, DCL controls who can touch it, and TCL wraps changes in transactions you can commit or roll back — for an SDET, DML and TCL are the daily tools, DDL mostly for throwaway test schemas.</p>
+
 </div>
 
 ## 1. What SQL Is, in Practical Terms
@@ -382,6 +405,7 @@ FROM orders;
 | `SUM()/AVG()/COUNT() OVER (...)` | Running/partitioned aggregate without collapsing rows |
 
 **When to use which:**
+
 - **Subquery** — one-off, simple lookups, not reused elsewhere in the query.
 - **CTE** — improves readability for multi-step logic, or when the same
   derived result is referenced more than once in the query.
@@ -485,12 +509,14 @@ application-level assertions:
   -- ... run the test against the API ...
   DELETE FROM customers WHERE id = 99001;
   ```
+
 - **Backend/state validation in API and E2E tests** — after calling
   `POST /orders`, query the database directly to confirm the row was
   actually persisted correctly, not just that the API returned 201.
   ```sql
   SELECT status, total FROM orders WHERE id = :createdOrderId;
   ```
+
 - **Verifying side effects** the API response doesn't expose — an audit
   log row, a queued outbox event, a denormalized cache table.
 - **Diagnosing flaky/failing tests** — querying application logs or
@@ -519,6 +545,7 @@ the test uses to verify it.
 ## 10. Interview-Ready Q&A
 
 **Q: What's the difference between `WHERE` and `HAVING`?**
+
 A: `WHERE` filters individual rows before any grouping/aggregation happens;
 `HAVING` filters groups after `GROUP BY` and aggregate functions have been
 applied. You can't use an aggregate function like `SUM()` in a `WHERE`
@@ -527,6 +554,7 @@ evaluation — that's exactly what `HAVING` is for.
 
 **Q: Explain the difference between `INNER JOIN` and `LEFT JOIN`, with an
 example of when you'd specifically need `LEFT JOIN`.**
+
 A: `INNER JOIN` returns only rows with a match in both tables; `LEFT JOIN`
 returns all rows from the left table regardless of a match, filling in
 NULLs for right-table columns when there's no match. You need `LEFT JOIN`
@@ -557,6 +585,7 @@ data like org charts or category trees.
 
 **Q: What are the four ACID properties and why do they matter for a
 system you're testing?**
+
 A: Atomicity (all-or-nothing execution), Consistency (valid state to valid
 state, constraints always hold), Isolation (concurrent transactions don't
 see each other's uncommitted changes), and Durability (committed data
@@ -577,6 +606,7 @@ event) that the HTTP response alone wouldn't reveal.
 
 **Q: Why might adding an index make writes slower, and how do you decide
 which columns to index?**
+
 A: Every index is a separate data structure that must be updated on every
 `INSERT`/`UPDATE`/`DELETE` that touches an indexed column, so more indexes
 means more write-side work and more storage, even though reads get faster.
@@ -588,6 +618,7 @@ sequential scan before adding an index to fix it.
 
 **Q: How do you keep test data isolated between test runs without manually
 deleting rows after every test?**
+
 A: A common pattern is wrapping each test in a database transaction —
 `BEGIN` before the test, `ROLLBACK` after, regardless of pass/fail — so any
 inserts/updates the test made are automatically undone without explicit
@@ -599,6 +630,7 @@ outer test transaction, which is worth confirming before relying on it.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Find missing and orphaned rows with joins" level="intermediate" stretch="Add a fourth query using a window function that shows each order next to the customer's running total.">
 
 This uses SQLite, which is already installed on most machines (`sqlite3 test.db`). Create the guide's sample data, including the order that points at a customer who does not exist:
@@ -615,6 +647,7 @@ Write three queries: the customers who have no orders, the orders whose customer
 **Done when:** the first returns `alan@example.com`, the second returns order `104`, and the third returns customer `1` with `2` orders and `100.0`. You used a `LEFT JOIN` with `IS NULL` for the first two, and `GROUP BY` with `HAVING` for the third.
 
 </Exercises.Task>
+
 <Exercises.Task title="Watch an index change the query plan" level="advanced">
 
 On the same database, ask SQLite how it would run a lookup by customer, add the index from the guide, and ask again. SQLite's command is `EXPLAIN QUERY PLAN` (the guide's `EXPLAIN ANALYZE` is PostgreSQL syntax):
@@ -628,24 +661,29 @@ EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 1;
 **Done when:** the first plan says `SCAN orders`, the second says `SEARCH orders USING INDEX idx_orders_customer_id (customer_id=?)`, and you can name the cost of adding this index that the guide warns about.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The table where every column got an index">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* One report query is slow, and someone fixes it with an index. Encouraged by the result, the team adds an index to most of the other columns on the same table just in case.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Reads that filtered on the indexed columns got faster, but every insert, update, and delete now had to update every index as well, so write-heavy paths slowed down. The indexes also took up disk space comparable to the table itself, and most of them were never used by any query.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Index the columns used in `WHERE`, `JOIN ON`, and `ORDER BY` on large, frequently queried tables, and check the query plan to prove each index gets used. Every index is a tax on writes.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

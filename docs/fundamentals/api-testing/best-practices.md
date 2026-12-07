@@ -14,6 +14,7 @@ matter — wrong data, broken rules, security holes — and keep the suite
 reliable enough to block a release.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example, where it helps. Examples use the

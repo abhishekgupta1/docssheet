@@ -45,6 +45,7 @@ Write your own findings before opening an answer key — then count what you mis
 | 4 | List 5 differences between the two trees | 5 differences |
 
 <details>
+
 <summary>Answer key</summary>
 
 Accessibility trees as Playwright reports them (`page.locator('body').ariaSnapshot()`):
@@ -122,6 +123,7 @@ affected, fix. Don't open `fixed.html`'s source until you're done.
 | 5 | Links | 1 issue |
 
 <details>
+
 <summary>Answer key — 14 issues</summary>
 
 | # | Issue | WCAG | Who is affected | Fix |
@@ -167,6 +169,7 @@ be seen on screen at all.
 | 5 | Compare with your 14 issues: which did axe find? | See answer key |
 
 <details>
+
 <summary>Answer key</summary>
 
 ```ts title="playwright.config.ts"
@@ -247,6 +250,7 @@ status messages — as automated tests.
 **Check:** `npx playwright test` — **8 passed** (with the two axe tests).
 
 <details>
+
 <summary>Solution</summary>
 
 ```ts title="tests/keyboard.spec.ts"
@@ -334,6 +338,7 @@ button that opened it (add a small `<dialog>` to `fixed.html` first).
 | 6 | Same site: check **2.5.8 Target Size** on small icons | Note any targets under 24 × 24 px without spacing |
 
 <details>
+
 <summary>Answer key (what you should hear, roughly)</summary>
 
 Wording differs by screen reader and version. With VoiceOver + Safari on `fixed.html`:
@@ -374,6 +379,7 @@ against **WCAG 2.2 AA**.
 | 6 | CI recommendation: which checks to automate first | 5 lines |
 
 <details>
+
 <summary>What a strong report summary looks like</summary>
 
 ```text

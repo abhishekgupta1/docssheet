@@ -29,6 +29,7 @@ top-to-bottom as a course.
 
 :::tip How to use this page
 Sections 1-8 are the core: setup, anatomy of a test, locators, auto-waiting, assertions, fixtures, and the Page Object Model. Sections 9-18 cover real-world UI problems, network mocking, authentication, API and component testing, parallelism, debugging, visual testing, CI, and framework design. Section 19 compares Playwright with other tools, section 20 is interview practice, and section 21 is a one-line summary. New to Playwright? Read the [Playwright cheat sheet](/cheatsheets/playwright) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -58,53 +59,77 @@ Sections 1-8 are the core: setup, anatomy of a test, locators, auto-waiting, ass
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-pw-title mm-pw-desc">
+
 <title id="mm-pw-title">How Playwright executes a test</title>
+
 <desc id="mm-pw-desc">Fixtures set up context and feed test code, which asks a locator to find an element, which auto-waits until the element is actionable, then acts on it through a browser engine, which can have its network layer intercepted.</desc>
+
 <defs>
+
   <marker id="mm-pw-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="215" y="16" width="170" height="52" rx="10"/>
+
 <text class="mm-node-title" x="300" y="38" text-anchor="middle">Fixtures</text>
+
 <text class="mm-node-sub" x="300" y="54" text-anchor="middle">inject browser / page / context</text>
+
 <path class="mm-arrow" d="M300,68 L300,104" marker-end="url(#mm-pw-arrow)"/>
 
 <rect class="mm-n3" x="20" y="104" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="95" y="134" text-anchor="middle">Test code</text>
+
 <text class="mm-node-sub" x="95" y="151" text-anchor="middle">describes intent</text>
 
 <path class="mm-arrow" d="M170,139 L206,139" marker-end="url(#mm-pw-arrow)"/>
 
 <rect class="mm-n2" x="210" y="104" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="285" y="134" text-anchor="middle">Locator</text>
+
 <text class="mm-node-sub" x="285" y="151" text-anchor="middle">finds the element</text>
 
 <path class="mm-arrow" d="M360,139 L396,139" marker-end="url(#mm-pw-arrow)"/>
 
 <rect class="mm-n4" x="400" y="104" width="170" height="70" rx="10"/>
+
 <text class="mm-node-title" x="485" y="134" text-anchor="middle">Auto-wait</text>
+
 <text class="mm-node-sub" x="485" y="151" text-anchor="middle">retries until actionable</text>
 
 <path class="mm-arrow" d="M570,139 L606,139" marker-end="url(#mm-pw-arrow)"/>
 
 <rect class="mm-n1" x="610" y="104" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="685" y="128" text-anchor="middle">Browser</text>
+
 <text class="mm-node-sub" x="685" y="145" text-anchor="middle">Chromium / Firefox</text>
+
 <text class="mm-node-sub" x="685" y="159" text-anchor="middle">WebKit — via CDP</text>
 
 <path class="mm-arrow" d="M685,174 L685,210" marker-end="url(#mm-pw-arrow)"/>
 
 <rect class="mm-n6" x="600" y="214" width="170" height="60" rx="10"/>
+
 <text class="mm-node-title" x="685" y="240" text-anchor="middle">Network layer</text>
+
 <text class="mm-node-sub" x="685" y="256" text-anchor="middle">route() intercepts / mocks</text>
+
 </svg>
 
 <p class="mental-model__caption">Everything Playwright does routes through one loop: fixtures hand a test its browser context, a locator finds an element by role or text, auto-waiting retries until that element is truly actionable, and only then does the action fire against the real browser engine — with the network layer sitting underneath, ready to intercept or mock any request the page makes.</p>
+
 </div>
 
 ## 1. What Playwright Is and Why It Exists
@@ -233,10 +258,12 @@ that plague Selenium.
 ### Preferred locator strategies (in priority order)
 
 1. **`getByRole`** — matches how assistive tech/users perceive the page. Most resilient to markup changes.
+
    ```ts
    page.getByRole('button', { name: 'Submit' });
    page.getByRole('checkbox', { name: 'Remember me', checked: true });
    ```
+
 2. **`getByLabel`** — form fields by associated `<label>`.
 3. **`getByPlaceholder`**, **`getByText`**, **`getByAltText`**, **`getByTitle`**.
 4. **`getByTestId`** — for elements with `data-testid`, when semantic locators aren't practical. Configurable via `testIdAttribute` in config.
@@ -339,6 +366,7 @@ Fixtures are how Playwright Test provides setup/teardown and shared context to
 tests, replacing `beforeEach`-with-shared-variables patterns.
 
 ### Built-in fixtures
+
 `page`, `context`, `browser`, `browserName`, `request` (API context).
 
 ### Custom fixtures
@@ -439,16 +467,19 @@ LoginPage(page)` in every test — less boilerplate, same benefits.
 ## 9. Handling Real-World UI Complexity
 
 ### iframes
+
 ```ts
 const frame = page.frameLocator('#payment-iframe');
 await frame.getByLabel('Card number').fill('4242 4242 4242 4242');
 ```
 
 ### Shadow DOM
+
 Playwright pierces **open** shadow DOM automatically with normal locators —
 no special syntax needed.
 
 ### New tabs / popups
+
 ```ts
 const [popup] = await Promise.all([
   page.waitForEvent('popup'),
@@ -458,6 +489,7 @@ await popup.waitForLoadState();
 ```
 
 ### File upload / download
+
 ```ts
 await page.getByLabel('Upload file').setInputFiles('data/sample.pdf');
 
@@ -469,6 +501,7 @@ await download.saveAs('/tmp/export.csv');
 ```
 
 ### Dialogs (`alert`, `confirm`, `prompt`)
+
 ```ts
 page.on('dialog', async dialog => {
   await dialog.accept();
@@ -476,6 +509,7 @@ page.on('dialog', async dialog => {
 ```
 
 ### Keyboard / mouse
+
 ```ts
 await page.keyboard.press('Enter');
 await locator.hover();
@@ -678,6 +712,7 @@ jobs:
 ```
 
 Best practices for CI:
+
 - `forbidOnly: !!process.env.CI` so a stray `.only` never silently skips coverage.
 - Cache `~/.cache/ms-playwright` (or use `--with-deps` fresh) to speed up installs.
 - Upload the HTML report + traces as artifacts — the report is useless if you can't retrieve it after the job ends.
@@ -734,6 +769,7 @@ login from every test to once per suite run (or per role).
 
 **Q: How would you test that an API failure shows the right error UI, if the
 backend rarely fails?**
+
 A: `page.route()` to intercept the specific endpoint and `route.fulfill()`
 with a 500/4xx mock response, or `route.abort()` to simulate a network
 failure — no backend cooperation required.
@@ -745,6 +781,7 @@ fresh browser process per test.
 
 **Q: What causes a test to time out even though the element is clearly
 visible in the screenshot?**
+
 A: An actionability check other than visibility is failing — commonly an
 overlay/modal intercepting pointer events, or the element being mid-animation
 (stability check). The error message names the exact failed check; the trace
@@ -759,6 +796,7 @@ cadence.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Assert on a delayed message without any sleep" level="intermediate" stretch="Raise the delay to 7000 and read the failure, then give just that assertion a longer timeout with the timeout option.">
 
 In a project with `@playwright/test` installed (`npm i -D @playwright/test` and `npx playwright install chromium`), save this as `tests/save.spec.ts`. The status message appears one second after you click:
@@ -792,6 +830,7 @@ Run it with `npx playwright test`. Then change the delay in the script from `100
 **Done when:** the first run passes with no `waitForTimeout`, and the second fails with a message naming the locator (`getByRole('status')`), the expected and received text, and `Timeout: 5000ms`.
 
 </Exercises.Task>
+
 <Exercises.Task title="Mock a page and its API, including the failure case" level="advanced">
 
 Serve both the page and the API from `page.route` so no backend is needed, and test the success and failure paths:
@@ -844,24 +883,29 @@ test('shows an error when the API fails', async ({ page }) => {
 **Done when:** both tests pass without touching a real server, and you can explain why the second test exercises an error path that would be hard to trigger against a healthy backend.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The page that never went idle">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team makes every test wait for the network to go idle after each navigation, believing it is the safest possible wait. The app polls a status endpoint and sends analytics beacons in the background.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The network never reached idle on some pages, so those tests sat until the timeout and failed for no functional reason, while other pages passed. The wait looked safe but depended on background traffic the tests did not control.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Modern apps with polling, websockets, or beacons may never go idle. Wait for something specific instead, such as a particular response or a visible piece of UI, and let web-first assertions retry until it appears.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

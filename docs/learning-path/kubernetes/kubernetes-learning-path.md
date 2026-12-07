@@ -50,6 +50,7 @@ kubectl config set-context --current --namespace practice
 [YAML manifests](/cheatsheets/kubernetes#manifests)
 
 **Tasks:**
+
 1. Write a manifest `shop.yaml` for a Deployment `shop` running 3 replicas of `nginx:1.27`, and apply it.
 2. Delete two of its pods at once and watch them come back.
 3. Scale it to 5 by editing the file (not with `kubectl scale`) and applying again.
@@ -58,6 +59,7 @@ kubectl config set-context --current --namespace practice
 deleted were replaced with new names.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -93,6 +95,7 @@ kubectl get deployment shop -o jsonpath='{.status.readyReplicas}'; echo   # 5
 </details>
 
 **Check yourself:**
+
 - [ ] Which object actually recreated the deleted pods?
 - [ ] Why is editing the file and re-applying better than `kubectl scale` in a team?
 
@@ -105,6 +108,7 @@ kubectl get deployment shop -o jsonpath='{.status.readyReplicas}'; echo   # 5
 [Namespaces & contexts](/cheatsheets/kubernetes#namespaces)
 
 **Tasks:**
+
 1. Deploy 3 replicas of `hashicorp/http-echo`, each answering with its own pod name.
 2. Put a Service `echo` in front of them.
 3. From a client pod, call the Service 20 times and count how many *different* pods answered.
@@ -112,6 +116,7 @@ kubectl get deployment shop -o jsonpath='{.status.readyReplicas}'; echo   # 5
 **Check:** the count is more than 1 — one name, many pods behind it.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -160,6 +165,7 @@ kubectl logs client | sort -u | wc -l                     # 2 or 3 different pod
 between `<<'EOF'` and `EOF`), which keeps the solution in one script.
 
 **Check yourself:**
+
 - [ ] What does the Service use to decide which pods get traffic?
 - [ ] What happens to traffic if you change one pod's `app` label?
 
@@ -170,6 +176,7 @@ between `<<'EOF'` and `EOF`), which keeps the solution in one script.
 **Learn:** [ConfigMaps & Secrets](/cheatsheets/kubernetes#config)
 
 **Tasks:**
+
 1. Create a ConfigMap `shop-config` with `THEME=light`, and a Secret `shop-secret` with `API_KEY=abc123`.
 2. Run a Deployment whose container prints both values every few seconds.
 3. Change the theme to `dark` and make the running app pick it up.
@@ -178,6 +185,7 @@ between `<<'EOF'` and `EOF`), which keeps the solution in one script.
 appears in the Deployment's YAML (`kubectl get deploy -o yaml`).
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -218,6 +226,7 @@ kubectl get deployment printer -o yaml | grep abc123 || echo "not in the Deploym
 </details>
 
 **Check yourself:**
+
 - [ ] Why did the app need a restart to see the new theme?
 - [ ] Who in your team should be allowed to read `shop-secret`?
 
@@ -230,6 +239,7 @@ kubectl get deployment printer -o yaml | grep abc123 || echo "not in the Deploym
 [Rolling updates & rollbacks](/cheatsheets/kubernetes#rollouts)
 
 **Tasks:**
+
 1. Deploy `nginx:1.27` with 3 replicas, a readiness probe, requests and limits, and a rolling-update strategy that never drops below 3 ready pods.
 2. Release `nginx:1.27-alpine` and watch it roll out.
 3. Release a broken image tag. Show that the 3 old pods keep running, then roll back.
@@ -238,6 +248,7 @@ kubectl get deployment printer -o yaml | grep abc123 || echo "not in the Deploym
 ready, and the QoS class is `Burstable`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -285,6 +296,7 @@ kubectl get pods -l app=web -o jsonpath='{.items[0].status.qosClass}'; echo     
 </details>
 
 **Check yourself:**
+
 - [ ] Which setting guaranteed the broken release never reduced capacity?
 - [ ] What would happen without a readiness probe?
 
@@ -297,6 +309,7 @@ kubectl get pods -l app=web -o jsonpath='{.items[0].status.qosClass}'; echo     
 [StatefulSets](/cheatsheets/kubernetes#statefulsets)
 
 **Tasks:**
+
 1. Create a 1 GiB PersistentVolumeClaim `reports`.
 2. Run a Job that writes a report file into it.
 3. Run a second, separate Job that reads the file — proving the data outlived the first pod.
@@ -306,6 +319,7 @@ kubectl get pods -l app=web -o jsonpath='{.items[0].status.qosClass}'; echo     
 `kubectl get cronjob nightly-report` shows the schedule `0 2 * * *`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -356,6 +370,7 @@ kubectl get cronjob nightly-report -o jsonpath='{.spec.schedule}'; echo   # 0 2 
 </details>
 
 **Check yourself:**
+
 - [ ] What would the reader have printed without the PVC?
 - [ ] How would you run the CronJob once, right now, to test it?
 
@@ -369,6 +384,7 @@ kubectl get cronjob nightly-report -o jsonpath='{.spec.schedule}'; echo   # 0 2 
 [Kustomize & Helm](/cheatsheets/kubernetes#kustomize-helm)
 
 **Tasks:**
+
 1. Create three broken pods — one crashing, one with a bad image, one asking for more CPU than exists — and diagnose each using only `get`, `describe`, and `logs`.
 2. Create a ServiceAccount `viewer` that can read pods and logs but cannot delete anything.
 3. Make a Kustomize overlay that deploys the Milestone 1 app as `staging-shop` with 1 replica.
@@ -378,6 +394,7 @@ answers `yes` for reading and `no` for deleting; `kubectl get deploy` shows
 `staging-shop` with 1 replica.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -442,6 +459,7 @@ kubectl get deployment staging-shop -o jsonpath='{.spec.replicas}'; echo    # 1
 </details>
 
 **Check yourself:**
+
 - [ ] Which command told you *why* each pod was broken?
 - [ ] Why give the viewer `pods/log` separately from `pods`?
 

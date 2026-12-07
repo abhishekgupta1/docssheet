@@ -31,6 +31,7 @@ you can also read top-to-bottom.
 
 :::tip How to use this page
 This guide is organised as fourteen numbered sections. Sections 1-6 are the core building blocks: shared responsibility, compute, storage, networking, IAM, and databases. Sections 7-10 cover high availability, monitoring, cost, and common architecture patterns. Section 11 lists exam and interview gotchas, section 12 is the AWS CLI, and sections 13-14 are interview Q&A and a one-line summary. New to AWS? Start with the [AWS cheat sheet](/cheatsheets/aws), then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,41 +61,59 @@ This guide is organised as fourteen numbered sections. Sections 1-6 are the core
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 240" role="img" aria-labelledby="mm-aws-title mm-aws-desc">
+
 <title id="mm-aws-title">The AWS shared responsibility split</title>
+
 <desc id="mm-aws-desc">AWS owns security of the cloud, covering data centers and hardware, while the customer owns security in the cloud, covering configuration, IAM, and data.</desc>
+
 <defs>
+
   <marker id="mm-aws-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <path class="mm-arrow" d="M390,20 L390,220"/>
 
 <rect class="mm-n3" x="30" y="30" width="330" height="60" rx="10"/>
+
 <text class="mm-node-title" x="195" y="56" text-anchor="middle">AWS</text>
+
 <text class="mm-node-sub" x="195" y="73" text-anchor="middle">security OF the cloud</text>
 
 <path class="mm-arrow" d="M195,90 L195,118" marker-end="url(#mm-aws-arrow)"/>
 
 <rect class="mm-n1" x="30" y="120" width="330" height="70" rx="10"/>
+
 <text class="mm-node-title" x="195" y="150" text-anchor="middle">Data centers &amp; hardware</text>
+
 <text class="mm-node-sub" x="195" y="167" text-anchor="middle">regions, AZs, network infra</text>
 
 <rect class="mm-n5" x="420" y="30" width="330" height="60" rx="10"/>
+
 <text class="mm-node-title" x="585" y="56" text-anchor="middle">Customer</text>
+
 <text class="mm-node-sub" x="585" y="73" text-anchor="middle">security IN the cloud</text>
 
 <path class="mm-arrow" d="M585,90 L585,118" marker-end="url(#mm-aws-arrow)"/>
 
 <rect class="mm-n4" x="420" y="120" width="330" height="70" rx="10"/>
+
 <text class="mm-node-title" x="585" y="150" text-anchor="middle">Your configuration</text>
+
 <text class="mm-node-sub" x="585" y="167" text-anchor="middle">IAM, encryption, security groups</text>
+
 </svg>
 
 <p class="mental-model__caption">Every architecture decision sits on one side of this line: AWS is always accountable for the physical infrastructure underneath, while the customer is always accountable for how identity, data, and configuration are set up on top of it — and that line itself shifts higher as you move from EC2 toward fully managed services like Lambda.</p>
+
 </div>
 
 ## 1. The Shared Responsibility Model
@@ -586,6 +605,7 @@ aws autoscaling create-auto-scaling-group \
 ```
 
 Scaling policy types:
+
 - **Target tracking** — hold a metric (e.g., avg CPU 50%) steady;
   simplest, recommended default.
 - **Step scaling** — add/remove capacity in steps based on alarm breach
@@ -942,6 +962,7 @@ solve different problems and are commonly used together.
 
 **Q: What's the difference between a Security Group and a Network ACL, and
 why does it matter operationally?**
+
 A: Security groups are stateful and attached to instances/ENIs — allow rules
 only, and return traffic is automatically permitted regardless of outbound
 rules. NACLs are stateless and applied at the subnet level — they support
@@ -952,6 +973,7 @@ breaks with NACLs" debugging trap.
 
 **Q: How would you design a highly available three-tier web application on
 AWS?**
+
 A: Public subnets in at least two AZs hosting an ALB; an Auto Scaling Group
 of app servers in private subnets across those same AZs, registered to the
 ALB's target group with health checks; an RDS instance in Multi-AZ mode in
@@ -961,6 +983,7 @@ tier spans multiple AZs so no single AZ failure takes down the app.
 
 **Q: What's the difference between ECS and EKS, and when would you pick
 one over the other?**
+
 A: Both run containers on AWS; ECS is AWS's own orchestrator with a simpler
 mental model and no separate control-plane cost, while EKS is managed
 Kubernetes, API-compatible with upstream K8s. Choose EKS when you need
@@ -971,6 +994,7 @@ either.
 
 **Q: Why use a NAT Gateway instead of just putting instances in a public
 subnet?**
+
 A: Defense in depth — instances handling sensitive workloads (app servers,
 databases) shouldn't be directly reachable from the internet even if
 firewall rules are theoretically correct; a misconfigured security group on
@@ -981,6 +1005,7 @@ ever accepting inbound connections.
 
 **Q: How does DynamoDB achieve consistent low-latency performance at any
 scale, and what's the most common way to break that?**
+
 A: It partitions data by hash of the partition key across many physical
 storage nodes, so requests spread evenly if the key has high cardinality.
 The most common way to break it is poor key design — a partition key with
@@ -991,6 +1016,7 @@ overall provisioned/on-demand capacity looks sufficient.
 
 **Q: What's the actual cost/availability trade-off of going multi-region
 versus multi-AZ?**
+
 A: Multi-AZ already protects against the far more common failure mode — a
 single data center or AZ going down — with relatively low complexity since
 AZs are low-latency-linked within a region. Multi-region protects against a
@@ -1002,6 +1028,7 @@ actual RTO/RPO requirements, not a default.
 
 **Q: How should the AWS CLI authenticate in a way that avoids long-lived
 credentials?**
+
 A: For human access, SSO via IAM Identity Center (`aws configure sso` /
 `aws sso login`) — it caches a short-lived token instead of writing access
 keys to disk. For cross-account or service access, `sts:AssumeRole` (or,
@@ -1013,6 +1040,7 @@ avoid ever needing them.
 
 **Q: What's the difference between a permission boundary and a Service
 Control Policy?**
+
 A: Both are ceilings rather than grants — neither can give a principal
 permissions on its own. A permission boundary is attached to a single IAM
 user or role and caps the maximum privilege *that identity* can ever have,
@@ -1024,6 +1052,7 @@ regardless of what any individual identity policy grants.
 
 **Q: Why doesn't a plain CNAME work at a domain's zone apex, and how does
 Route 53 solve it?**
+
 A: DNS spec forbids a CNAME from coexisting with other record types at the
 same name, and the zone apex (`example.com`, not `www.example.com`) always
 needs NS/SOA records — so a CNAME there is invalid. Route 53's proprietary
@@ -1034,6 +1063,7 @@ is why it's the standard way to point a bare domain at AWS infrastructure.
 
 **Q: How do you keep an AWS bill under control at the architecture level,
 not just with a monthly budget alert?**
+
 A: Treat cost as a design input, not an afterthought: rightsize continuously
 using Compute Optimizer and CloudWatch utilization data (the highest-ROI,
 lowest-risk lever), commit predictable baseline load to Savings Plans, push
@@ -1058,6 +1088,7 @@ response to a discrete event.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Confirm who you are before you do anything" level="intermediate" stretch="Set AWS_PROFILE to a different profile and re-run get-caller-identity, then name which link of the credential resolution order changed.">
 
 In a sandbox account, run the two identity checks the guide recommends, then use `--query` to keep only what you need:
@@ -1071,6 +1102,7 @@ aws s3api list-buckets --query "Buckets[].Name" --output text
 **Done when:** both identity commands point at the account and profile you expect, and the last command prints bucket names only, as plain text.
 
 </Exercises.Task>
+
 <Exercises.Task title="Debug a 403 without trial and error" level="advanced">
 
 In a sandbox account, create a role whose permission policy allows only `s3:GetObject` and `s3:PutObject` on `arn:aws:s3:::EXAMPLE-BUCKET/*`. Then test it with no side effects:
@@ -1085,24 +1117,29 @@ aws iam simulate-principal-policy \
 **Done when:** the result shows `allowed` for `s3:PutObject` and `implicitDeny` for `s3:DeleteObject`, and you can say why the second is denied even though no policy says Deny.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The 443 rule that worked on paper">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team tightens a subnet's network ACL to allow inbound port 443 only. The security groups are unchanged, yet the website stops responding.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Network ACLs are stateless. The inbound rule let requests in, but there was no outbound rule for the ephemeral port range (1024 to 65535), so every response was silently dropped. A security group would never have caused this, because it automatically permits the return leg.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Treat security groups and network ACLs as different tools. A stateless ACL needs rules for both directions, so when traffic vanishes after an ACL change, check the return path first.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

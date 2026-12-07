@@ -80,6 +80,7 @@ manual-testing-portfolio/
 **Work on:** [Login test suite](/docs/learning-path/manual-testing/milestones-and-mini-projects#milestone-1)
 
 **Check yourself:**
+
 - [ ] Why write the expected result before running the step?
 - [ ] What makes a test case repeatable by someone else?
 - [ ] When is a checklist better than a detailed test case?
@@ -93,6 +94,7 @@ Quick Reference: [Bug report template](/docs/fundamentals/manual-testing/manual-
 **Work on:** [Bug hunt: problem_user](/docs/learning-path/manual-testing/milestones-and-mini-projects#milestone-2)
 
 **Check yourself:**
+
 - [ ] What goes in a good bug title?
 - [ ] Who usually sets severity, and who sets priority?
 - [ ] Why compare `problem_user` with `standard_user` before reporting?
@@ -111,6 +113,7 @@ Quick Reference: [Which technique?](/docs/fundamentals/manual-testing/manual-tes
 **Then read:** [Best Practices](/docs/fundamentals/manual-testing/best-practices), sections 1–5.
 
 **Check yourself:**
+
 - [ ] Why test invalid values one at a time?
 - [ ] Which six values do you test for a range of 1 to 10?
 - [ ] Why are forbidden state transitions worth testing?
@@ -127,6 +130,7 @@ Quick Reference: [Heuristics](/docs/fundamentals/manual-testing/manual-testing-q
 **Work on:** [Sessions on three buggy users](/docs/learning-path/manual-testing/milestones-and-mini-projects#milestone-4)
 
 **Check yourself:**
+
 - [ ] What are the three parts of a charter?
 - [ ] Name three oracles you can use when there is no spec.
 - [ ] Where do you look when the screen shows no error but something failed?
@@ -141,6 +145,7 @@ Quick Reference: [Heuristics](/docs/fundamentals/manual-testing/manual-testing-q
 **Work on:** [Risk table + regression pack](/docs/learning-path/manual-testing/milestones-and-mini-projects#milestone-5)
 
 **Check yourself:**
+
 - [ ] What two numbers make a risk score?
 - [ ] What's the difference between re-testing and regression testing?
 - [ ] Which regression checks would you automate first, and why?
@@ -158,6 +163,7 @@ Quick Reference: [Test summary template](/docs/fundamentals/manual-testing/manua
 **Then read:** [Best Practices](/docs/fundamentals/manual-testing/best-practices), sections 6–12.
 
 **Check yourself:**
+
 - [ ] What goes in the first line of a test summary?
 - [ ] Why report what was *not* tested?
 - [ ] How do you calculate defect removal efficiency?

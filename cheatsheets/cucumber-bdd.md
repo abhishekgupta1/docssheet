@@ -28,6 +28,7 @@ The step definitions use Java. Go through **Part 1** in order. Move to
 **Part 2** once you can write a scenario and bind its steps, and to **Part 3**
 when you want to organise and filter a growing suite. Type the examples
 yourself instead of copying them.
+
 :::
 
 ## Contents {#contents}

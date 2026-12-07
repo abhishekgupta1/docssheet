@@ -54,6 +54,7 @@ window. Don't log in yet.
 | 6 | Write a 10-line login checklist for future regression runs | A checklist anyone on the team can run |
 
 <details>
+
 <summary>Answer key</summary>
 
 | Case | Actual message on saucedemo.com |
@@ -70,6 +71,7 @@ window. Don't log in yet.
 Every error also shows a red ✗ icon in both fields.
 
 Questions worth raising (not bugs yet — ask the product owner):
+
 - Should spaces around a username be trimmed? Most sites do.
 - The wrong-password message doesn't say which field is wrong — that's **good**
   for security (attackers can't learn which usernames exist).
@@ -105,6 +107,7 @@ for the second so the sessions don't mix).
 | 7 | Write a full bug report for each, with severity | **6+ reports** |
 
 <details>
+
 <summary>Answer key — 7 bugs</summary>
 
 | # | Bug | Suggested severity |
@@ -159,6 +162,7 @@ R5  A code is Active until used or until 23:59 on its end date, then Expired.
 | 5 | Three questions for the product owner — things the spec doesn't say | 3 questions |
 
 <details>
+
 <summary>Answer key</summary>
 
 **1. Partitions for the code text**
@@ -240,6 +244,7 @@ Keep DevTools open on the **Console** tab.
 | C | Explore login and page speed with `performance_glitch_user` to discover timing problems | 1+ finding |
 
 <details>
+
 <summary>Answer key</summary>
 
 **Session A — `error_user`**
@@ -295,6 +300,7 @@ use numbers and a comparison instead.
 | 6 | Mark 10 regression lines you'd automate first | 10 marked, with a reason each |
 
 <details>
+
 <summary>Answer key</summary>
 
 **1. A reasonable risk table** (your scores can differ — the reasoning matters)
@@ -364,6 +370,7 @@ builds or customer segments, and deliver a full test cycle.
 | 6 | Metrics | Cases run/passed/failed, bugs by severity, defect removal efficiency for an imagined "5 bugs found by users later" |
 
 <details>
+
 <summary>Answer key — what a strong summary looks like</summary>
 
 ```text

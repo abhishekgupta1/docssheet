@@ -21,13 +21,14 @@ Every test on this page was run and passes (axe-core 4.13). Want the longer
 story? The accessibility testing guide
 covers the laws and the audit service.
 
-
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Accessibility testing learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/accessibility-testing/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/accessibility-testing/accessibility-testing-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/accessibility-testing/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page
@@ -87,6 +88,7 @@ npx http-server site -p 8080          # then open http://localhost:8080/broken.h
 ```
 
 <details>
+
 <summary><code>site/broken.html</code> — 14 accessibility problems (don't peek at the list in the milestones yet)</summary>
 
 ```html title="site/broken.html"
@@ -136,6 +138,7 @@ npx http-server site -p 8080          # then open http://localhost:8080/broken.h
 </details>
 
 <details>
+
 <summary><code>site/fixed.html</code> — the same page, fixed</summary>
 
 ```html title="site/fixed.html"
@@ -271,6 +274,7 @@ Laws that use it (simplified): the **European Accessibility Act** (EU, in
 force since 28 June 2025), the **ADA** (US; courts apply it to websites and apps),
 **Section 508** (US federal), the **Equality Act** (UK), and others. Details
 in the accessibility guide.
+
 This is not legal advice — you test against the technical standard.
 
 </div>

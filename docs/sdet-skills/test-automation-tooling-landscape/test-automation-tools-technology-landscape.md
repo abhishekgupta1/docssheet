@@ -13,6 +13,7 @@ image: /img/social/test-automation-tools-technology-landscape.png
 
 **Type**: Master Reference Guide
 **Difficulty**: ⭐⭐⭐ (Intermediate–Advanced)
+
 **Domain**: Test Automation Tooling Landscape
 **Audience**: SDETs, QA Engineers, Automation Engineers, Test Automation Architects, SREs, DevOps Engineers, Engineering Managers, developers new to testing, and engineers planning an SDET → SRE transition
 **Created**: 2026-08-23
@@ -32,6 +33,7 @@ image: /img/social/test-automation-tools-technology-landscape.png
 
 :::tip How to use this page
 This page is a map of tools, organised by kind of testing. Start with the Executive Summary, Introduction, and Test Automation Pyramid (section 2), then jump to the sections for your area, such as web UI (3), mobile (4), API (5), unit (6), and performance (8). Sections 15-21 cover CI/CD, cloud, Kubernetes, observability, reporting, AI, and architecture. Sections 22-30 help you choose a stack and avoid common mistakes. New here? Read the [Tooling Landscape cheat sheet](/cheatsheets/test-automation-tooling-landscape) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -52,63 +54,89 @@ This page is a map of tools, organised by kind of testing. Start with the Execut
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-landscape-title mm-landscape-desc">
+
 <title id="mm-landscape-title">The ecosystem as a feedback loop from application to AI and back</title>
+
 <desc id="mm-landscape-desc">Application code flows through test automation, CI/CD, and infrastructure into observability and reliability, and AI-assisted generation and failure analysis feed back into test automation, closing the loop rather than ending it.</desc>
+
 <defs>
+
   <marker id="mm-landscape-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n5" x="10" y="30" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="95" y="53" text-anchor="middle">Application</text>
+
 <text class="mm-node-sub" x="95" y="69" text-anchor="middle">the system under test</text>
 
 <path class="mm-arrow" d="M180,57 L195,57" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n1" x="200" y="30" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="285" y="53" text-anchor="middle">Test Automation</text>
+
 <text class="mm-node-sub" x="285" y="69" text-anchor="middle">unit → API → E2E → chaos</text>
 
 <path class="mm-arrow" d="M370,57 L385,57" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n2" x="390" y="30" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="475" y="53" text-anchor="middle">CI/CD</text>
+
 <text class="mm-node-sub" x="475" y="69" text-anchor="middle">gates every change</text>
 
 <path class="mm-arrow" d="M560,57 L575,57" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n3" x="580" y="30" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="665" y="53" text-anchor="middle">Infrastructure</text>
+
 <text class="mm-node-sub" x="665" y="69" text-anchor="middle">IaC, Kubernetes, cloud</text>
 
 <path class="mm-arrow" d="M665,85 L665,200" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n4" x="580" y="200" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="665" y="223" text-anchor="middle">Observability</text>
+
 <text class="mm-node-sub" x="665" y="239" text-anchor="middle">traces, metrics, logs</text>
 
 <path class="mm-arrow" d="M580,227 L565,227" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n6" x="390" y="200" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="475" y="223" text-anchor="middle">Reliability</text>
+
 <text class="mm-node-sub" x="475" y="239" text-anchor="middle">SLOs, error budgets, SRE</text>
 
 <path class="mm-arrow" d="M390,227 L375,227" marker-end="url(#mm-landscape-arrow)"/>
 
 <rect class="mm-n5" x="200" y="200" width="170" height="55" rx="10"/>
+
 <text class="mm-node-title" x="285" y="223" text-anchor="middle">AI</text>
+
 <text class="mm-node-sub" x="285" y="239" text-anchor="middle">generation, triage, root cause</text>
 
 <path class="mm-arrow" d="M285,200 L285,90" stroke-dasharray="4,3" marker-end="url(#mm-landscape-arrow)"/>
+
 <text class="mm-flow-label" x="330" y="145" text-anchor="middle">feedback:</text>
+
 <text class="mm-flow-label" x="330" y="158" text-anchor="middle">AI feeds back into automation</text>
+
 </svg>
 
 <p class="mental-model__caption">Reading the ecosystem as a feedback loop, not a line: application code flows through test automation, CI/CD, and infrastructure into observability and reliability — and AI-assisted generation and failure analysis loop back into test automation, continuously improving the layer the loop started from.</p>
+
 </div>
 
 ## Executive Summary
@@ -1557,6 +1585,7 @@ No single tool in this guide is "the best" in isolation — each is the right ch
 ---
 
 **Related Resources in This Domain**:
+
 - Functional Test Automation
 - Quality & Non-Functional Testing
 - Distributed Systems & Resilience Testing

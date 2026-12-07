@@ -14,6 +14,7 @@ build should always mean a real problem. They apply to SDETs, developers and
 anyone writing UI or API tests, in any tool.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - A bad-vs-good example, where it helps. Examples use Playwright + TypeScript

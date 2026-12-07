@@ -15,11 +15,13 @@ reporting — for systems you are authorised to test.
 Everything here assumes written permission and a defined scope, or a legal
 practice target (Juice Shop, PortSwigger Academy, DVWA, WebGoat). See the
 [cheat sheet's scope section](/cheatsheets/security-testing#scope).
+
 :::
 
 :::tip How to use this page
 New to security testing? Start with the [security cheat sheet](/cheatsheets/security-testing).
 For the ordered plan, see the [security learning path](/docs/learning-path/security-testing/implementation-roadmap).
+
 :::
 
 ## Quick Navigation

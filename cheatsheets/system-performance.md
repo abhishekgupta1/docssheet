@@ -6,34 +6,49 @@ tags: [system-performance, linux, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/system-performance.png
 ---
+
 # System performance cheatsheet
+
 Learn system performance analysis step by step, from the USE and RED methods to
 a full diagnosis order. Each section has three parts:
+
 - **In short** — the idea in one sentence.
 - **Example** — commands or a list with a comment on what each does.
 - **Try it** — a tiny exercise to check you understood.
+
 Want the longer story behind a topic? The [complete guide](/docs/sre-skills/system-performance/system-performance-guide)
 walks through a full "server is slow" diagnosis.
+
 <a class="topic-crosslink" href="/docs/sre-skills/system-performance/system-performance-guide">📖 Full guide: System Performance →</a>
+
 <LevelBadge level="intermediate" />
+
 :::tip How to use this page
 The commands are for Linux. Go through **Part 1** in order to learn the two
 methods. Use **Part 2** to check one resource at a time, and **Part 3** when you
 need a full diagnosis. Run each command on a real machine as you read.
+
 :::
+
 ## Contents {#contents}
+
 **[Part 1 — Beginner](#part-1)**:
 [The USE method](#use-method) ·
 [The RED method](#red-method)
+
 **[Part 2 — Core](#part-2)**:
 [CPU](#cpu) ·
 [Memory](#memory) ·
 [Disk I/O](#disk-io) ·
 [Network](#network)
+
 **[Part 3 — Advanced](#part-3)**:
 [Diagnostic order](#diagnostic-order)
+
 ## Part 1 — Beginner {#part-1}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 1. The USE method {#use-method}
@@ -52,6 +67,7 @@ bottleneck signal.**
 **Try it:** for the disk, say what each of the three words would mean.
 
 </div>
+
 <div class="cheat-card">
 
 #### 2. The RED method {#red-method}
@@ -65,9 +81,13 @@ you what users feel; USE tells you why.
 pages", and which for "why is the CPU hot". (Answer: RED, then USE.)
 
 </div>
+
 </div>
+
 ## Part 2 — Core {#part-2}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 3. CPU {#cpu}
@@ -83,6 +103,7 @@ top / htop      # live view of the busiest processes
 **Try it:** run `mpstat 1` and watch for one core much busier than the rest.
 
 </div>
+
 <div class="cheat-card">
 
 #### 4. Memory {#memory}
@@ -97,6 +118,7 @@ vmstat 1        # si/so = swap in/out — nonzero is a red flag
 **Try it:** run `vmstat 1` and read the `si` and `so` columns.
 
 </div>
+
 <div class="cheat-card">
 
 #### 5. Disk I/O {#disk-io}
@@ -112,6 +134,7 @@ High `await` with low `%util` = the disk itself is slow, not overloaded.
 **Try it:** run `iostat -x 1` and find the three columns named above.
 
 </div>
+
 <div class="cheat-card">
 
 #### 6. Network {#network}
@@ -126,9 +149,13 @@ sar -n DEV 1    # interface throughput
 **Try it:** run `ss -s` and note the total number of sockets.
 
 </div>
+
 </div>
+
 ## Part 3 — Advanced {#part-3}
+
 <div class="cheat-sheet cheat-sheet--sre cheat-sheet--stack">
+
 <div class="cheat-card">
 
 #### 7. Diagnostic order {#diagnostic-order}
@@ -148,4 +175,5 @@ has the worked example "Diagnosing the Server Is Slow".
 busiest.
 
 </div>
+
 </div>

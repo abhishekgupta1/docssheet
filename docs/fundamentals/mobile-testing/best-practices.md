@@ -14,12 +14,14 @@ users hit, and keep automation stable across two platforms. They apply to
 manual testers, SDETs and mobile developers.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 
 :::tip How to use this page
 Read it once after Part 2 of the [mobile testing cheat sheet](/cheatsheets/mobile-testing),
 then use [the checklist at the end](#10-pre-release-checklist) before each release.
+
 :::
 
 ---

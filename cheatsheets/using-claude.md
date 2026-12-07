@@ -6,6 +6,7 @@ tags: [claude, ai, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/using-claude.png
 ---
+
 # Claude cheatsheet
 
 Learn Claude step by step, from what it is to getting reliable results from it.
@@ -26,6 +27,7 @@ walks through it in more depth.
 Go through **Part 1** in order. Move to **Part 2** once you have used Claude for
 a few tasks. **Part 3** is a checklist to apply to important work. Try each
 exercise in a real chat.
+
 :::
 
 ## Contents {#contents}

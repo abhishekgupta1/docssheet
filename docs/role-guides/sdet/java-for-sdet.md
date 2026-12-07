@@ -8,9 +8,11 @@ image: /img/social/java-for-sdet.png
 ---
 
 # Java for SDET
+
 ## How the Fundamentals Help You Test Software
 
 **SDET** means **Software Development Engineer in Test**.
+
 An SDET writes code that tests other code, and builds the tools and frameworks
 other people use to test.
 

@@ -6,6 +6,7 @@ tags: [clean-architecture, sde, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/clean-architecture.png
 ---
+
 # Clean Architecture cheatsheet
 
 Learn Clean Architecture step by step, from the Dependency Rule to enforcing it
@@ -28,6 +29,7 @@ Go through **Part 1** in order to learn the rule and the layers. Move to
 **Part 2** to see ports, use cases, and adapters in Python. **Part 3** covers
 related styles, enforcement, and when to use it at all. Sketch the examples in
 your own project.
+
 :::
 
 ## Contents {#contents}

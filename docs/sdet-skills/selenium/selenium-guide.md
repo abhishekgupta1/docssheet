@@ -30,6 +30,7 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 :::tip How to use this page
 Sections 1-4 are the core: how Selenium works, locators, waits, and the Page Object Model. Sections 5-9 go deeper into frames and alerts, Selenium Grid, the Actions API, flakiness pitfalls, and CI integration. Section 10 is interview practice and section 11 is a one-line summary. New to Selenium? Read the [Selenium cheat sheet](/cheatsheets/selenium) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -59,38 +60,59 @@ Sections 1-4 are the core: how Selenium works, locators, waits, and the Page Obj
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 220" role="img" aria-labelledby="mm-selenium-title mm-selenium-desc">
+
 <title id="mm-selenium-title">How a Selenium command reaches the real browser</title>
+
 <desc id="mm-selenium-desc">Test code calls the Selenium client library, which sends a JSON command over HTTP using the W3C WebDriver protocol to a browser-specific driver binary, which drives the actual browser.</desc>
+
 <defs>
+
   <marker id="mm-selenium-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="80" width="150" height="70" rx="10"/>
+
 <text class="mm-node-title" x="95" y="110" text-anchor="middle">Test code</text>
+
 <text class="mm-node-sub" x="95" y="127" text-anchor="middle">driver.findElement(...)</text>
+
 <path class="mm-arrow" d="M170,115 L200,115" marker-end="url(#mm-selenium-arrow)"/>
 
 <rect class="mm-n2" x="204" y="80" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="299" y="110" text-anchor="middle">WebDriver client</text>
+
 <text class="mm-node-sub" x="299" y="127" text-anchor="middle">JSON over HTTP</text>
+
 <path class="mm-arrow" d="M394,115 L420,115" marker-end="url(#mm-selenium-arrow)"/>
 
 <rect class="mm-n4" x="424" y="80" width="190" height="70" rx="10"/>
+
 <text class="mm-node-title" x="519" y="110" text-anchor="middle">Browser driver</text>
+
 <text class="mm-node-sub" x="519" y="127" text-anchor="middle">chromedriver, geckodriver</text>
+
 <path class="mm-arrow" d="M614,115 L640,115" marker-end="url(#mm-selenium-arrow)"/>
 
 <rect class="mm-n1" x="644" y="80" width="130" height="70" rx="10"/>
+
 <text class="mm-node-title" x="709" y="110" text-anchor="middle">Browser</text>
+
 <text class="mm-node-sub" x="709" y="127" text-anchor="middle">Chrome, Firefox...</text>
+
 </svg>
 
 <p class="mental-model__caption">Every Selenium action makes the same trip: your test code calls the client library, which speaks the W3C WebDriver protocol as JSON over HTTP to a browser-specific driver binary — chromedriver, geckodriver, and so on — which translates that command into the browser's own native automation hooks.</p>
+
 </div>
 
 ## 1. What Selenium Is and How It Actually Works
@@ -339,9 +361,11 @@ Test Code ──► RemoteWebDriver ──► Hub/Router ──► Node (Chrome,
   distributable component with four roles (Router, Distributor, Session
   Map, Node) that can run standalone or fully distributed for scale.
 - Typical local dev usage:
+
   ```bash
   java -jar selenium-server-4.21.0.jar standalone
   ```
+
 - Production setups almost always run Grid inside **Docker/Kubernetes**
   (official `selenium/hub` + `selenium/node-chrome` images) or use a managed
   cloud grid (BrowserStack, Sauce Labs, LambdaTest) instead of self-hosting —
@@ -417,11 +441,13 @@ click, masking real UI bugs.
   session and driver process. A missing `quit()` in a CI pipeline leaks
   browser processes across every run until the agent runs out of memory.
 - **Headless mode** for CI speed and no-display environments:
+
   ```java
   ChromeOptions options = new ChromeOptions();
   options.addArguments("--headless=new", "--window-size=1920,1080");
   WebDriver driver = new ChromeDriver(options);
   ```
+
 - **Screenshots on failure** — hook into the test framework's listener API
   (TestNG `ITestListener.onTestFailure`, JUnit 5 `TestWatcher`) to capture
   `((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE)` automatically
@@ -433,6 +459,7 @@ click, masking real UI bugs.
 
 **Q: Walk me through what happens between calling `driver.findElement()` and
 the browser actually returning a result.**
+
 A: The Selenium client library serializes the call into a W3C WebDriver
 JSON command and sends it over HTTP to the browser driver (e.g.,
 chromedriver) listening locally. The driver translates that into the
@@ -443,6 +470,7 @@ reference.
 
 **Q: Why is mixing implicit and explicit waits considered a bug, not just
 bad style?**
+
 A: Because the two timers aren't isolated — an implicit wait applies
 globally to every `findElement` call, including ones made internally while
 an explicit wait is already polling. The effective wait time can become
@@ -453,6 +481,7 @@ implicit wait at its default of zero.
 
 **Q: What's a `StaleElementReferenceException` and how do you actually fix
 it, not just retry-and-hope?**
+
 A: It's thrown when a previously located `WebElement` reference no longer
 maps to a node in the current DOM — typically because the page re-rendered
 (SPA framework diffing, AJAX refresh) between locating the element and
@@ -472,6 +501,7 @@ can target a stable attribute equally well.
 
 **Q: How does Selenium Grid enable cross-browser testing at scale, and why
 do most teams not self-host it?**
+
 A: Grid routes `RemoteWebDriver` sessions to nodes running different
 browser/OS combinations behind a single hub/router, so the same test suite
 can run against Chrome, Firefox, Safari, and multiple versions in parallel
@@ -483,6 +513,7 @@ competency.
 
 **Q: Why prefer the Page Object Model over writing locators directly in
 test methods?**
+
 A: It isolates UI-structure knowledge in one place per page/component, so
 when the UI changes, you update one Page Object class instead of every test
 that happens to touch that page. It also makes tests read as business
@@ -491,6 +522,7 @@ which makes the suite easier to review and maintain as it grows.
 
 **Q: A test passes locally but fails intermittently in CI. What's your
 triage process?**
+
 A: First check whether it's an environment difference — headless vs.
 headed rendering, slower CI machine timing, different viewport size — since
 those often surface waits that were marginally passing locally. Then check
@@ -501,6 +533,7 @@ logs are essential here since you often can't reproduce it interactively.
 
 **Q: `driver.close()` vs. `driver.quit()` — what's the actual difference and
 why does it matter in a CI pipeline?**
+
 A: `close()` closes only the current browser window/tab, leaving the
 driver process and any other open windows running; `quit()` closes every
 window associated with that session and terminates the driver process
@@ -511,6 +544,7 @@ process limits on long-running CI agents.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Replace a sleep with an explicit wait" level="intermediate" stretch="Move the locators and the click into a small Page Object class.">
 
 You need Java 17 or newer, Chrome, and `org.seleniumhq.selenium:selenium-java` 4.27 or newer (Selenium Manager downloads a matching driver). Save this page as `delayed.html`; its button only appears after 1.5 seconds:
@@ -538,6 +572,7 @@ Write a program that opens it in headless Chrome. First try `driver.findElement(
 **Done when:** the program prints `no wait: NoSuchElementException` (from your own catch block) and then `done`. You may also see a harmless warning about a DevTools version.
 
 </Exercises.Task>
+
 <Exercises.Task title="Measure what mixing waits does" level="advanced">
 
 Time how long a 5-second explicit wait takes to give up on an element that never appears, first with the implicit wait at zero and then with a 10-second implicit wait:
@@ -564,24 +599,29 @@ System.out.println("implicit 10s -> " + timeMissingElement(driver) + "s");
 **Done when:** the first run takes about 5 seconds, the second takes clearly longer than the 5 you configured (about 10 seconds with Selenium 4.27 and Chrome when I ran it; the exact figure can vary), and you can explain why the guide says never to mix the two.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The five-second sleep after every click">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A UI suite has a `Thread.sleep(5000)` after most clicks. It passes on developer laptops, but the nightly run takes hours and still fails a few tests at random on slower CI machines.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Most pages were ready in well under a second, so the sleeps burned time on every step. On a slow or busy runner the same pages sometimes needed longer than five seconds, so the tests were both too slow and still flaky. The team's reaction was to raise the sleeps, which made the first problem worse.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 A fixed delay is either too long or too short. Wait on a condition instead, using explicit waits such as `elementToBeClickable`, and keep the implicit wait at zero so the two timers never compound.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

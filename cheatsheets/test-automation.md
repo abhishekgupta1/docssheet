@@ -22,13 +22,14 @@ framework implementation guide
 builds a complete framework, and the [Playwright cheat sheet](/cheatsheets/playwright)
 covers the tool's API.
 
-
 <LevelBadge level="beginner" />
 
 <nav class="cheat-jump-nav" aria-label="Test automation learning sections">
+
   <a class="button button--primary" href="/docs/learning-path/test-automation/implementation-roadmap">Learning Path</a>
   <a class="button button--primary" href="/docs/fundamentals/test-automation/test-automation-quick-reference">Quick Reference</a>
   <a class="button button--primary" href="/docs/fundamentals/test-automation/best-practices">Best Practices</a>
+
 </nav>
 
 :::tip How to use this page
@@ -825,6 +826,7 @@ npx playwright test tests/visual                       # compare against it
 ```
 
 Baselines are saved per browser **and operating system**
+
 (`login-chromium-darwin.png` on a Mac). Fonts render differently on Linux, so
 create CI baselines on the CI OS — for example inside the official Playwright
 Docker image.

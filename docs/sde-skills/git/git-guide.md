@@ -63,51 +63,75 @@ Come back here when you want to understand what a command really does.
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 290" role="img" aria-labelledby="mm-git-title mm-git-desc">
+
 <title id="mm-git-title">The git snapshot pipeline</title>
+
 <desc id="mm-git-desc">Edits in the working directory are staged with git add, committed into the local repo as a DAG of snapshots, and pushed to a remote. Git fetch or pull brings remote history back, and git checkout or restore brings a snapshot back into the working directory.</desc>
+
 <defs>
+
   <marker id="mm-git-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="105" width="160" height="70" rx="10"/>
+
 <text class="mm-node-title" x="100" y="135" text-anchor="middle">Working Dir</text>
+
 <text class="mm-node-sub" x="100" y="152" text-anchor="middle">your edited files</text>
 
 <path class="mm-arrow" d="M180,140 L226,140" marker-end="url(#mm-git-arrow)"/>
+
 <text class="mm-flow-label" x="203" y="128" text-anchor="middle">git add</text>
 
 <rect class="mm-n5" x="230" y="105" width="160" height="70" rx="10"/>
+
 <text class="mm-node-title" x="310" y="135" text-anchor="middle">Staging Area</text>
+
 <text class="mm-node-sub" x="310" y="152" text-anchor="middle">git add snapshot</text>
 
 <path class="mm-arrow" d="M390,140 L436,140" marker-end="url(#mm-git-arrow)"/>
+
 <text class="mm-flow-label" x="413" y="128" text-anchor="middle">git commit</text>
 
 <rect class="mm-n1" x="440" y="100" width="170" height="80" rx="10"/>
+
 <text class="mm-node-title" x="525" y="130" text-anchor="middle">Local Repo</text>
+
 <text class="mm-node-sub" x="525" y="147" text-anchor="middle">DAG of commits</text>
+
 <text class="mm-node-sub" x="525" y="160" text-anchor="middle">(snapshots, not diffs)</text>
 
 <path class="mm-arrow" d="M610,140 L636,140" marker-end="url(#mm-git-arrow)"/>
+
 <text class="mm-flow-label" x="623" y="128" text-anchor="middle">git push</text>
 
 <rect class="mm-n6" x="640" y="105" width="130" height="70" rx="10"/>
+
 <text class="mm-node-title" x="705" y="135" text-anchor="middle">Remote Repo</text>
+
 <text class="mm-node-sub" x="705" y="152" text-anchor="middle">origin (GitHub)</text>
 
 <path class="mm-arrow" d="M705,175 C705,220 560,220 560,182" marker-end="url(#mm-git-arrow)"/>
+
 <text class="mm-flow-label" x="650" y="212" text-anchor="middle">git fetch / pull</text>
 
 <path class="mm-arrow" d="M460,182 C460,250 100,250 100,177" marker-end="url(#mm-git-arrow)"/>
+
 <text class="mm-flow-label" x="280" y="264" text-anchor="middle">git checkout / restore</text>
+
 </svg>
 
 <p class="mental-model__caption">Changes flow one way through git add, commit, and push — from working directory to staging to the local snapshot history to a remote — and flow back the other way through fetch/pull and checkout/restore, which together are most of what git commands do.</p>
+
 </div>
 
 ## 1. What Git Actually Is
@@ -519,6 +543,7 @@ only way back for uncommitted or unstashed work.
   git worktree list                                # see all active worktrees
   git worktree remove ../hotfix-2.3                # clean up when done
   ```
+
 - **`git log -G"<regex>"`** — the pickaxe's sibling: `-S` finds commits that
   changed *how many times* a string occurs (added or removed one instance),
   while `-G` finds commits whose diff matches a regex anywhere in the added
@@ -832,6 +857,7 @@ and enforce the same checks in CI as the actual gate.
 **In short:** the questions interviewers ask most, with answers that show you understand the model, not just the commands. Try answering each aloud before reading the answer.
 
 **Q: What is a Git commit, really — a diff or a snapshot?**
+
 A: A snapshot. Every commit points to a tree object representing the
 complete state of the project at that point, plus a pointer to its parent
 commit(s). Git computes diffs on the fly for display (`git diff`, `git log
@@ -871,6 +897,7 @@ common source of lost work on shared branches.
 
 **Q: How would you find which commit introduced a regression, across
 hundreds of commits, without reading each one?**
+
 A: `git bisect` — mark a known-good and known-bad commit, and Git binary
 searches the range, checking out the midpoint each time for you to test.
 With a scripted reproduction (`git bisect run ./test.sh`), it fully
@@ -879,6 +906,7 @@ steps instead of a linear scan.
 
 **Q: Why does Git use a staging area instead of just committing the working
 directory directly?**
+
 A: The staging area lets you construct a commit's contents independently of
 what's currently on disk — you can stage only some files, or even only some
 hunks within a file (`git add -p`), to build small, logically coherent
@@ -888,6 +916,7 @@ that's currently different," which encourages large, unreviewable commits.
 
 **Q: A teammate says they "lost" three commits after a bad rebase. What do
 you check first?**
+
 A: `git reflog` — it records every position `HEAD` has pointed to locally,
 including commits no branch currently references, for roughly 90 days by
 default before garbage collection. In the vast majority of "lost work"
@@ -896,6 +925,7 @@ HEAD@{n}` (or `git cherry-pick` from the reflog SHA) recovers them.
 
 **Q: When would you actually reach for git-flow instead of trunk-based
 development?**
+
 A: When the team genuinely ships and supports multiple discrete, versioned
 releases in parallel — e.g. patching v1.x while developing v2.0 — where
 long-lived `release`/`develop` branches earn their keep. For a
@@ -906,6 +936,7 @@ work against that. The model matters less than keeping branches short.
 
 **Q: A secret got committed and pushed to a shared repo. Is deleting it in
 a new commit sufficient?**
+
 A: No — it removes the file going forward but the secret is still fully
 present in the old commit's blob, retrievable via `git log -p` or `git show <old-sha>:<path>`
 by anyone with a clone. Fixing it requires rewriting
@@ -926,6 +957,7 @@ stays untouched elsewhere) without stashing or cloning twice.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Recover a commit after reset --hard" level="intermediate" stretch="Recover it a second time by creating a branch at the commit instead of moving your current branch.">
 
 In a scratch directory, create three commits, throw the last one away, and get it back:
@@ -946,6 +978,7 @@ Find the `third` commit's hash in the reflog, then move back to it with `git res
 **Done when:** after the reset, `git log --oneline` shows only two commits and `notes.txt` has two lines, and after the recovery all three commits are back and `notes.txt` has three lines.
 
 </Exercises.Task>
+
 <Exercises.Task title="See ours and theirs flip during a rebase" level="advanced">
 
 Create a conflict between two branches, then rebase and inspect both sides (this needs Git 2.23 or newer for `git switch`):
@@ -968,24 +1001,29 @@ git rebase --abort
 **Done when:** the rebase stops with a conflict in `app.txt`, `--ours` gives `greeting: hello from main`, `--theirs` gives `greeting: hello from feature`, and after the abort you are back on `feature`. You can explain why this is the opposite of what a merge would suggest.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The bad commit that was reset instead of reverted">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A broken commit reaches the shared main branch. To get rid of it quickly, an engineer resets their local branch back one commit and force-pushes.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 Several teammates had already pulled the bad commit. After the force-push, the commit no longer existed on the remote, so their histories diverged from it and their next pulls produced confusing conflicts. The engineer had also overwritten a commit someone else had pushed in the meantime.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 On any shared or pushed branch, undo with `git revert`, which adds a new commit and rewrites nothing. Keep `reset` for local, unpushed work, and use `--force-with-lease`, never plain `--force`, and only on a feature branch that is yours.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

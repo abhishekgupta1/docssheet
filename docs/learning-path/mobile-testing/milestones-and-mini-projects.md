@@ -16,6 +16,7 @@ commands and config you run when you have an emulator, device or device cloud.
 First read each milestone in the [Roadmap](/docs/learning-path/mobile-testing/implementation-roadmap).
 For the native milestones, a free device-cloud trial works if you don't have
 Android Studio or Xcode installed.
+
 :::
 
 ## Contents
@@ -43,6 +44,7 @@ Android Studio or Xcode installed.
 | 5 | State the OS-version support range | e.g. iOS 16–18, Android API 30–35 |
 
 <details>
+
 <summary>Example matrix (illustrative — use current data)</summary>
 
 | Tier | Device | Why |
@@ -79,6 +81,7 @@ users? (Hint: older devices, larger fonts, accessibility.)
 **Check:** `npx playwright test` — 9 passed.
 
 <details>
+
 <summary>Solution</summary>
 
 ```ts title="playwright.config.ts"
@@ -160,6 +163,7 @@ or any app you use).
 | 6 | Log each issue as a mobile bug report | A list of findings |
 
 <details>
+
 <summary>What good findings look like</summary>
 
 - "Rotating during checkout clears the address form (Android 14, Pixel 7)."
@@ -191,6 +195,7 @@ Needs an Android emulator/device (adb) or an iOS simulator (simctl).
 | 5 | Simulate low battery (Android) or set location | App responds |
 
 <details>
+
 <summary>Commands</summary>
 
 ```bash
@@ -236,6 +241,7 @@ Sauce Labs demo app, or your own).
 | 6 | Background the app 5 s and resume; state preserved | Passes |
 
 <details>
+
 <summary>Solution shape</summary>
 
 Capabilities:
@@ -297,6 +303,7 @@ to add accessibility ids (they double as screen-reader labels).
 | 5 | Write a mobile test report | Verdict + coverage + findings |
 
 <details>
+
 <summary>Report outline</summary>
 
 ```text

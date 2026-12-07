@@ -25,6 +25,7 @@ This is a comparison sheet, so there is no code to type. Read **Part 1** to
 learn which layers exist. Use **Part 2** as a lookup when you compare tools for
 one layer. Read **Part 3** when you are choosing a stack. After that, try the
 exercises at the end.
+
 :::
 
 ## Contents {#contents}
@@ -239,6 +240,7 @@ degrades gracefully instead of cascading.
 </div>
 
 <Exercises>
+
 <Exercises.Task title="Pick one tool per layer for a real product" level="intermediate" stretch="Say which single layer you would invest in first and why.">
 
 A shop has a web front end, a mobile app, a Java REST API, and a Postgres database, and it expects sharp traffic spikes. Choose one primary tool for each layer from this sheet (web UI, mobile, API, unit, performance) and one way to handle the database in integration tests. Write one sentence per choice tying it to this product.
@@ -246,6 +248,7 @@ A shop has a web front end, a mobile app, a Java REST API, and a Postgres databa
 **Done when:** every layer has exactly one primary tool with a product-specific reason, the boundary between the services is covered by contract testing, the database is handled with a real containerized instance instead of mocks, and your performance tool is one you could run in CI.
 
 </Exercises.Task>
+
 <Exercises.Task title="Fail a build with a k6 threshold" level="advanced">
 
 This needs Docker and an HTTP endpoint you control (the small server from the Postman guide's exercise works, on port 4010). Save this as `load.js`:
@@ -283,24 +286,29 @@ On Linux, add `--add-host=host.docker.internal:host-gateway` to the `docker run`
 **Done when:** the first run passes both thresholds and exits `0`, the second fails the `http_req_failed` threshold and exits `99`, and you can explain why the latency threshold can still pass when every request fails.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="Everything mocked, and the real database disagreed">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* A team's integration tests replace the database layer with mocks so they run fast. The suite is green and trusted.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 A change relied on a database constraint and a query behaviour that the mocks did not reproduce. It passed every test and then failed against the real Postgres in a shared environment. The mocks had only ever verified the team's own assumptions about the database.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 For integration tests, start real dependencies such as the database or a queue in containers, and keep mocks for the layers where behaviour genuinely does not matter. The extra seconds buy tests that can actually disagree with your assumptions.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

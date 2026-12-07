@@ -14,6 +14,7 @@ developers can fix them quickly, and keep them from coming back. They apply
 to testers, developers and designers.
 
 Each practice has:
+
 - **Do** – the good way.
 - **Why** – the reason in simple words.
 - An example where it helps, from the [practice lab](/cheatsheets/accessibility-testing#practice-lab).

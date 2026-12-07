@@ -47,6 +47,7 @@ Each milestone takes 20–40 minutes. Do them in order.
 [Ignoring files](/cheatsheets/git#gitignore)
 
 **Tasks:**
+
 1. Create a repo called `notes` with `main` as the branch.
 2. Commit a `README.md`, then a `todo.txt`, then a change to `todo.txt` — three commits, each with a clear message.
 3. Create a `.env` file containing `TOKEN=abc` and make sure Git can never commit it.
@@ -56,6 +57,7 @@ Each milestone takes 20–40 minutes. Do them in order.
 nothing, and `git check-ignore .env` prints `.env`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -82,6 +84,7 @@ git check-ignore .env              # .env
 </details>
 
 **Check yourself:**
+
 - [ ] What's the difference between `git diff` and `git diff --staged`?
 - [ ] Why commit `.gitignore` itself?
 
@@ -93,6 +96,7 @@ git check-ignore .env              # .env
 [Merging](/cheatsheets/git#merging)
 
 **Tasks:**
+
 1. In a new repo with one commit on `main`, create `feature/about`, add `about.txt`, commit, and merge it into `main`. It should fast-forward.
 2. Create `feature/contact` and commit `contact.txt`. Before merging, switch to `main` and commit a change to `README.md`.
 3. Merge `feature/contact` into `main`. This time Git makes a merge commit.
@@ -102,6 +106,7 @@ git check-ignore .env              # .env
 `git branch` lists only `main`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -129,6 +134,7 @@ git branch                                    # * main
 </details>
 
 **Check yourself:**
+
 - [ ] Why did the first merge not need a merge commit?
 - [ ] What would `git merge --no-ff` have changed in task 1?
 
@@ -144,6 +150,7 @@ git branch                                    # * main
 folders.
 
 **Tasks:**
+
 1. Create a bare remote `team.git`. As Ada, clone it, commit `plan.txt`, and push.
 2. As Bo, clone the remote. Ada pushes a second commit; then Bo, who hasn't pulled, commits and tries to push. The push is rejected.
 3. Bo pulls with rebase and pushes again.
@@ -153,6 +160,7 @@ folders.
 the same order, with no merge commit.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -184,6 +192,7 @@ git log --merges --oneline | wc -l            # 0
 </details>
 
 **Check yourself:**
+
 - [ ] What does `git fetch` change, and what doesn't it change?
 - [ ] Why was a rebase safe for Bo here?
 
@@ -198,6 +207,7 @@ git log --merges --oneline | wc -l            # 0
 [Common mistakes](/cheatsheets/git#gotchas)
 
 **Tasks:**
+
 1. Make `main` and a branch `feature/price` both change the same line of `price.txt`, then merge and resolve the conflict so the file says `price: 12`.
 2. Commit a bad change (`debug = true` in `config.txt`), then undo it with `git revert`.
 3. Commit `important.txt`, then `git reset --hard HEAD~1` to "lose" it — and get it back.
@@ -206,6 +216,7 @@ git log --merges --oneline | wc -l            # 0
 `debug = true`; `important.txt` exists; `git status --short` is empty.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -239,6 +250,7 @@ git status --short                            # (nothing)
 </details>
 
 **Check yourself:**
+
 - [ ] Why use `revert` rather than `reset` for a commit that's been pushed?
 - [ ] Where does the reflog live, and how long does it keep entries?
 
@@ -251,6 +263,7 @@ git status --short                            # (nothing)
 [Force-pushing safely](/cheatsheets/git#force-push)
 
 **Tasks:**
+
 1. On `feature/search`, commit "Add search" and "Add search tests". Then fix a typo in the search code as a **fixup** of the first commit.
 2. Meanwhile, `main` gets a new commit. Tidy your branch with `git rebase -i --autosquash main`.
 3. The branch was already pushed before the tidy-up — update the remote safely.
@@ -260,6 +273,7 @@ git status --short                            # (nothing)
 the latest `main` (`git merge-base --is-ancestor main feature/search` succeeds).
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -293,6 +307,7 @@ git merge-base --is-ancestor main feature/search && echo "starts from latest mai
 when you do this by hand, just save and close the editor.
 
 **Check yourself:**
+
 - [ ] Why is `--force-with-lease` safer than `--force`?
 - [ ] When would you *not* rebase a branch?
 
@@ -306,6 +321,7 @@ when you do this by hand, just save and close the editor.
 [Hooks](/cheatsheets/git#hooks)
 
 **Tasks:**
+
 1. Build a history of 10 commits where commit 7 breaks `check.sh` (a script that exits non-zero when broken). Use `git bisect run` to find it.
 2. Fix the bug on `main`. Then fix a typo in `README.md` ("Welcom") on `main` too.
 3. A `release/1.0` branch was cut at commit 5, before the bug. It needs only the typo fix — cherry-pick just that commit.
@@ -316,6 +332,7 @@ when you do this by hand, just save and close the editor.
 `git describe release/1.0` prints `v1.0.1`.
 
 <details>
+
 <summary>Solution</summary>
 
 ```bash
@@ -349,6 +366,7 @@ git describe release/1.0                         # v1.0.1
 </details>
 
 **Check yourself:**
+
 - [ ] Roughly how many steps does bisect need for 1,000 commits?
 - [ ] Why cherry-pick the fix instead of merging `main` into the release branch?
 - [ ] Try cherry-picking "Fix state" onto the release too. Why does it conflict?

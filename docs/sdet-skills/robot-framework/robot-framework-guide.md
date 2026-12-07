@@ -31,6 +31,7 @@ top-to-bottom.
 
 :::tip How to use this page
 Sections 1-5 are the core: what Robot Framework is, suite file structure, built-in libraries, data-driven testing, and custom keywords. Sections 6-8 cover tags, reporting, and when to choose Robot Framework over a code-first framework. Section 9 is interview practice and section 10 is a one-line summary. New to Robot Framework? Read the [Robot Framework cheat sheet](/cheatsheets/robot-framework) first, then come back here.
+
 :::
 
 ### Words you'll meet on this page {#glossary}
@@ -60,45 +61,67 @@ Sections 1-5 are the core: what Robot Framework is, suite file structure, built-
 ---
 
 <div class="mental-model">
+
 <span class="mental-model__label">🧭 Mental model</span>
 
 <svg viewBox="0 0 780 300" role="img" aria-labelledby="mm-robot-title mm-robot-desc">
+
 <title id="mm-robot-title">How Robot Framework resolves keywords into a test case</title>
+
 <desc id="mm-robot-desc">A test case is a plain-text sequence of keywords; those keyword names are resolved against whichever libraries are imported, such as built-in keywords, a UI library, or custom Python keywords.</desc>
+
 <defs>
+
   <marker id="mm-robot-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
     <path d="M0,0 L10,5 L0,10 z" class="mm-arrowhead"/>
+
   </marker>
+
 </defs>
 
 <rect class="mm-n3" x="20" y="20" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="120" y="47" text-anchor="middle">BuiltIn library</text>
+
 <text class="mm-node-sub" x="120" y="63" text-anchor="middle">core keywords</text>
 
 <rect class="mm-n2" x="290" y="20" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="47" text-anchor="middle">UI library</text>
+
 <text class="mm-node-sub" x="390" y="63" text-anchor="middle">SeleniumLibrary / Browser</text>
 
 <rect class="mm-n4" x="560" y="20" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="660" y="47" text-anchor="middle">Custom keywords</text>
+
 <text class="mm-node-sub" x="660" y="63" text-anchor="middle">your own Python @keyword</text>
 
 <path class="mm-arrow" d="M120,80 L340,130" marker-end="url(#mm-robot-arrow)"/>
+
 <path class="mm-arrow" d="M390,80 L390,130" marker-end="url(#mm-robot-arrow)"/>
+
 <path class="mm-arrow" d="M660,80 L440,130" marker-end="url(#mm-robot-arrow)"/>
 
 <rect class="mm-n5" x="290" y="130" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="157" text-anchor="middle">Keyword layer</text>
+
 <text class="mm-node-sub" x="390" y="173" text-anchor="middle">resolves keyword names</text>
 
 <path class="mm-arrow" d="M390,190 L390,220" marker-end="url(#mm-robot-arrow)"/>
 
 <rect class="mm-n6" x="290" y="220" width="200" height="60" rx="10"/>
+
 <text class="mm-node-title" x="390" y="247" text-anchor="middle">Test case (.robot)</text>
+
 <text class="mm-node-sub" x="390" y="263" text-anchor="middle">plain-text keyword steps</text>
+
 </svg>
 
 <p class="mental-model__caption">Robot Framework test cases don't call code directly — they call keyword names, and the framework resolves each one against whatever libraries are imported: built-in keywords, a UI automation library like SeleniumLibrary or Browser, or custom keywords written in Python, so a test case reads as plain instructions a non-programmer could follow and even write.</p>
+
 </div>
 
 ## 1. What Robot Framework Is and Why It Exists
@@ -448,6 +471,7 @@ which lowers the collaboration barrier compared to a purely code-first
 framework.
 
 **Q: Walk me through the sections of a `.robot` file.**
+
 A: `*** Settings ***` handles imports (libraries, resource files) and
 suite/test-level setup, teardown, and tags. `*** Variables ***` declares
 scalars, lists, and dictionaries used throughout the suite. `*** Test
@@ -496,6 +520,7 @@ ecosystem add-on, not a framework feature.
 
 **Q: When would you steer a team away from Robot Framework toward a code-first
 framework like pytest or Playwright/TypeScript?**
+
 A: When the team is all engineers with no need for non-programmer
 readability, when test logic involves heavy branching or data
 transformation that's awkward to express in keyword composition, or when
@@ -507,6 +532,7 @@ tests directly in a general-purpose language.
 ---
 
 <Exercises>
+
 <Exercises.Task title="Turn three rows into three tests with a template" level="intermediate" stretch="Tag one row smoke and run only it with robot --include smoke.">
 
 Run `pip install robotframework`, save this as `discount.robot`, and run `robot discount.robot`:
@@ -530,13 +556,13 @@ Discount Should Be
 **Done when:** the run reports `3 tests, 3 passed`, each row appearing as its own named test. Then change one `EXPECTED` value to a wrong number and confirm exactly one test fails, with a message such as `60.0 != 61.0`, while the other two still pass.
 
 </Exercises.Task>
+
 <Exercises.Task title="Call a Python keyword from a suite, and fix the string trap" level="advanced">
 
 Save the guide's custom keyword library as `CartUtils.py`:
 
 ```python
 from robot.api.deco import keyword, library
-
 
 @library
 class CartUtils:
@@ -559,24 +585,29 @@ Then write `cart.robot` with two items in a list of dictionaries and two tests: 
 **Done when:** the first test expects `27.0` and the second expects `27.5` and both pass, `robot --include smoke cart.robot` runs only the tagged test, and you can explain the `TypeError` you saw before the fix.
 
 </Exercises.Task>
+
 </Exercises>
 
 <CaseStudy title="The login steps pasted into forty suites">
+
 <CaseStudy.Context>
 
 *Illustrative scenario.* Every suite file starts with the same handful of login steps, copied in when it was created. A redesign of the login page changes the fields.
 
 </CaseStudy.Context>
+
 <CaseStudy.WhatHappened>
 
 The change needed editing in every suite, and a few copies were missed, so some suites kept failing at login for reasons unrelated to what they tested. The steps were also hard for non-programmers to read, because each suite spelled out raw field IDs.
 
 </CaseStudy.WhatHappened>
+
 <CaseStudy.Lesson>
 
 Put shared login and setup in one keyword inside a `.resource` file and import it from each suite. Sequencing existing actions belongs in a readable user keyword, and only genuine logic, such as calculations or API calls, needs a Python library.
 
 </CaseStudy.Lesson>
+
 </CaseStudy>
 
 <AISpark>

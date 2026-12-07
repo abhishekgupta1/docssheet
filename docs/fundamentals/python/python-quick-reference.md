@@ -8,6 +8,7 @@ image: /img/social/python-quick-reference.png
 ---
 
 # Python Quick Reference
+
 ## For SRE, SDET & SDE Professionals
 
 A copy-paste reference for everyday Python 3. Every example shows its result
@@ -34,30 +35,36 @@ For step-by-step lessons and mini-projects, follow the
 ## GETTING STARTED
 
 ### Introduction
+
 - [Python docs](https://docs.python.org/3/) (python.org)
 - [Learn X in Y minutes: Python](https://learnxinyminutes.com/docs/python/)
 - [Regex](#regex) section below
 
 ### Hello World
+
 ```python
 print("Hello, World!")   # => Hello, World!
 ```
 
 ### Variables
+
 ```python
 age = 18        # age is of type int
 name = "John"   # name is now of type str
 print(name)
 ```
+
 In Python you create a variable by giving it a value — there is no separate "declare" step.
 
 ### Type Hints
+
 ```python
 def greet(name: str, age: int) -> str:
     return f"{name} is {age}"
 ```
 
 ### Data Types
+
 | Type | Category |
 |------|----------|
 | `str` | Text |
@@ -73,6 +80,7 @@ def greet(name: str, age: int) -> str:
 See: [Built-in Data Types](#built-in-data-types)
 
 ### Arithmetic
+
 ```python
 result = 10 + 30   # => 40
 result = 40 - 10   # => 30
@@ -82,9 +90,11 @@ result = 16 // 4   # => 4    (floor division)
 result = 25 % 2    # => 1    (modulo)
 result = 5 ** 3    # => 125  (power)
 ```
+
 `/` is the quotient of x and y; `//` is the *floored* quotient (`-7 // 2 == -4`).
 
 ### Plus-Equals
+
 ```python
 counter = 0
 counter += 10            # => 10  (same as counter = counter + 10)
@@ -94,6 +104,7 @@ message += "Part 2."     # => "Part 1.Part 2."
 ```
 
 ### Truthiness
+
 ```python
 if items:      # Same as: if len(items) > 0
     process(items)
@@ -105,6 +116,7 @@ bool(0), bool(""), bool([]), bool(None)   # => all False
 ```
 
 ### Guard Clauses
+
 ```python
 def process(user):
     if not user:
@@ -119,15 +131,18 @@ def process(user):
 ## BUILT-IN DATA TYPES
 
 ### Strings
+
 ```python
 hello = "Hello World"
 hello = 'Hello World'
 multi_string = """Multiline strings
 can span several lines"""
 ```
+
 See: [Strings](#strings)
 
 ### Numbers
+
 ```python
 x = 1      # int
 y = 2.8    # float
@@ -137,6 +152,7 @@ big = 1_000_000   # underscores for readability
 ```
 
 ### Booleans
+
 ```python
 my_bool = True
 my_bool = False
@@ -145,23 +161,28 @@ bool(1)    # => True
 ```
 
 ### Lists
+
 ```python
 list1 = ["apple", "banana", "cherry"]
 list2 = [True, False, False]
 list3 = [1, 5, 7, 9, 3]
 list4 = list((1, 5, 7, 9, 3))
 ```
+
 See: [Lists](#lists)
 
 ### Tuple
+
 ```python
 my_tuple = (1, 2, 3)
 my_tuple = tuple((1, 2, 3))
 single = (1,)          # Trailing comma needed for a 1-item tuple
 ```
+
 Like a list, but *immutable* — it can't be changed after it is created.
 
 ### Set
+
 ```python
 set1 = {"a", "b", "c"}
 set2 = set(("a", "b", "c"))
@@ -172,9 +193,11 @@ a | b    # => {1, 2, 3, 4}  union
 a & b    # => {2, 3}        intersection
 a - b    # => {1}           difference
 ```
+
 Unordered collection of unique items.
 
 ### Dictionary
+
 ```python
 empty_dict = {}
 a = {"one": 1, "two": 2, "three": 3}
@@ -185,9 +208,11 @@ a.items()              # => dict_items([('one', 1), ...])
 a.update({"four": 4})
 a["four"]              # => 4
 ```
+
 Key: value pairs, a JSON-like object.
 
 ### Safe Dict Access
+
 ```python
 value = d.get('key', default)           # Won't raise KeyError
 d.setdefault('key', default)            # Set if missing
@@ -195,6 +220,7 @@ merged = {**dict1, **dict2}             # Merge (or: dict1 | dict2, 3.9+)
 ```
 
 ### Casting
+
 ```python
 # Integers
 int(1)       # => 1
@@ -214,6 +240,7 @@ str(3.0)     # => '3.0'
 ```
 
 ### Lists vs Tuples vs Sets vs Dicts
+
 | Type | Looks like | Can change? | Keeps order? | Use for | Watch out |
 |------|------------|-------------|--------------|---------|-----------|
 | `list` | `[1, 2]` | ✓ | ✓ | Ordered data | `.copy()` doesn't copy lists inside it |
@@ -240,6 +267,7 @@ the more items there are" (n = number of items).
 ## ADVANCED DATA TYPES
 
 ### Heaps
+
 ```python
 import heapq
 
@@ -254,15 +282,19 @@ heapq.nlargest(3, data)       # 3 largest items
 ```
 
 #### Get the largest first (a "max-heap")
+
 `heapq` always puts the smallest first. Store negative numbers to flip it:
+
 ```python
 my_list = [-val for val in [9, 5, 4, 1, 3, 2]]
 heapq.heapify(my_list)
 -heapq.heappop(my_list)       # => 9
 ```
+
 A heap is a list kept in a special order so the **smallest item is always at index 0**. Adding and removing items stays fast even for big lists. See: [heapq](https://docs.python.org/3/library/heapq.html)
 
 ### Stacks and Queues
+
 ```python
 from collections import deque
 
@@ -276,9 +308,11 @@ q.rotate(1)             # rotate 1 step right: deque([1, 2, 3]) => deque([3, 1, 
 
 recent = deque(maxlen=100)   # Bounded: oldest items drop off (handy for last-N logs)
 ```
+
 `deque` (say "deck") is a double-ended queue: adding and removing at **either end** is fast. Use it for stacks and queues instead of `list.pop(0)`. See: [deque](https://docs.python.org/3/library/collections.html#collections.deque)
 
 ### Counter & defaultdict
+
 ```python
 from collections import Counter, defaultdict
 
@@ -294,6 +328,7 @@ by_status["FAIL"].append("test_login")    # No KeyError on first access
 ## STRINGS
 
 ### Array-like
+
 ```python
 hello = "Hello, World"
 hello[1]     # => 'e'
@@ -301,12 +336,14 @@ hello[-1]    # => 'd'
 ```
 
 ### Looping
+
 ```python
 for char in "foo":
     print(char)   # f, o, o
 ```
 
 ### Slicing String
+
 ```
  ┌───┬───┬───┬───┬───┬───┬───┐
  | m | y | b | a | c | o | n |
@@ -314,6 +351,7 @@ for char in "foo":
  0   1   2   3   4   5   6   7
 -7  -6  -5  -4  -3  -2  -1
 ```
+
 ```python
 s = 'mybacon'
 s[2:5]          # => 'bac'
@@ -326,6 +364,7 @@ s[-5:-1]        # => 'baco'
 ```
 
 #### With a stride
+
 ```python
 s = '12345' * 5   # => '1234512345123451234512345'
 s[::5]            # => '11111'
@@ -335,22 +374,26 @@ s[::-1]           # => '5432154321543215432154321'  (reverse)
 ```
 
 ### String Length
+
 ```python
 len("Hello, World!")   # => 13
 ```
 
 ### Multiple Copies
+
 ```python
 '===+' * 8   # => '===+===+===+===+===+===+===+===+'
 ```
 
 ### Check String
+
 ```python
 'spam' in 'I saw spamalot!'           # => True
 'spam' not in 'I saw The Holy Grail!' # => True
 ```
 
 ### Concatenates
+
 ```python
 s, t = 'spam', 'egg'
 s + t            # => 'spamegg'
@@ -358,6 +401,7 @@ s + t            # => 'spamegg'
 ```
 
 ### Formatting
+
 ```python
 name, age = "John", 23
 "Hello, %s!" % name                        # %-style (legacy)
@@ -368,20 +412,24 @@ name, age = "John", 23
 "My name is {0}, I'm {1}".format("John", 36)
 "My name is {}, I'm {}".format("John", 36)
 ```
+
 Prefer [f-strings](#f-strings) in new code. In `logging` calls, keep `%s` placeholders (see [Logging](#logging)).
 
 ### Input
+
 ```python
 name = input("Enter your name: ")   # Always returns a str
 ```
 
 ### Join & Split
+
 ```python
 "#".join(["John", "Peter", "Vicky"])   # => 'John#Peter#Vicky'
 "a,b,c".split(",")                     # => ['a', 'b', 'c']
 ```
 
 ### Common Methods
+
 ```python
 "Hello, world!".endswith("!")     # => True
 "Hello".startswith("He")          # => True
@@ -400,6 +448,7 @@ name = input("Enter your name: ")   # Always returns a str
 (Python 3.6+)
 
 ### f-Strings Usage
+
 ```python
 website = 'Quickref.ME'
 f"Hello, {website}"              # => 'Hello, Quickref.ME'
@@ -419,6 +468,7 @@ f"{num=}"                        # => 'num=10'  (debug form, 3.8+)
 ```
 
 ### f-Strings Fill Align
+
 ```python
 f'{"text":10}'      # => 'text      '  [width]
 f'{"test":*>10}'    # => '******test'  fill left
@@ -428,6 +478,7 @@ f'{12345:0>10}'     # => '0000012345'  fill with numbers
 ```
 
 ### f-Strings Type
+
 ```python
 f'{10:b}'              # => '1010'          binary
 f'{10:o}'              # => '12'            octal
@@ -441,6 +492,7 @@ f'{10:#x}'             # => '0xa'
 ```
 
 ### f-Strings Others
+
 ```python
 import math
 
@@ -455,6 +507,7 @@ f'{0.25:.0%}'          # => '25%'
 ```
 
 ### f-Strings Sign
+
 ```python
 f'{12345:+}'      # => '+12345'      [sign] (+/-)
 f'{-12345:+}'     # => '-12345'
@@ -467,6 +520,7 @@ f'{-12345:+010}'  # => '-000012345'
 ## LISTS
 
 ### Defining
+
 ```python
 li1 = []                   # => []
 li2 = [4, 5, 6]            # => [4, 5, 6]
@@ -475,6 +529,7 @@ li4 = list(range(1, 11))   # => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 ```
 
 ### Generate
+
 ```python
 list(filter(lambda x: x % 2 == 1, range(1, 20)))   # => [1, 3, 5, ..., 19]
 [x ** 2 for x in range(1, 11) if x % 2 == 1]       # => [1, 9, 25, 49, 81]
@@ -483,6 +538,7 @@ list(filter(lambda x: x > 5, [3, 4, 5, 6, 7]))     # => [6, 7]
 ```
 
 ### Comprehensions
+
 ```python
 # List: [expr for item in iterable if condition]
 squares = [x**2 for x in range(10) if x % 2 == 0]
@@ -498,6 +554,7 @@ sum_squares = sum(x**2 for x in range(1_000_000))
 ```
 
 ### Append
+
 ```python
 li = []
 li.append(1)      # => [1]
@@ -506,12 +563,14 @@ li.insert(0, 0)   # => [0, 1, 2]  (O(n): shifts everything)
 ```
 
 ### List Slicing
+
 ```python
 a_list[start:end]
 a_list[start:end:step]
 ```
 
 #### Slicing
+
 ```python
 a = ['spam', 'egg', 'bacon', 'tomato', 'ham', 'lobster']
 a[2:5]     # => ['bacon', 'tomato', 'ham']
@@ -520,6 +579,7 @@ a[1:4]     # => ['egg', 'bacon', 'tomato']
 ```
 
 #### Omitting index
+
 ```python
 a[:4]        # => ['spam', 'egg', 'bacon', 'tomato']
 a[0:4]       # => ['spam', 'egg', 'bacon', 'tomato']
@@ -529,6 +589,7 @@ a[:]         # => shallow copy of the whole list
 ```
 
 #### With a stride
+
 ```python
 a[0:6:2]   # => ['spam', 'bacon', 'ham']
 a[1:6:2]   # => ['egg', 'tomato', 'lobster']
@@ -537,6 +598,7 @@ a[::-1]    # => ['lobster', 'ham', 'tomato', 'bacon', 'egg', 'spam']
 ```
 
 ### Remove
+
 ```python
 li = ['bread', 'butter', 'milk']
 li.pop()            # => 'milk'   li is now ['bread', 'butter']
@@ -546,6 +608,7 @@ li.clear()          # => []
 ```
 
 ### Access
+
 ```python
 li = ['a', 'b', 'c', 'd']
 li[0]    # => 'a'
@@ -554,6 +617,7 @@ li[4]    # IndexError: list index out of range
 ```
 
 ### Concatenating
+
 ```python
 odd = [1, 3, 5]
 odd.extend([9, 11, 13])   # In place => [1, 3, 5, 9, 11, 13]
@@ -563,6 +627,7 @@ odd + [9, 11, 13]         # New list => [1, 3, 5, 9, 11, 13]
 ```
 
 ### Sort & Reverse
+
 ```python
 li = [3, 1, 3, 2, 5]
 li.sort()                  # In place => [1, 2, 3, 3, 5]
@@ -572,11 +637,13 @@ sorted(users, key=lambda u: u['age'], reverse=True)
 ```
 
 ### Count
+
 ```python
 [3, 1, 3, 2, 5].count(3)   # => 2
 ```
 
 ### Repeating
+
 ```python
 ["re"] * 3    # => ['re', 're', 're']
 ```
@@ -586,6 +653,7 @@ sorted(users, key=lambda u: u['age'], reverse=True)
 ## FLOW CONTROL
 
 ### Basic
+
 ```python
 num = 5
 if num > 10:
@@ -597,12 +665,14 @@ else:
 ```
 
 ### One Line
+
 ```python
 a, b = 330, 200
 r = "a" if a > b else "b"   # => 'a'  (conditional expression)
 ```
 
 ### else if
+
 ```python
 value = True
 if not value:
@@ -614,6 +684,7 @@ else:
 ```
 
 ### match (3.10+)
+
 ```python
 match status_code:
     case 200:
@@ -629,6 +700,7 @@ match status_code:
 ## LOOPS
 
 ### Basic
+
 ```python
 primes = [2, 3, 5, 7]
 for prime in primes:
@@ -636,6 +708,7 @@ for prime in primes:
 ```
 
 ### With Index
+
 ```python
 animals = ["dog", "cat", "mouse"]
 for i, value in enumerate(animals):   # enumerate() adds a counter
@@ -643,6 +716,7 @@ for i, value in enumerate(animals):   # enumerate() adds a counter
 ```
 
 ### While
+
 ```python
 x = 0
 while x < 4:
@@ -651,6 +725,7 @@ while x < 4:
 ```
 
 ### Break
+
 ```python
 for index in range(10):
     if index == 5:
@@ -659,6 +734,7 @@ for index in range(10):
 ```
 
 ### Continue
+
 ```python
 for index in range(3, 8):
     if index == 5:
@@ -667,6 +743,7 @@ for index in range(3, 8):
 ```
 
 ### Range
+
 ```python
 for i in range(4):        print(i)   # 0 1 2 3
 for i in range(4, 8):     print(i)   # 4 5 6 7
@@ -674,6 +751,7 @@ for i in range(4, 10, 2): print(i)   # 4 6 8
 ```
 
 ### With zip()
+
 ```python
 words = ['Mon', 'Tue', 'Wed']
 nums = [1, 2, 3]
@@ -682,6 +760,7 @@ for w, n in zip(words, nums):   # Pairs items; stops at the shortest
 ```
 
 ### for/else
+
 ```python
 nums = [60, 70, 30, 110, 90]
 for n in nums:
@@ -693,6 +772,7 @@ else:
 ```
 
 ### Dict Iteration
+
 ```python
 for key, value in config.items():
     print(key, value)
@@ -703,12 +783,14 @@ for key, value in config.items():
 ## FUNCTIONS
 
 ### Basic
+
 ```python
 def hello_world():
     print('Hello, World!')
 ```
 
 ### Return
+
 ```python
 def add(x, y):
     return x + y
@@ -717,6 +799,7 @@ add(5, 6)   # => 11
 ```
 
 ### Positional Arguments
+
 ```python
 def varargs(*args):
     return args
@@ -725,6 +808,7 @@ varargs(1, 2, 3)   # => (1, 2, 3)
 ```
 
 ### Keyword Arguments
+
 ```python
 def keyword_args(**kwargs):
     return kwargs
@@ -733,6 +817,7 @@ keyword_args(big="foot", loch="ness")   # => {'big': 'foot', 'loch': 'ness'}
 ```
 
 ### *args and **kwargs Together
+
 ```python
 def func(*args, **kwargs):
     print(args)      # (1, 2, 3) - tuple
@@ -742,6 +827,7 @@ func(1, 2, 3, a=1)
 ```
 
 ### Returning Multiple
+
 ```python
 def swap(x, y):
     return y, x   # Returns a tuple
@@ -750,6 +836,7 @@ x, y = swap(1, 2)   # => x = 2, y = 1
 ```
 
 ### Default Value
+
 ```python
 def add(x, y=10):
     return x + y
@@ -757,9 +844,11 @@ def add(x, y=10):
 add(5)       # => 15
 add(5, 20)   # => 25
 ```
+
 Never use a mutable default like `[]`. See [Gotchas](#1-mutable-default-arguments).
 
 ### Anonymous Functions (Lambda)
+
 ```python
 (lambda x: x > 2)(3)                    # => True
 (lambda x, y: x ** 2 + y ** 2)(2, 1)    # => 5
@@ -770,6 +859,7 @@ sorted_users = sorted(users, key=lambda u: u['age'])
 ```
 
 ### Closures
+
 ```python
 def rate_limiter(max_calls: int):
     calls = 0
@@ -784,6 +874,7 @@ api_limiter = rate_limiter(100)   # Each closure has its own state
 ```
 
 ### Decorators
+
 ```python
 import functools
 
@@ -822,12 +913,14 @@ def fetch_data(): ...
 ## MODULES & IMPORTS
 
 ### Import Modules
+
 ```python
 import math
 math.sqrt(16)   # => 4.0
 ```
 
 ### From a Module
+
 ```python
 from math import ceil, floor
 ceil(3.7)    # => 4
@@ -835,11 +928,13 @@ floor(3.7)   # => 3
 ```
 
 ### Import All
+
 ```python
 from math import *   # Avoid — pollutes the namespace
 ```
 
 ### Shorten Module
+
 ```python
 import math as m
 math.sqrt(16) == m.sqrt(16)   # => True
@@ -848,6 +943,7 @@ from module import func as f  # Alias a single name
 ```
 
 ### Functions and Attributes
+
 ```python
 import math
 dir(math)         # List everything the module exposes
@@ -855,6 +951,7 @@ help(math.sqrt)   # Show the docstring
 ```
 
 ### Main Guard
+
 ```python
 if __name__ == "__main__":
     main()  # Only runs when script is executed directly, not on import
@@ -867,6 +964,7 @@ if __name__ == "__main__":
 ### Read File
 
 #### Line by line
+
 ```python
 with open("myfile.txt", "r", encoding="utf8") as file:
     for line in file:           # Streams: doesn't load the whole file
@@ -874,6 +972,7 @@ with open("myfile.txt", "r", encoding="utf8") as file:
 ```
 
 #### With line number
+
 ```python
 with open("myfile.txt") as file:
     for i, line in enumerate(file, start=1):
@@ -883,6 +982,7 @@ with open("myfile.txt") as file:
 ### String
 
 #### Write a string
+
 ```python
 contents = {"aa": 12, "bb": 21}
 with open("myfile1.txt", "w+") as file:
@@ -890,6 +990,7 @@ with open("myfile1.txt", "w+") as file:
 ```
 
 #### Read a string
+
 ```python
 with open("myfile1.txt", "r+") as file:
     contents = file.read()
@@ -899,6 +1000,7 @@ print(contents)
 ### Object (JSON)
 
 #### Write an object
+
 ```python
 import json
 
@@ -908,6 +1010,7 @@ with open("myfile2.txt", "w+") as file:
 ```
 
 #### Read an object
+
 ```python
 with open("myfile2.txt", "r+") as file:
     contents = json.load(file)
@@ -915,6 +1018,7 @@ print(contents)
 ```
 
 ### File Modes
+
 | Mode | Meaning |
 |------|---------|
 | `r` | Read (default) |
@@ -925,12 +1029,14 @@ print(contents)
 | `b` | Binary (`rb`, `wb`) |
 
 ### Delete a File
+
 ```python
 import os
 os.remove("myfile.txt")
 ```
 
 ### Check and Delete
+
 ```python
 import os
 
@@ -941,6 +1047,7 @@ else:
 ```
 
 ### Delete Folder
+
 ```python
 import os, shutil
 
@@ -949,6 +1056,7 @@ shutil.rmtree("myfolder")     # Deletes the folder and everything in it
 ```
 
 ### Modern (pathlib)
+
 ```python
 from pathlib import Path
 
@@ -961,6 +1069,7 @@ json_files = list(Path("data").glob("*.json"))
 ```
 
 ### JSON with pathlib
+
 ```python
 import json
 
@@ -969,6 +1078,7 @@ Path("output.json").write_text(json.dumps(data, indent=2))
 ```
 
 ### CSV
+
 ```python
 import csv
 
@@ -988,6 +1098,7 @@ with open("output.csv", "w", newline='') as f:
 ## CLASSES & INHERITANCE
 
 ### Defining
+
 ```python
 class MyNewClass:
     pass
@@ -996,6 +1107,7 @@ my = MyNewClass()   # Class instantiation
 ```
 
 ### Constructors
+
 ```python
 class Animal:
     def __init__(self, voice):
@@ -1008,6 +1120,7 @@ dog.voice   # => 'Woof'
 ```
 
 ### Basic Class
+
 ```python
 class User:
     def __init__(self, id: int, name: str):
@@ -1022,6 +1135,7 @@ class User:
 ```
 
 ### Method
+
 ```python
 class Dog:
     def bark(self):          # Method of the class
@@ -1032,6 +1146,7 @@ charlie.bark()   # => Ham-Ham
 ```
 
 ### Class Variables
+
 ```python
 class MyClass:
     class_variable = "A class variable!"   # Shared by all instances
@@ -1042,6 +1157,7 @@ x.class_variable         # => 'A class variable!'
 ```
 
 ### Class & Static Methods
+
 ```python
 class User:
     count = 0
@@ -1056,6 +1172,7 @@ class User:
 ```
 
 ### Super() Function
+
 ```python
 class ParentClass:
     def print_test(self):
@@ -1072,6 +1189,7 @@ ChildClass().print_test()
 ```
 
 ### repr() Method
+
 ```python
 class Employee:
     def __init__(self, name):
@@ -1085,13 +1203,16 @@ print(john)   # => Employee('John')
 ```
 
 ### User-defined Exceptions
+
 ```python
 class CustomError(Exception):
     pass
 ```
+
 See: [Handle Exceptions](#handle-exceptions)
 
 ### Polymorphism
+
 ```python
 class ParentClass:
     def print_self(self):
@@ -1106,6 +1227,7 @@ for obj in (ParentClass(), ChildClass()):
 ```
 
 ### Overriding
+
 ```python
 class ParentClass:
     def print_self(self):
@@ -1119,6 +1241,7 @@ ChildClass().print_self()   # => Child
 ```
 
 ### Inheritance
+
 ```python
 class Animal:
     def __init__(self, name, legs):
@@ -1141,6 +1264,7 @@ class Admin(User):
 ```
 
 ### Dataclass (Modern Alternative)
+
 ```python
 from dataclasses import dataclass, field
 
@@ -1153,6 +1277,7 @@ class User:
 ```
 
 ### Properties
+
 ```python
 class User:
     def __init__(self, email: str):
@@ -1170,6 +1295,7 @@ class User:
 ```
 
 ### Special Methods (Dunder)
+
 | Method | Use | Example |
 |--------|-----|---------|
 | `__init__` | Constructor | `User(id, name)` |
@@ -1186,6 +1312,7 @@ class User:
 ## MISCELLANEOUS
 
 ### Comments
+
 ```python
 # This is a single-line comment.
 
@@ -1200,6 +1327,7 @@ class User:
 ```
 
 ### Generators
+
 **When to use:** large data, streaming, memory efficiency. Generators make your code lazy.
 
 ```python
@@ -1221,13 +1349,16 @@ squares = (x**2 for x in range(1_000_000))
 ```
 
 ### Generator to List
+
 ```python
 values = (-x for x in [1, 2, 3, 4, 5])
 list(values)   # => [-1, -2, -3, -4, -5]
 ```
+
 A generator can be consumed only once.
 
 ### Handle Exceptions
+
 ```python
 try:
     # Use "raise" to raise an error
@@ -1246,6 +1377,7 @@ finally:                   # Runs under all circumstances
 ```
 
 ### Custom Exceptions & Chaining
+
 ```python
 class ValidationError(Exception):
     pass
@@ -1259,6 +1391,7 @@ except ValueError as e:
 ### Context Managers
 
 #### File handling (automatic cleanup)
+
 ```python
 with open("file.txt") as f:
     data = f.read()
@@ -1269,6 +1402,7 @@ with open("in.txt") as fin, open("out.txt", "w") as fout:
 ```
 
 #### Custom context manager
+
 ```python
 class Resource:
     def __enter__(self):
@@ -1318,6 +1452,7 @@ for line in lines:
 ```
 
 ### Common Patterns
+
 | Pattern | Matches |
 |---------|---------|
 | `\d` | Digit |
@@ -1336,6 +1471,7 @@ for line in lines:
 ## TESTING (pytest)
 
 ### Basics
+
 ```python
 import pytest
 
@@ -1348,6 +1484,7 @@ def test_error_handling():
 ```
 
 ### Fixtures
+
 ```python
 @pytest.fixture
 def user():
@@ -1364,6 +1501,7 @@ def test_user_creation(user):
 ```
 
 ### Parametrization
+
 ```python
 @pytest.mark.parametrize("input,expected", [
     (2, 4), (3, 9), (5, 25),
@@ -1373,6 +1511,7 @@ def test_square(input, expected):
 ```
 
 ### Markers
+
 ```python
 @pytest.mark.skip(reason="Not yet implemented")
 def test_future(): ...
@@ -1384,6 +1523,7 @@ def test_large_dataset(): ...
 ```
 
 ### Mocking
+
 ```python
 from unittest.mock import patch, Mock
 
@@ -1423,6 +1563,7 @@ DEBUG < INFO < WARNING < ERROR < CRITICAL
 ## PERFORMANCE TIPS
 
 ### What's Fast?
+
 - ✓ Looking up a key in a `dict` or an item in a `set`
 - ✓ Adding to the end of a `list`
 - ✗ Inserting/removing at the front of a `list` → use `collections.deque`
@@ -1430,6 +1571,7 @@ DEBUG < INFO < WARNING < ERROR < CRITICAL
 - Need the smallest/largest item again and again while the data changes → use `heapq`
 
 ### Profiling
+
 ```python
 import timeit
 time = timeit.timeit("x = [1,2,3] + [4,5,6]", number=100_000)
@@ -1444,6 +1586,7 @@ pstats.Stats('profile_out').sort_stats('cumulative').print_stats(10)
 ## GOTCHAS (Watch Out!)
 
 ### 1. Mutable Default Arguments
+
 ```python
 # BAD — same list reused across every call
 def func(items=[]):
@@ -1458,6 +1601,7 @@ def func(items=None):
 ```
 
 ### 2. Shallow Copy
+
 ```python
 a = [[1, 2], [3, 4]]
 b = a.copy()      # Shallow copy — inner lists still shared
@@ -1467,7 +1611,9 @@ b = copy.deepcopy(a)   # Fix
 ```
 
 ### 3. Late Binding in Closures
+
 A function made in a loop looks up the loop variable when it *runs*, not when it was made.
+
 ```python
 # BAD — all lambdas capture the same final value of i
 functions = [lambda x: x + i for i in range(3)]
@@ -1477,6 +1623,7 @@ functions = [lambda x, j=i: x + j for i in range(3)]
 ```
 
 ### 4. Strings Can't Be Changed in Place
+
 ```python
 s = "hello"
 s[0] = 'H'       # TypeError!
@@ -1484,19 +1631,23 @@ s = "H" + s[1:]  # Correct way to "modify"
 ```
 
 ### 5. Dict Keys Must Be Unchangeable ("Hashable")
+
 Only values that can't change — `str`, `int`, `tuple` — can be dict keys or set items.
+
 ```python
 d = {[1, 2]: "value"}   # TypeError — a list can change, so it can't be a key
 d = {(1, 2): "value"}   # OK — a tuple can't change
 ```
 
 ### 6. `/` Always Returns a Float
+
 ```python
 16 / 4    # => 4.0, not 4
 -7 // 2   # => -4  (floors toward negative infinity, not toward zero)
 ```
 
 ### 7. `[[]] * n` Shares One Inner List
+
 ```python
 grid = [[]] * 3
 grid[0].append(1)   # => [[1], [1], [1]]  (all the same list!)
@@ -1508,6 +1659,7 @@ grid = [[] for _ in range(3)]   # Fix
 ## COMMON PATTERNS
 
 ### Error Handling with Context
+
 ```python
 try:
     operation()
@@ -1523,6 +1675,7 @@ finally:
 ```
 
 ### Type Checking
+
 ```python
 from typing import Optional
 
@@ -1534,6 +1687,7 @@ def get_value(key: str) -> Optional[str]:           # Or: str | None (3.10+)
 ```
 
 ### Factory Pattern
+
 ```python
 class UserFactory:
     @staticmethod
