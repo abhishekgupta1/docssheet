@@ -1,10 +1,11 @@
 ---
 title: "Python Coding Best Practices"
-description: "Habits that make Python code easier to read, test, change, and run safely \u2014 naming, functions, errors, logging, security, testing, and a pre-commit checklist."
+description: "Habits that make Python code easier to read, test and run safely: naming, functions, errors, logging, security, testing and a pre-commit checklist."
 sidebar_position: 3
 level: intermediate
 tags: [python, fundamentals, best-practices]
 image: /img/mental-model-share.png
+sync: local
 ---
 
 # Python Coding Best Practices

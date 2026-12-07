@@ -1,9 +1,10 @@
 ---
 title: "Engagement Lifecycle, QA Audit and Consulting"
-description: "How a QA engagement runs from discovery call to final report — with templates for the scope note, QA audit, test strategy, coverage matrix, status report and summary report."
+description: "How a QA engagement runs from discovery call to final report, with templates for the scope note, QA audit, test strategy, status and summary reports."
 sidebar_position: 2
 level: intermediate
 tags: [qa, qa-consulting, qa-audit, test-strategy, test-plan]
+sync: local
 ---
 
 # Engagement Lifecycle, QA Audit and Consulting

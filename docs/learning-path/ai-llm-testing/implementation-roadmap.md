@@ -1,9 +1,10 @@
 ---
 title: "AI & LLM Testing Learning Path: Start Here"
-description: "How to learn AI and LLM testing in six milestones — build an evaluation harness, test accuracy and hallucination, prompt injection and safety, structured output and promptfoo, RAG and agents, and a full evaluation report — runnable offline."
+description: "Learn AI and LLM testing in six milestones: an evaluation harness, hallucination, prompt injection, structured output, RAG and agents. Runs offline."
 sidebar_position: 1
 level: intermediate
 tags: [ai-testing, llm, evaluation, learning-path]
+sync: local
 ---
 
 # AI & LLM Testing Learning Path: Start Here

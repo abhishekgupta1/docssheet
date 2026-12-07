@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Best Practices"
-description: "Habits that keep automated test suites fast, readable and trusted — what to automate, test design, locators, waiting, assertions, data, page objects, fixtures, config and secrets, CI, flaky tests, reporting, code review, and a pre-merge checklist."
+description: "Habits that keep automated test suites fast and trusted: what to automate, locators, waiting, test data, page objects, flaky tests and code review."
 sidebar_position: 2
 level: intermediate
 tags: [test-automation, playwright, fundamentals, best-practices]
+sync: local
 ---
 
 # Test Automation Best Practices

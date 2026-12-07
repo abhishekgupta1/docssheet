@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Quick Reference"
-description: "Copy-paste test automation reference for Playwright + TypeScript — CLI, locators, actions, assertions, annotations, config options, fixtures, network routes, CI snippets, error messages and fixes, and Selenium/Cypress/WebdriverIO equivalents."
+description: "Copy-paste Playwright + TypeScript reference: CLI, locators, actions, assertions, config, fixtures, network routes, CI snippets and common errors."
 sidebar_position: 1
 level: beginner
 tags: [test-automation, playwright, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Test Automation Quick Reference

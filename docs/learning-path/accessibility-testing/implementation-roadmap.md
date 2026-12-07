@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing Learning Path: Start Here"
-description: "How to learn accessibility testing in six milestones — semantics and the accessibility tree, a 14-issue manual audit with an answer key, automated axe checks, keyboard and form tests in code, screen readers and zoom, and a real audit with a report."
+description: "Learn accessibility testing in six milestones: the accessibility tree, a manual audit with an answer key, axe automation, screen readers and a real audit."
 sidebar_position: 1
 level: beginner
 tags: [accessibility, a11y, wcag, learning-path]
+sync: local
 ---
 
 # Accessibility Testing Learning Path: Start Here

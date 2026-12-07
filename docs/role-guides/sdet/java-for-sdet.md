@@ -1,10 +1,11 @@
 ---
 title: "Java for SDET"
-description: "How Java fundamentals map to test engineering — JUnit 5, fixtures, data-driven tests, Mockito, Rest Assured, page objects, waits, test data builders, tags, reports, and CI."
+description: "How Java fundamentals map to test engineering: JUnit 5, data-driven tests, Mockito, REST Assured, page objects, waits, test data builders and CI."
 sidebar_position: 3
 level: intermediate
 tags: [java, sdet, testing]
 image: /img/social/java-for-sdet.png
+sync: local
 ---
 
 # Java for SDET

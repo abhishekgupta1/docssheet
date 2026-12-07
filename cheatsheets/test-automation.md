@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Cheat Sheet"
-description: "A beginner-to-advanced reference for UI and API test automation with Playwright and TypeScript — locators, assertions, page objects, fixtures, data, config, tags, CI, saved logins, network mocking, visual tests and flaky-test control."
+description: "Test automation cheat sheet with Playwright and TypeScript: locators, assertions, page objects, fixtures, CI, network mocking and flaky-test control."
 level: beginner
 tags: [test-automation, playwright, typescript, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Test automation cheatsheet

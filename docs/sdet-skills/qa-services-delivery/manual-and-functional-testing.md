@@ -1,9 +1,10 @@
 ---
 title: "Manual and Functional Testing: Every Testing Type"
-description: "How to deliver manual testing as a service — test design techniques, test cases, exploratory charters, bug reports, and how to run functional, UI, regression, acceptance, integration, compatibility and localization testing."
+description: "How to deliver manual testing as a service: test design, test cases, exploratory charters, bug reports, and running regression and acceptance testing."
 sidebar_position: 3
 level: beginner
 tags: [qa, manual-testing, functional-testing, exploratory-testing, regression-testing]
+sync: local
 ---
 
 # Manual and Functional Testing — Every Testing Type

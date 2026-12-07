@@ -1,9 +1,10 @@
 ---
 title: "Roadmap: Learning to Deliver Every QA Service"
-description: "A staged roadmap from QA engineer to someone who can deliver a full QA service catalogue — eight milestones with tasks, checks and a portfolio project each, plus role paths, certifications and time estimates."
+description: "A staged roadmap from QA engineer to delivering a full QA service catalogue: eight milestones, each with tasks, checks and a portfolio project."
 sidebar_position: 14
 level: intermediate
 tags: [qa, roadmap, learning-path, portfolio, certifications, sdet]
+sync: local
 ---
 
 # Roadmap: Learning to Deliver Every QA Service

@@ -1,10 +1,11 @@
 ---
 title: "Linux Debugging Reference"
-description: "Master outline of Linux subsystems and tools an SRE must know cold — systemd, CPU/memory/disk, networking, observability, security, containers, boot, and the practical debugging playbook."
+description: "The Linux subsystems and tools an SRE should know cold: systemd, CPU, memory, disk, networking, containers, boot, and a practical debugging playbook."
 sidebar_position: 6
 level: intermediate
 tags: [linux, sre, debugging, systemd, networking, containers, security, boot]
 image: /img/social/linux-debugging-reference.png
+sync: local
 ---
 
 You should deeply understand: `/proc`, `strace`, `tcpdump`, `vmstat`, `iostat`, `systemctl`, `journalctl`, `top`, `ss`.

@@ -1,10 +1,11 @@
 ---
 title: "Kiro: The Complete Guide"
-description: "End-to-end reference for Kiro, AWS's spec-driven agentic IDE — the requirements/design/tasks workflow, steering, hooks, MCP integration, and interview-ready Q&A."
+description: "Kiro, AWS's spec-driven AI IDE, explained: how requirements, design and tasks fit together, plus steering files, hooks and MCP integration."
 sidebar_position: 1
 level: intermediate
 tags: [kiro, ai-ide, aws, spec-driven-development, agentic-coding]
 image: /img/social/kiro-guide.png
+sync: local
 ---
 
 # Kiro — The Complete Guide

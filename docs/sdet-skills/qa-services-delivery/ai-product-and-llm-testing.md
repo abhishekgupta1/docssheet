@@ -1,9 +1,10 @@
 ---
 title: "AI Product and LLM Testing, and AI-Augmented QA"
-description: "How to test AI features and LLM products — accuracy and hallucination, RAG grounding, prompt injection and safety, output format, agent tool use, regression after model changes — with a working pytest evaluation harness; plus how to use AI to speed up QA work safely."
+description: "How to test AI and LLM products: hallucination, RAG grounding, prompt injection, output format and agent tool use, with a working pytest harness."
 sidebar_position: 11
 level: advanced
 tags: [qa, ai-testing, llm, evaluation, prompt-injection, rag, ai-augmented-testing]
+sync: local
 ---
 
 # AI Product and LLM Testing, and AI-Augmented QA

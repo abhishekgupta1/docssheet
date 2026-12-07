@@ -1,9 +1,10 @@
 ---
 title: "Industry Testing Playbooks"
-description: "What changes when you test for each industry — e-commerce, healthcare, fintech, gaming, IoT, blockchain, e-learning, AI and big data, business SaaS and startups — with top risks, must-test checklists and regulations."
+description: "What changes when you test for each industry: e-commerce, healthcare, fintech, gaming, IoT, e-learning and SaaS, with top risks and must-test lists."
 sidebar_position: 12
 level: intermediate
 tags: [qa, domain-testing, ecommerce, healthcare, fintech, iot, gaming]
+sync: local
 ---
 
 # Industry Testing Playbooks

@@ -1,9 +1,10 @@
 ---
 title: "API Testing as a Service"
-description: "How to deliver API testing — HTTP essentials, what to test on every endpoint, functional, negative, contract, security (OWASP API Top 10), performance and documentation testing, with real examples against a practice API."
+description: "How to deliver API testing: what to test on every endpoint, negative, contract and security tests (OWASP API Top 10), performance and docs checks."
 sidebar_position: 6
 level: intermediate
 tags: [qa, api-testing, rest, contract-testing, security, postman]
+sync: local
 ---
 
 # API Testing as a Service

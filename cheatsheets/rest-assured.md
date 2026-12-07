@@ -1,10 +1,11 @@
 ---
 title: "Rest Assured Cheat Sheet"
-description: "A beginner-to-advanced reference for Rest Assured — the given/when/then DSL, request specs, JSON path assertions, authentication, POJO serialization, schema validation, and logging."
+description: "REST Assured cheat sheet: the given/when/then DSL, request specs, JSON path assertions, authentication, POJO serialization and schema validation."
 level: intermediate
 tags: [rest-assured, sdet, api-testing, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/rest-assured.png
+sync: local
 ---
 
 # Rest Assured cheatsheet

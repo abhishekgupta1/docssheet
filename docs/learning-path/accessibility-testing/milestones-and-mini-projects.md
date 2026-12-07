@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing Milestones & Mini-Projects"
-description: "Tasks with expected results for each of the six accessibility testing milestones — the accessibility tree, a 14-issue manual audit with an answer key, axe scans, keyboard and form tests in code, screen readers and zoom, and a real audit report."
+description: "Six accessibility testing milestones with tasks and expected results: a 14-issue audit with answer key, axe scans, keyboard tests and an audit report."
 sidebar_position: 2
 level: beginner
 tags: [accessibility, a11y, wcag, learning-path, projects]
+sync: local
 ---
 
 # Accessibility Testing Milestones & Mini-Projects

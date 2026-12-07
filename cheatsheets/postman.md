@@ -1,10 +1,11 @@
 ---
 title: "Postman Cheat Sheet"
-description: "A beginner-to-advanced reference for Postman — variables, pm.* test scripts, pre-request scripts, chaining requests, the Collection Runner, Newman CI runs, and mock servers."
+description: "Postman cheat sheet: variables, pm.* test scripts, pre-request scripts, chaining requests, the Collection Runner, Newman in CI and mock servers."
 level: beginner
 tags: [postman, sdet, api-testing, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/postman.png
+sync: local
 ---
 
 # Postman cheatsheet

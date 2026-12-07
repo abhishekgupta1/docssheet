@@ -1,9 +1,10 @@
 ---
 title: "Security Testing Quick Reference"
-description: "Copy-paste reference for authorised security testing — OWASP Top 10 checks, test payloads for practice targets, security headers, cookie flags, curl recipes, scanner commands (ZAP, Semgrep, Trivy, Gitleaks), JWT decoding, CVSS bands, finding template and practice targets."
+description: "Copy-paste reference for authorised security testing: OWASP Top 10 checks, security headers, curl recipes, ZAP, Semgrep and Trivy, and CVSS bands."
 sidebar_position: 1
 level: intermediate
 tags: [security-testing, owasp, appsec, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Security Testing Quick Reference

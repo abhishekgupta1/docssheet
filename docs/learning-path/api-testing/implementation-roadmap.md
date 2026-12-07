@@ -1,9 +1,10 @@
 ---
 title: "API Testing Learning Path: Start Here"
-description: "How to learn API testing in six milestones — explore with curl, CRUD and auth, a bug hunt with an answer key, Postman and Newman, automated tests in code, and GraphQL, security and performance — with a final project."
+description: "Learn API testing in six milestones: curl, CRUD and auth, a bug hunt with an answer key, Postman and Newman, automated tests, GraphQL and security."
 sidebar_position: 1
 level: beginner
 tags: [api-testing, rest, learning-path]
+sync: local
 ---
 
 # API Testing Learning Path: Start Here

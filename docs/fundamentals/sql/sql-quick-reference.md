@@ -1,10 +1,11 @@
 ---
 title: "SQL Quick Reference"
-description: "Copy-paste SQL reference — clause order, operators, functions, joins, window frames, DDL, types, dialect differences (PostgreSQL, MySQL, SQLite, SQL Server), CLI commands, and handy queries."
+description: "Copy-paste SQL reference: clause order, functions, joins, window frames, DDL, types and the differences between PostgreSQL, MySQL, SQLite and SQL Server."
 sidebar_position: 1
 level: beginner
 tags: [sql, fundamentals, cheat-sheet]
 image: /img/social/sql-quick-reference.png
+sync: local
 ---
 
 # SQL Quick Reference

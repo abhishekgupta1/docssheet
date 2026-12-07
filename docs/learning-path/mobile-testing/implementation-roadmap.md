@@ -1,9 +1,10 @@
 ---
 title: "Mobile Testing Learning Path: Start Here"
-description: "How to learn mobile testing in six milestones — device matrix, mobile-web emulation with Playwright, the manual mobile layer (interruptions, permissions, networks), device commands, Appium native automation, and a device-cloud CI run with a report."
+description: "Learn mobile testing in six milestones: a device matrix, Playwright emulation, interruptions and permissions, Appium automation and a device-cloud run."
 sidebar_position: 1
 level: intermediate
 tags: [mobile-testing, appium, android, ios, learning-path]
+sync: local
 ---
 
 # Mobile Testing Learning Path: Start Here

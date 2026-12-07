@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Framework Implementation"
-description: "Build a production-style test automation framework step by step — three layers, page objects, API clients, fixtures, test data builders, tags, CI with sharding, reporting, flaky-test control and maintenance — with working Playwright + TypeScript code."
+description: "Build a production-style Playwright + TypeScript test framework step by step: page objects, API clients, fixtures, test data, CI sharding, reports."
 sidebar_position: 4
 level: intermediate
 tags: [qa, test-automation, framework, playwright, typescript, ci-cd]
+sync: local
 ---
 
 # Test Automation Framework Implementation

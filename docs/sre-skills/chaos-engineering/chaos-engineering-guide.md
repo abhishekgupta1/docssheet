@@ -1,10 +1,11 @@
 ---
 title: "Chaos Engineering: The Complete Guide"
-description: "End-to-end reference for chaos engineering — the steady-state hypothesis, the experiment lifecycle, failure injection types, tools, Game Days, blast-radius safety, and interview-ready Q&A."
+description: "Chaos engineering explained: the steady-state hypothesis, the experiment lifecycle, failure injection, Game Days and how to keep the blast radius small."
 sidebar_position: 1
 level: advanced
 tags: [chaos-engineering, sre, reliability, resilience]
 image: /img/social/chaos-engineering-guide.png
+sync: local
 ---
 
 # Chaos Engineering — The Complete Guide

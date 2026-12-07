@@ -1,10 +1,11 @@
 ---
 title: "Python: The Complete Guide"
-description: "End-to-end reference for Python — core language, data structures, OOP, concurrency, decorators/generators, error handling, testing, ops/DevOps automation scripting (subprocess, argparse, requests, boto3, SSH fleets), and interview-ready Q&A."
+description: "Python explained in depth: data structures, OOP, decorators, generators, concurrency and the GIL, error handling, testing and automation scripting."
 sidebar_position: 1
 level: beginner
 tags: [python, sde, programming-language, automation, devops]
 image: /img/social/python-guide.png
+sync: local
 ---
 
 # Python — The Complete Guide

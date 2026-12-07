@@ -1,10 +1,11 @@
 ---
 title: "Robot Framework Cheat Sheet"
-description: "A beginner-to-advanced reference for Robot Framework — suite structure, built-in libraries, custom keywords, data-driven tests, tags, reporting, and when to choose it."
+description: "Robot Framework cheat sheet: suite structure, built-in libraries, custom keywords, data-driven tests, tags, reports, and when it is the right choice."
 level: beginner
 tags: [robot-framework, sdet, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/robot-framework.png
+sync: local
 ---
 
 # Robot Framework cheatsheet

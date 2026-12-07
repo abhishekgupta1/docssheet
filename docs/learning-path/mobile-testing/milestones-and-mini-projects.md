@@ -1,9 +1,10 @@
 ---
 title: "Mobile Testing Milestones & Mini-Projects"
-description: "Tasks with expected results for each of the six mobile testing milestones — device matrix, Playwright mobile-web tests, a manual mobile pass, command-line device control, Appium native automation, and a device-cloud run with a report."
+description: "Six mobile testing milestones with tasks and expected results: device matrix, Playwright mobile-web tests, a manual pass, Appium and a device-cloud run."
 sidebar_position: 2
 level: intermediate
 tags: [mobile-testing, appium, learning-path, projects]
+sync: local
 ---
 
 # Mobile Testing Milestones & Mini-Projects

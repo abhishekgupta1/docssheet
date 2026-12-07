@@ -1,10 +1,11 @@
 ---
 title: "Clean Architecture: The Complete Guide"
-description: "End-to-end reference for Clean Architecture — the Dependency Rule, the four concentric layers, Hexagonal/Onion equivalence, worked Python and Go examples with ports and adapters, tradeoffs, DDD-lite integration, and interview-ready Q&A."
+description: "Clean Architecture explained: the Dependency Rule, the four layers, how Hexagonal and Onion compare, and ports and adapters in Python and Go."
 sidebar_position: 1
 level: advanced
 tags: [clean-architecture, sde, software-design, hexagonal-architecture]
 image: /img/social/clean-architecture-guide.png
+sync: local
 ---
 
 # Clean Architecture — The Complete Guide

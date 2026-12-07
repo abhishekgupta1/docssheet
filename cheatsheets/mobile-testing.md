@@ -1,9 +1,10 @@
 ---
 title: "Mobile Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for mobile app testing — native vs hybrid vs web, the device matrix, emulators vs real devices, mobile-web emulation with Playwright, adb and simctl, Appium capabilities and locators, interruptions and permissions, gestures, performance and app-store readiness."
+description: "Mobile testing cheat sheet: native vs hybrid vs web, device matrix, emulators vs real devices, adb and simctl, Appium locators, gestures and store checks."
 level: intermediate
 tags: [mobile-testing, appium, android, ios, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Mobile testing cheatsheet

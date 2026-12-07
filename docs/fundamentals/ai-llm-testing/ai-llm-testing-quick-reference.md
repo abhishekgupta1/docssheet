@@ -1,9 +1,10 @@
 ---
 title: "AI & LLM Testing Quick Reference"
-description: "Copy-paste reference for testing AI and LLM features — what to test, assertion types, pytest and promptfoo snippets, OWASP LLM Top 10, RAG and agent checklists, metrics and thresholds, attack prompts, judge rubrics and tools."
+description: "Copy-paste reference for testing AI and LLM features: assertion types, pytest and promptfoo snippets, OWASP LLM Top 10, RAG checklists and judge rubrics."
 sidebar_position: 1
 level: intermediate
 tags: [ai-testing, llm, evaluation, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # AI & LLM Testing Quick Reference

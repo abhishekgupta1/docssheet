@@ -1,9 +1,10 @@
 ---
 title: "Manual Testing & Test Design Cheat Sheet"
-description: "A beginner-to-advanced reference for manual testing — test cases, bug reports, severity, test design techniques, exploratory testing, regression, risk, requirements review, strategy and metrics."
+description: "Manual testing cheat sheet: test cases, bug reports, severity, test design techniques, exploratory testing, regression, risk and test strategy."
 level: beginner
 tags: [manual-testing, test-design, qa, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Manual testing & test design cheatsheet

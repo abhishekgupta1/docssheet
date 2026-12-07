@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Milestones & Mini-Projects"
-description: "What to build in each of the six test automation milestones — login tests, page objects, fixtures and saved logins, an API layer, CI with tiers, and mocking, visual and known-bug tests — with tested solutions."
+description: "What to build in six test automation milestones: login tests, page objects, fixtures, an API layer, CI tiers, mocking and visual tests, all with solutions."
 sidebar_position: 2
 level: beginner
 tags: [test-automation, playwright, learning-path, projects]
+sync: local
 ---
 
 # Test Automation Milestones & Mini-Projects

@@ -1,9 +1,10 @@
 ---
 title: "Manual Testing Quick Reference"
-description: "Copy-paste manual testing reference — templates (test case, bug report, charter, status, sign-off), which technique to use, heuristics, input ideas by field type, feature checklists, severity scale and DevTools shortcuts."
+description: "Copy-paste manual testing reference: test case and bug report templates, which technique to use, heuristics, input ideas and a severity scale."
 sidebar_position: 1
 level: beginner
 tags: [manual-testing, test-design, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Manual Testing Quick Reference

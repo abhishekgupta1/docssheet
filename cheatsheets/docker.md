@@ -1,11 +1,12 @@
 ---
 title: "Docker Cheat Sheet"
-description: "A beginner-to-advanced reference for Docker — running containers, writing Dockerfiles, layers and caching, volumes, networks, Compose, multi-stage builds, security, health checks, and debugging."
+description: "Docker cheat sheet: running containers, Dockerfiles, layers and caching, volumes, networks, Compose, multi-stage builds, security and debugging."
 sidebar_position: 6
 level: beginner
 tags: [docker, sde, sdet, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/docker.png
+sync: local
 ---
 
 # Docker cheatsheet

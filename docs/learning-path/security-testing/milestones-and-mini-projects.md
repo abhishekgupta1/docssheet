@@ -1,9 +1,10 @@
 ---
 title: "Security Testing Milestones & Mini-Projects"
-description: "Authorised-practice tasks with expected results for each of the six security testing milestones on OWASP Juice Shop — recon and baseline, injection, access control and auth, XSS and logic, scanners in CI, and a findings report."
+description: "Six security testing milestones on OWASP Juice Shop with expected results: recon, injection, access control, XSS and logic, CI scanners and a report."
 sidebar_position: 2
 level: intermediate
 tags: [security-testing, owasp, appsec, learning-path, projects]
+sync: local
 ---
 
 # Security Testing Milestones & Mini-Projects

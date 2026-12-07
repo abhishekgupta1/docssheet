@@ -1,9 +1,10 @@
 ---
 title: "Security Testing and Cybersecurity Support"
-description: "How to deliver security testing — authorization and rules of engagement, OWASP Top 10, automated scanning in CI (DAST, SAST, dependency scans), penetration testing phases, mobile and cloud checks, CVSS severity and the findings report."
+description: "How to deliver security testing: rules of engagement, OWASP Top 10, DAST, SAST and dependency scans in CI, penetration testing phases and CVSS reports."
 sidebar_position: 9
 level: advanced
 tags: [qa, security-testing, penetration-testing, owasp, devsecops]
+sync: local
 ---
 
 # Security Testing and Cybersecurity Support

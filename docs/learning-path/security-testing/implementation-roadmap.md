@@ -1,9 +1,10 @@
 ---
 title: "Security Testing Learning Path: Start Here"
-description: "How to learn authorised security testing in six milestones on OWASP Juice Shop — permission and baseline checks, injection, access control and auth, XSS and logic, scanners in CI, and a full assessment report."
+description: "Learn authorised security testing in six milestones on OWASP Juice Shop: injection, access control, XSS, scanners in CI and a full assessment report."
 sidebar_position: 1
 level: intermediate
 tags: [security-testing, owasp, appsec, learning-path]
+sync: local
 ---
 
 # Security Testing Learning Path: Start Here

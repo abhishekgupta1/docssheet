@@ -1,9 +1,10 @@
 ---
 title: "Security Testing Best Practices"
-description: "Habits that make security testing safe, legal and useful — permission and scope, non-destructive proofs, shift-left, combine scanners with manual testing, triage findings, test access control hardest, protect data, report responsibly, and a pre-engagement and pre-report checklist."
+description: "Habits that make security testing safe, legal and useful: permission and scope, non-destructive proofs, scanners plus manual tests, responsible reports."
 sidebar_position: 2
 level: advanced
 tags: [security-testing, owasp, appsec, fundamentals, best-practices]
+sync: local
 ---
 
 # Security Testing Best Practices

@@ -1,10 +1,11 @@
 ---
 title: "SQL for SDET"
-description: "How SQL helps test engineers — checking what the app saved, isolated test data, data-quality checks, comparing tables, testing migrations and constraints, waiting for async writes, index checks, and database tests in CI."
+description: "How SQL helps test engineers: checking what the app saved, isolated test data, data-quality checks, migration tests and waiting for async writes."
 sidebar_position: 4
 level: intermediate
 tags: [sql, sdet, testing]
 image: /img/social/sql-for-sdet.png
+sync: local
 ---
 
 # SQL for SDET

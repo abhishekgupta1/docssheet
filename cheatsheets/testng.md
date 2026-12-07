@@ -1,10 +1,11 @@
 ---
 title: "TestNG Cheat Sheet"
-description: "A beginner-to-advanced reference for TestNG — annotations, testng.xml, groups and dependencies, soft assertions, data providers, parallel execution, and listeners."
+description: "TestNG cheat sheet: annotations, testng.xml, groups and dependencies, soft assertions, data providers, parallel runs, listeners and retry analyzers."
 level: intermediate
 tags: [testng, sdet, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/testng.png
+sync: local
 ---
 
 # TestNG cheatsheet

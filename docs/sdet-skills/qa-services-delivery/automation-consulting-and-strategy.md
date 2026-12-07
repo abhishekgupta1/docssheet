@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Consulting and Strategy"
-description: "How to deliver test automation consulting — readiness assessment, what to automate, tool selection scoring, ROI, proof of concept, framework migration and a P0–P3 roadmap."
+description: "How to deliver test automation consulting: readiness assessment, what to automate, tool selection scoring, ROI, proof of concept and a P0–P3 roadmap."
 sidebar_position: 5
 level: advanced
 tags: [qa, test-automation, consulting, strategy, roi, tool-selection]
+sync: local
 ---
 
 # Test Automation Consulting and Strategy

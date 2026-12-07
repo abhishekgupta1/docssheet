@@ -1,9 +1,10 @@
 ---
 title: "API Testing Quick Reference"
-description: "Copy-paste API testing reference — HTTP methods and status codes, curl flags, auth headers, the per-endpoint checklist, negative test ideas, Postman scripts, Newman, pytest/requests, Playwright request and REST Assured equivalents, GraphQL and handy one-liners."
+description: "Copy-paste API testing reference: HTTP methods and status codes, curl, auth headers, negative test ideas, Postman, Newman, pytest and REST Assured."
 sidebar_position: 1
 level: beginner
 tags: [api-testing, rest, http, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # API Testing Quick Reference

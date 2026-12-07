@@ -1,10 +1,11 @@
 ---
 title: "Java Coding Best Practices"
-description: "Habits that make Java code easier to read, test, change, and run safely — naming, classes, nulls, exceptions, collections, logging, concurrency, security, testing, and a pre-commit checklist."
+description: "Habits that make Java code easier to read, test and change: naming, nulls, exceptions, collections, logging, concurrency and a pre-commit checklist."
 sidebar_position: 2
 level: intermediate
 tags: [java, fundamentals, best-practices]
 image: /img/social/java-coding-best-practices.png
+sync: local
 ---
 
 # Java Coding Best Practices
