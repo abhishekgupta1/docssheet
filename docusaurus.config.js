@@ -1,6 +1,6 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
-import {GOATCOUNTER_CODE, ADSENSE_CLIENT} from './src/data/site.js';
+import {GOATCOUNTER_CODE, ADSENSE_CLIENT, GSC_VERIFICATION} from './src/data/site.js';
 
 
 /**
@@ -63,6 +63,9 @@ const conditionalHeadTags = [
           },
         },
       ]
+    : []),
+  ...(GSC_VERIFICATION
+    ? [{tagName: 'meta', attributes: {name: 'google-site-verification', content: GSC_VERIFICATION}}]
     : []),
   ...(ADSENSE_ON
     ? [
@@ -146,15 +149,15 @@ const config = {
           priority: 0.5,
           filename: 'sitemap.xml',
         },
-        // Google Analytics (GA4). Uncomment and set trackingID once you have a
-        // property. Left off until then because an invalid ID fails the build.
-        // gtag: {
-        //   trackingID: 'G-XXXXXXXXXX',
-        //   anonymizeIP: true,
-        // },
+        // Google Analytics (GA4) is NOT configured here: the preset's gtag
+        // plugin would load GA before consent. Set GA4_ID in src/data/site.js;
+        // src/utils/analytics.js loads it only after the visitor accepts.
       }),
     ],
   ],
+
+  // GA4 learning-engagement events (no-op until GA4_ID is set + consented).
+  clientModules: ['./src/clientModules/analytics.js'],
 
   plugins: [
     [
