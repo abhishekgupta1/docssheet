@@ -28,6 +28,25 @@ an SDET interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-3 are the core: what TestNG is, annotations, and `testng.xml` suite configuration. Sections 4-8 go deeper into parallel execution, `@DataProvider`, groups and dependencies, soft versus hard assertions, and listeners. Section 9 compares TestNG with JUnit 5, section 10 is interview practice, and section 11 is a one-line summary. New to TestNG? Read the [TestNG cheat sheet](/cheatsheets/testng) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Annotation** | A label such as `@Test` or `@BeforeMethod` that tells TestNG what a method is for. |
+| **`testng.xml`** | An XML file that lists which tests, classes, and groups make up a run and how to run them. |
+| **Suite** | The top-level collection of tests defined in `testng.xml`. |
+| **`@DataProvider`** | A method that supplies rows of data so one test runs many times with different inputs. |
+| **Group** | A name attached to tests so you can run or skip them together, such as `smoke`. |
+| **Dependency** | A rule that makes one test run only after another passes. |
+| **Hard assertion** | A check that stops the test at the first failure. |
+| **Soft assertion** | A check that records failures and keeps going, reporting them all at the end. |
+| **Listener** | Code that TestNG calls on events such as test start or failure, used for logging and reports. |
+| **Parallel execution** | Running tests at the same time, configured by methods, classes, or tests. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Use TestNG annotations and their execution order

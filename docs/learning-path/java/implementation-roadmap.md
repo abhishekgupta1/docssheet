@@ -10,8 +10,7 @@ image: /img/social/java-learning-path.png
 # Java Learning Path: Start Here
 
 **In short:** you learn core Java in **7 milestones**, building one small,
-tested project in each. Then you move on to the SDET track, where Java is used
-most on this site.
+tested project in each. Then you move on to a role track: SDET, SDE, or SRE.
 
 :::tip How to use this page
 
@@ -30,6 +29,9 @@ unsure what to do next.
 | **This roadmap** | The plan: what each milestone covers and how to check yourself | At the start of each milestone |
 | [Java cheat sheet](/cheatsheets/java) | Learn each idea: short explanation, example, exercise | The "learn" step of every milestone |
 | [Milestones & Mini-Projects](/docs/learning-path/java/milestones-and-mini-projects) | A full working project with tests for each milestone | The "build" and "test" steps |
+| [Comprehensive Syllabus](/docs/learning-path/java/comprehensive-syllabus) | The full outline for all 16 milestones, with checklists | To plan or track progress across roles |
+| [Java Comprehensive Guide](/docs/learning-path/java/java-comprehensive-guide) | One long guide: explanations, code, gotchas, projects | When you want everything in one place |
+| [Java Fundamentals](/docs/fundamentals/java/fundamentals-basic-to-advanced) | Plain-words definitions, level by level | When a term is new |
 | [Quick Reference](/docs/fundamentals/java/java-quick-reference) | Look up syntax and library calls | Any time you're coding |
 | [Coding Best Practices](/docs/fundamentals/java/coding-best-practices) | Habits that keep code clean and safe | After Milestone 5, then before every commit |
 | [Java: The Complete Guide](/docs/sdet-skills/java/java-guide) | JVM internals and interview questions | When you want the deeper "why" |
@@ -166,8 +168,12 @@ Quick Reference: [Collectors](/docs/fundamentals/java/java-quick-reference#colle
 
 ## Part 2 — Your role track: Milestone 8 onwards {#tracks}
 
-**In short:** on this site Java is taught for **SDET** work (Software
-Development Engineer in Test) — building automated tests and test frameworks.
+**In short:** pick the track that matches your job. Each track has a main
+guide and an advanced guide. The full milestone outline (8–16) is in the
+[Comprehensive Syllabus](/docs/learning-path/java/comprehensive-syllabus#phase-2).
+
+**SDET track** (Software Development Engineer in Test): building automated tests
+and test frameworks.
 
 | Step | Read | You build |
 |---|---|---|
@@ -176,9 +182,24 @@ Development Engineer in Test) — building automated tests and test frameworks.
 | 10 | Tool guides: [JUnit](/docs/sdet-skills/junit/junit-guide), [TestNG](/docs/sdet-skills/testng/testng-guide), [Rest Assured](/docs/sdet-skills/rest-assured/rest-assured-guide), [Selenium](/docs/sdet-skills/selenium/selenium-guide) | Pick the tools your team uses |
 | Final | [Java for SDET: practice projects](/docs/role-guides/sdet/java-for-sdet#practice-projects) | A full test automation suite running in CI (Continuous Integration) |
 
-Working as an SDE or SRE? The same Milestones 1–7 apply; then use
-[Java: The Complete Guide](/docs/sdet-skills/java/java-guide) for the deeper
-language topics.
+**SDE track** (Software Development Engineer): building services and APIs.
+
+| Step | Read | You build |
+|---|---|---|
+| 11 | [Java for SDE](/docs/role-guides/sde/java-for-sde), sections 2–6: data models, config, errors, REST API, repository | A validated REST API with a database |
+| 12 | [Java for SDE](/docs/role-guides/sde/java-for-sde), sections 7–11: dependency injection, retry, streams, parallel calls, caching | A checkout service with fakes, retry and a cache |
+| 13 | [Java for SDE](/docs/role-guides/sde/java-for-sde), sections 12–14, then [Advanced Java for SDE](/docs/role-guides/sde/advanced-java-for-sde) | A Docker image with CI and health checks |
+
+**SRE track** (Site Reliability Engineer): running and debugging JVM systems.
+
+| Step | Read | You build |
+|---|---|---|
+| 14 | [Java for SRE](/docs/role-guides/sre/java-for-sre), sections 2–3: JVM memory, containers | A tuned container for a Java service |
+| 15 | [Java for SRE](/docs/role-guides/sre/java-for-sre), sections 4–8: thread dumps, heap dumps, GC logs, CPU, JFR | Diagnoses of a deadlock, a leak and a CPU loop |
+| 16 | [Java for SRE](/docs/role-guides/sre/java-for-sre), sections 9–14, then [Advanced Java for SRE](/docs/role-guides/sre/advanced-java-for-sre) | Dashboards, alerts, SLOs and a runbook |
+
+For the deeper language topics and interview questions, use
+[Java: The Complete Guide](/docs/sdet-skills/java/java-guide).
 
 ## Your portfolio {#portfolio}
 

@@ -1,6 +1,6 @@
 ---
 title: "Test Automation Tooling Landscape Cheat Sheet"
-description: "Quick reference for the modern test automation tooling landscape — pyramid layers, tool-by-tool comparisons, and decision heuristics."
+description: "A beginner-to-advanced reference for the test automation tooling landscape — pyramid layers, tool-by-tool comparisons, and heuristics for choosing a stack."
 tags: [test-automation, sdet, tooling, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/test-automation-tooling-landscape.png
@@ -8,28 +8,56 @@ image: /img/social/test-automation-tooling-landscape.png
 
 # Test automation tooling landscape cheatsheet
 
-A one-page reference to the modern tooling landscape. For the full
-tool-by-tool breakdown across every layer, see the
-[complete guide](/docs/sdet-skills/test-automation-tooling-landscape/test-automation-tools-technology-landscape).
+Learn the tooling landscape step by step, from the test pyramid to choosing a
+stack for your team. Each section has three parts:
+
+- **In short** — the idea in one sentence.
+- **Example** — a diagram, table, or list of tools.
+- **Try it** — a tiny exercise to check you understood.
+
+Want the longer story behind a topic? The [complete guide](/docs/sdet-skills/test-automation-tooling-landscape/test-automation-tools-technology-landscape)
+gives the full tool-by-tool breakdown across every layer.
 
 <a class="topic-crosslink" href="/docs/sdet-skills/test-automation-tooling-landscape/test-automation-tools-technology-landscape">📖 Full guide: Tooling Landscape →</a>
 
-<TenMinute minutes={5}>
+:::tip How to use this page
+This is a comparison sheet, so there is no code to type. Read **Part 1** to
+learn which layers exist. Use **Part 2** as a lookup when you compare tools for
+one layer. Read **Part 3** when you are choosing a stack. After that, try the
+exercises at the end.
+:::
 
-1. Begin with the **The modern pyramid** card
-2. Then the **Web UI / E2E — pick one** and **Mobile** cards
-3. Treat the other 7 cards as lookups — scan by card title when you need one
-4. Open the [full guide](/docs/sdet-skills/test-automation-tooling-landscape/test-automation-tools-technology-landscape) when a card isn't enough
+## Contents {#contents}
 
-</TenMinute>
+**[Part 1 — Beginner](#part-1)**:
+[The modern pyramid](#pyramid) ·
+[Unit testing by language](#unit-testing) ·
+[API & backend](#api-backend)
 
-<div class="cheat-sheet cheat-sheet--sdet">
+**[Part 2 — Core](#part-2)**:
+[Web UI / E2E — pick one](#web-ui) ·
+[Mobile](#mobile) ·
+[Performance](#performance) ·
+[Visual & accessibility](#visual-a11y) ·
+[Common mistakes](#gotchas)
+
+**[Part 3 — Advanced](#part-3)**:
+[Security testing categories](#security) ·
+[Chaos & resilience](#chaos) ·
+[Choosing a stack: heuristics](#heuristics)
+
+## Part 1 — Beginner {#part-1}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
 
 <div class="cheat-card">
 
-#### The modern pyramid
+#### 1. The modern pyramid {#pyramid}
 
-```
+**In short:** have many fast, cheap tests at the bottom and few slow ones at
+the top.
+
+```text
         E2E / UI  (few, slow, high confidence)
       Integration / Contract
    Component            API
@@ -39,46 +67,15 @@ Unit  (many, fast, cheap)
 The expanded pyramid adds contract, API, and observability-driven layers
 between unit and full E2E — not just "more UI tests."
 
-</div>
-
-<div class="cheat-card">
-
-#### Web UI / E2E — pick one
-
-| Tool | Best for |
-|---|---|
-| Playwright | modern, multi-browser, fastest-growing |
-| Selenium | broadest ecosystem, legacy support |
-| Cypress | JS-only, great DX, single-tab limits |
-| WebdriverIO | flexible, plugin-heavy |
+**Try it:** say which layer has the most tests and which has the fewest.
 
 </div>
 
 <div class="cheat-card">
 
-#### Mobile
+#### 2. Unit testing by language {#unit-testing}
 
-| Tool | Best for |
-|---|---|
-| Appium | cross-platform, mature |
-| Maestro | fast, YAML-based, simpler setup |
-| Native (Espresso/XCUITest) | fastest, platform-locked |
-
-</div>
-
-<div class="cheat-card">
-
-#### API & backend
-
-- REST: Rest Assured (Java), Postman/Newman, `requests` (Python).
-- Contract testing: Pact — catches breaking changes between services before deploy.
-- Testcontainers — spin up real dependencies (DB, queue) in Docker for integration tests instead of mocking everything.
-
-</div>
-
-<div class="cheat-card">
-
-#### Unit testing by language
+**In short:** each language has its usual unit test framework.
 
 | Language | Frameworks |
 |---|---|
@@ -87,11 +84,68 @@ between unit and full E2E — not just "more UI tests."
 | Java | JUnit 5, TestNG |
 | .NET | xUnit, NUnit |
 
+**Try it:** name the unit test framework for the language you use.
+
 </div>
 
 <div class="cheat-card">
 
-#### Performance
+#### 3. API & backend {#api-backend}
+
+**In short:** API and contract tests catch backend problems below the UI.
+
+- REST: Rest Assured (Java), Postman/Newman, `requests` (Python).
+- Contract testing: Pact — catches breaking changes between services before deploy.
+- Testcontainers — spin up real dependencies (DB, queue) in Docker for integration tests instead of mocking everything.
+
+**Try it:** pick one REST tool that matches your language.
+
+</div>
+
+</div>
+
+## Part 2 — Core {#part-2}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
+
+<div class="cheat-card">
+
+#### 4. Web UI / E2E — pick one {#web-ui}
+
+**In short:** choose one browser tool, not several.
+
+| Tool | Best for |
+|---|---|
+| Playwright | modern, multi-browser, fastest-growing |
+| Selenium | broadest ecosystem, legacy support |
+| Cypress | JS-only, great DX, single-tab limits |
+| WebdriverIO | flexible, plugin-heavy |
+
+**Try it:** pick one tool for a JS-only team and give one reason.
+
+</div>
+
+<div class="cheat-card">
+
+#### 5. Mobile {#mobile}
+
+**In short:** the choice is between cross-platform and platform-native tools.
+
+| Tool | Best for |
+|---|---|
+| Appium | cross-platform, mature |
+| Maestro | fast, YAML-based, simpler setup |
+| Native (Espresso/XCUITest) | fastest, platform-locked |
+
+**Try it:** say which tool you would use for an app on both iOS and Android.
+
+</div>
+
+<div class="cheat-card">
+
+#### 6. Performance {#performance}
+
+**In short:** pick a load tool by how your team writes and runs tests.
 
 | Tool | Best for |
 |---|---|
@@ -100,51 +154,89 @@ between unit and full E2E — not just "more UI tests."
 | Gatling | Scala DSL, detailed reports |
 | Locust | Python, simple distributed load |
 
+**Try it:** pick the tool that fits a Python team.
+
 </div>
 
 <div class="cheat-card">
 
-#### Visual & accessibility
+#### 7. Visual & accessibility {#visual-a11y}
+
+**In short:** separate tools check how a page looks and whether it is
+accessible.
 
 - Visual regression: Percy, Chromatic, Playwright's `toHaveScreenshot`.
 - Accessibility: axe-core (integrates directly with Playwright/Selenium), Lighthouse for audits.
 
+**Try it:** name one tool for each of the two checks.
+
 </div>
 
 <div class="cheat-card">
 
-#### Security testing categories
+#### 8. Common mistakes {#gotchas}
+
+**In short:** these choices cause trouble most often.
+
+| Mistake | Why it hurts | Fix |
+|---|---|---|
+| Adding only more UI tests | The pyramid also needs contract, API, and observability-driven layers | Fill the layers between unit and E2E |
+| Mocking everything in integration tests | Mocks only check your own assumptions | Use real dependencies in Docker (Testcontainers) |
+| Running a scanner and calling it done | Coverage is unclear | Map coverage to the OWASP Top 10 |
+
+</div>
+
+</div>
+
+## Part 3 — Advanced {#part-3}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
+
+<div class="cheat-card">
+
+#### 9. Security testing categories {#security}
+
+**In short:** three categories of scanning cover code, running apps, and
+dependencies.
 
 - SAST — scans source code for known vulnerability patterns.
 - DAST — attacks a running app (OWASP ZAP, Burp).
 - SCA — scans dependencies for known CVEs (Snyk, Dependabot).
 - Map coverage to the OWASP Top 10, not just "run a scanner."
 
+**Try it:** say which category finds a vulnerable library version.
+
 </div>
 
 <div class="cheat-card">
 
-#### Chaos & resilience
+#### 10. Chaos & resilience {#chaos}
+
+**In short:** break things on purpose to check the system fails safely.
 
 Tools: Chaos Monkey, Gremlin, Litmus (Kubernetes-native). Inject failure
 (latency, pod kills, network partition) deliberately to verify the system
 degrades gracefully instead of cascading.
 
+**Try it:** name one failure you would inject and what you expect to happen.
+
 </div>
 
 <div class="cheat-card">
 
-#### Choosing a stack: heuristics
+#### 11. Choosing a stack: heuristics {#heuristics}
+
+**In short:** match tools to your team and build the cheaper layers first.
 
 - Match tooling to team language — Java shop → Java-first tools (Rest Assured, Selenium, TestNG).
 - Prefer code-first tools once the team outgrows GUI-driven ones (JMeter → k6, Postman → Rest Assured).
 - New service → build the contract/API layer before UI E2E; it's cheaper to maintain and catches more bugs per test.
 
-</div>
+**Try it:** apply the three rules to your own team and write down the result.
 
 </div>
 
----
+</div>
 
 <Exercises>
 <Exercises.Task title="Pick one tool per layer for a real product" level="intermediate" stretch="Say which single layer you would invest in first and why.">

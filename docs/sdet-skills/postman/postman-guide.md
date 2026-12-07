@@ -27,6 +27,25 @@ can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-5 are the core: collections and environments, pre-request and test scripts, chaining requests, and the Collection Runner. Sections 6-9 go deeper into running Newman in CI, mock servers, monitors, and organising larger workspaces. Section 10 compares Postman with Rest Assured, section 11 is interview practice, and section 12 is a one-line summary. New to Postman? Read the [Postman cheat sheet](/cheatsheets/postman) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Collection** | A saved group of API requests, often with shared scripts and settings. |
+| **Environment** | A set of named variables (such as a base URL) that you can switch between, for example dev and staging. |
+| **Variable** | A named value that you reference as `{{name}}` in requests instead of hard-coding it. |
+| **Pre-request script** | JavaScript that runs before a request is sent, for example to build a token. |
+| **Test script** | JavaScript that runs after the response arrives and checks it with `pm.*` assertions. |
+| **Collection Runner** | A tool that runs every request in a collection in order, optionally once per row of a data file. |
+| **Newman** | The command-line runner for Postman collections, used in CI pipelines. |
+| **Mock server** | A fake server that returns saved example responses so you can work before the real API exists. |
+| **Monitor** | A scheduled run of a collection in the cloud that alerts you when checks fail. |
+| **Workspace** | A shared space in Postman where a team keeps its collections and environments. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Organise requests into collections and environments

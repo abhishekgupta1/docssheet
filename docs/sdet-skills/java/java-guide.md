@@ -35,6 +35,23 @@ first, and look up syntax in the [Quick Reference](/docs/fundamentals/java/java-
 
 </TenMinute>
 
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **JVM** (Java Virtual Machine) | The program that runs compiled Java code on any operating system. |
+| **JDK / JRE** | The JDK is the toolkit for writing and compiling Java; the JRE is the part needed only to run it. |
+| **Bytecode** | The intermediate code the Java compiler produces, which the JVM then executes. |
+| **JIT compiler** | Part of the JVM that turns frequently used bytecode into fast machine code while the program runs. |
+| **Classloader** | The JVM component that finds and loads classes into memory when they are first needed. |
+| **Heap** | The area of memory where Java objects live. |
+| **Garbage collection** | The JVM automatically freeing memory held by objects that nothing uses any more. |
+| **Generics** | A way to write a class or method that works with any type while keeping type checks, as in `List<String>`. |
+| **Lambda** | A short, unnamed function you can pass around as a value. |
+| **Stream** | A pipeline for processing a collection step by step, such as filter, map, and collect. |
+| **Checked exception** | An error the compiler forces you to either catch or declare. |
+| **Maven / Gradle** | Build tools that compile your code, download libraries, and run tests. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain how the JVM compiles and runs code

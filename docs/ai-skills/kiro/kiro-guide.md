@@ -33,6 +33,25 @@ documentation before depending on it in production tooling.
 
 </TenMinute>
 
+:::tip How to use this page
+The sections are numbered and build on each other. Sections 1–5 are the core: what Kiro is, specs versus vibe coding, EARS acceptance criteria, steering, and hooks. Sections 6–8 cover MCP, how Kiro differs from autocomplete tools, and fitting it into a team's workflow. Section 9 lists common mistakes and section 10 is interview practice. New to Kiro? Read the [Kiro cheat sheet](/cheatsheets/kiro) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Agentic** | An AI tool that plans and carries out multi-step work itself, instead of only suggesting the next line of code. |
+| **Spec-driven development** | Writing down requirements, design, and tasks first, then letting the agent implement them. |
+| **Vibe coding** | Prompting an AI for code in a loose, conversational way, without written requirements to check the result against. |
+| **Spec** | The set of documents (requirements, design, and task list) that describe a feature before it is built. |
+| **EARS** | A fixed sentence pattern for writing testable requirements, such as "WHEN something happens THE SYSTEM SHALL do something". |
+| **Acceptance criteria** | The specific conditions a feature must meet to count as done. |
+| **Steering file** | A Markdown file in your project that gives the agent standing context such as conventions and tech choices. |
+| **Agent hook** | An automatic action that runs when an event happens, such as saving a file. |
+| **MCP** (Model Context Protocol) | An open standard for connecting an AI tool to outside tools and data sources. |
+| **SDLC** | Software development life cycle: the stages from planning to release that a team follows. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Contrast spec-driven development with vibe coding

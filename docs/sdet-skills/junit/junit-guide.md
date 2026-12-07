@@ -28,6 +28,25 @@ Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-6 are the core: what JUnit 5 is, annotations, assertions, parameterized tests, `@Nested` classes, and tagging. Sections 7-9 go deeper into the extension model, parallel execution, and a comparison with TestNG. Section 10 is interview practice and section 11 is a one-line summary. New to JUnit? Read the [JUnit cheat sheet](/cheatsheets/junit) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Annotation** | A label such as `@Test` placed above a method or class that tells JUnit how to treat it. |
+| **Assertion** | A check that fails the test if a value is not what you expected. |
+| **Assumption** | A check that skips (rather than fails) a test when a precondition is not met. |
+| **Lifecycle** | The order in which JUnit runs setup, test, and cleanup methods around each test. |
+| **Parameterized test** | One test method that runs several times with different input values. |
+| **Nested test** | A test class written inside another class to group related tests. See [section 2](#2-core-annotations) for the annotations involved. |
+| **Tag** | A name attached to tests so you can include or exclude them when running (for example `smoke`). |
+| **Extension** | A plugin registered with `@ExtendWith` that hooks into the test lifecycle to add behaviour. |
+| **Parallel execution** | Running several tests at the same time to finish sooner. |
+| **Test runner / engine** | The part of JUnit that discovers your tests and runs them. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Write JUnit 5 tests with the core annotations

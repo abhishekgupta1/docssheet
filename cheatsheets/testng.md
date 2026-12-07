@@ -1,6 +1,6 @@
 ---
 title: "TestNG Cheat Sheet"
-description: "Quick reference for TestNG — annotations, testng.xml, parallel execution, and data providers."
+description: "A beginner-to-advanced reference for TestNG — annotations, testng.xml, groups and dependencies, soft assertions, data providers, parallel execution, and listeners."
 level: intermediate
 tags: [testng, sdet, cheat-sheet]
 hide_table_of_contents: true
@@ -9,136 +9,230 @@ image: /img/social/testng.png
 
 # TestNG cheatsheet
 
-A one-page reference for TestNG. For listeners/reporting and interview Q&A,
-see the [complete guide](/docs/sdet-skills/testng/testng-guide).
+Learn TestNG step by step, from your first annotated test to parallel suites.
+Each section has three parts:
+
+- **In short** — the idea in one sentence.
+- **Example** — code with a comment on what each line does.
+- **Try it** — a tiny exercise to check you understood.
+
+Want the longer story behind a topic? The [complete guide](/docs/sdet-skills/testng/testng-guide)
+walks through it in more depth, including listeners, reporting, and interview Q&A.
 
 <a class="topic-crosslink" href="/docs/sdet-skills/testng/testng-guide">📖 Full guide: TestNG →</a>
 
 <LevelBadge level="intermediate" />
 
-<TenMinute minutes={5}>
+:::tip How to use this page
+The examples use Java. Go through **Part 1** in order. Move to **Part 2** once
+you can run a test with setup and teardown, and to **Part 3** when you are
+running suites in parallel or adding listeners. Type the examples yourself
+instead of copying them.
+:::
 
-1. Begin with the **Core annotations** card
-2. Then the **`testng.xml` suite config** and **Parallel execution** cards
-3. Treat the other 5 cards as lookups — scan by card title when you need one
-4. Open the [full guide](/docs/sdet-skills/testng/testng-guide) when a card isn't enough
+## Contents {#contents}
 
-</TenMinute>
+**[Part 1 — Beginner](#part-1)**:
+[What TestNG is](#what-is-testng) ·
+[Core annotations](#annotations) ·
+[`testng.xml` suite config](#testng-xml)
 
-<div class="cheat-sheet cheat-sheet--sdet">
+**[Part 2 — Core](#part-2)**:
+[Data-driven testing](#data-driven) ·
+[Groups & dependencies](#groups) ·
+[Soft vs hard assertions](#soft-assertions) ·
+[Common mistakes](#gotchas)
+
+**[Part 3 — Advanced](#part-3)**:
+[Parallel execution](#parallel) ·
+[Listeners & reporting](#listeners) ·
+[TestNG vs JUnit 5](#testng-vs-junit)
+
+## Part 1 — Beginner {#part-1}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
 
 <div class="cheat-card">
 
-#### Core annotations
+#### 1. What TestNG is {#what-is-testng}
 
-```java
-@BeforeSuite  void suiteSetup() { ... }
-@BeforeClass  void classSetup() { ... }
-@BeforeMethod void testSetup() { ... }
+**In short:** TestNG is a Java test framework that uses annotations to mark
+tests and their setup and teardown.
 
-@Test(priority = 1)
-void login() { ... }
+You mark methods with annotations such as `@Test`. You group tests into suites
+with a `testng.xml` file. TestNG also supports data providers, groups,
+dependencies, and parallel runs.
 
-@AfterMethod void teardown() { ... }
-```
+**Try it:** name the annotation that marks a test method. (Answer: `@Test`.)
 
 </div>
 
 <div class="cheat-card">
 
-#### `testng.xml` suite config
+#### 2. Core annotations {#annotations}
+
+**In short:** setup and teardown annotations run at different levels.
+
+```java
+@BeforeSuite  void suiteSetup() { ... }   // once, before the whole suite
+@BeforeClass  void classSetup() { ... }   // once per class, before its tests
+@BeforeMethod void testSetup() { ... }    // before every test method
+@Test(priority = 1)                       // a test; lower priority numbers run first
+void login() { ... }
+@AfterMethod void teardown() { ... }      // after every test method
+```
+
+**Try it:** add print statements to each method and watch the run order.
+
+</div>
+
+<div class="cheat-card">
+
+#### 3. `testng.xml` suite config {#testng-xml}
+
+**In short:** `testng.xml` lists which classes make up a suite.
 
 ```xml
-<suite name="Regression">
-  <test name="Smoke">
+<suite name="Regression">                        <!-- the whole suite -->
+  <test name="Smoke">                            <!-- a named group of classes -->
     <classes>
-      <class name="tests.LoginTest"/>
+      <class name="tests.LoginTest"/>            <!-- run this class -->
     </classes>
   </test>
 </suite>
 ```
 
 ```bash
-mvn test -DsuiteXmlFile=testng.xml
+mvn test -DsuiteXmlFile=testng.xml    # run Maven tests using this suite file
 ```
+
+**Try it:** create a `testng.xml` that runs one class and run it with Maven.
+
+</div>
+
+</div>
+
+## Part 2 — Core {#part-2}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
+
+<div class="cheat-card">
+
+#### 4. Data-driven testing {#data-driven}
+
+**In short:** a `@DataProvider` feeds many rows of data into one test.
+
+```java
+@DataProvider(name = "logins")                                    // names the data source
+public Object[][] logins() {
+  return new Object[][] { {"admin", "right"}, {"admin", "wrong"} };   // each inner array is one run
+}
+@Test(dataProvider = "logins")                                    // run this test once per row
+void login(String user, String pass) { ... }                      // arguments come from the row
+```
+
+**Try it:** add a third row and confirm the test runs three times.
 
 </div>
 
 <div class="cheat-card">
 
-#### Parallel execution
+#### 5. Groups & dependencies {#groups}
+
+**In short:** groups pick tests to run together, and dependencies set order.
+
+```java
+@Test(groups = "smoke")                  // put this test in the "smoke" group
+void quickCheck() { ... }
+@Test(dependsOnMethods = "login")        // run only after login passes
+void checkout() { ... }
+```
+
+**Try it:** make a test depend on another, then make the first one fail.
+
+</div>
+
+<div class="cheat-card">
+
+#### 6. Soft vs hard assertions {#soft-assertions}
+
+**In short:** a soft assertion keeps going after a failure and reports all of
+them at the end.
+
+```java
+SoftAssert soft = new SoftAssert();            // collects failures instead of stopping
+soft.assertEquals(actual1, expected1);         // check one value
+soft.assertEquals(actual2, expected2);         // check another value
+soft.assertAll();   // reports all failures together, not just the first
+```
+
+**Try it:** make both checks fail and see that both are reported.
+
+</div>
+
+<div class="cheat-card">
+
+#### 7. Common mistakes {#gotchas}
+
+**In short:** a few mistakes show up often.
+
+| Mistake | Why it hurts | Fix |
+|---|---|---|
+| Forgetting `soft.assertAll()` | Failures are collected but never reported | Always call it at the end |
+| Expecting JUnit-style config-based parallelism | TestNG sets parallelism in `testng.xml` | Use `parallel` and `thread-count` on the suite |
+
+</div>
+
+</div>
+
+## Part 3 — Advanced {#part-3}
+
+<div class="cheat-sheet cheat-sheet--sdet cheat-sheet--stack">
+
+<div class="cheat-card">
+
+#### 8. Parallel execution {#parallel}
+
+**In short:** set `parallel` and `thread-count` on the suite to run tests at the
+same time.
 
 ```xml
-<suite parallel="methods" thread-count="4">
+<suite parallel="methods" thread-count="4">    <!-- run test methods on 4 threads -->
 ```
 
 `parallel` can be `methods`, `classes`, `tests`, or `instances` — far more
 granular than JUnit 5's config-based parallelism.
 
-</div>
-
-<div class="cheat-card">
-
-#### Data-driven testing
-
-```java
-@DataProvider(name = "logins")
-public Object[][] logins() {
-  return new Object[][] { {"admin", "right"}, {"admin", "wrong"} };
-}
-
-@Test(dataProvider = "logins")
-void login(String user, String pass) { ... }
-```
+**Try it:** switch `parallel` from `methods` to `classes` and compare the run.
 
 </div>
 
 <div class="cheat-card">
 
-#### Groups & dependencies
+#### 9. Listeners & reporting {#listeners}
+
+**In short:** a listener runs your code on test events, such as a failure.
 
 ```java
-@Test(groups = "smoke")
-void quickCheck() { ... }
-
-@Test(dependsOnMethods = "login")
-void checkout() { ... }
-```
-
-</div>
-
-<div class="cheat-card">
-
-#### Soft vs hard assertions
-
-```java
-SoftAssert soft = new SoftAssert();
-soft.assertEquals(actual1, expected1);
-soft.assertEquals(actual2, expected2);
-soft.assertAll();   // reports all failures together, not just the first
-```
-
-</div>
-
-<div class="cheat-card">
-
-#### Listeners & reporting
-
-```java
-public class RetryListener implements ITestListener {
-  public void onTestFailure(ITestResult r) { captureScreenshot(); }
+public class RetryListener implements ITestListener {              // listens to test events
+  public void onTestFailure(ITestResult r) { captureScreenshot(); }  // on failure, take a screenshot
 }
 ```
 
 ```xml
-<listeners><listener class-name="RetryListener"/></listeners>
+<listeners><listener class-name="RetryListener"/></listeners>   <!-- register the listener in testng.xml -->
 ```
+
+**Try it:** register a listener that prints the name of each failed test.
 
 </div>
 
 <div class="cheat-card">
 
-#### TestNG vs JUnit 5
+#### 10. TestNG vs JUnit 5 {#testng-vs-junit}
+
+**In short:** TestNG has native data providers, granular parallelism, and
+dependencies.
 
 | | TestNG | JUnit 5 |
 |---|---|---|
@@ -146,7 +240,7 @@ public class RetryListener implements ITestListener {
 | Parallel | native, granular | config-based |
 | Dependencies | `dependsOnMethods` | not built-in |
 
-<span class="cheat-see">See: TestNG vs. JUnit 5</span>
+**Try it:** name the JUnit 5 equivalent of `@DataProvider`.
 
 </div>
 

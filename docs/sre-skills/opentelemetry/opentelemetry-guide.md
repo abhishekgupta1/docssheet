@@ -28,6 +28,25 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–4 are the core: what OpenTelemetry is, the concepts for each signal, the API, SDK and Collector architecture, and instrumentation. Sections 5–9 go deeper into sampling, the Collector, correlating signals, backends, and common pitfalls. Section 10 is interview practice and section 11 is a one-line summary. New to OpenTelemetry? Read the [OpenTelemetry cheat sheet](/cheatsheets/opentelemetry) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Signal** | A kind of telemetry data: traces, metrics or logs. |
+| **Trace** | The full path of one request as it moves through your services. |
+| **Span** | One timed step inside a trace, such as a single database call. |
+| **Context propagation** | Passing the trace ID along with each request so spans from different services join up. |
+| **Baggage** | Small key-value data that travels with a request across services. |
+| **SDK** | The library in your app that creates, processes and exports telemetry. |
+| **Collector** | A separate service that receives, processes and forwards telemetry to backends. |
+| **OTLP** | The OpenTelemetry protocol used to send telemetry between components. |
+| **Auto-instrumentation** | Adding telemetry to an app without changing its code. See [Instrumentation](#4-instrumentation-auto-vs-manual). |
+| **Sampling** | Keeping only some traces to control cost. See [Sampling](#5-sampling). |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain traces, metrics, and logs and how they correlate

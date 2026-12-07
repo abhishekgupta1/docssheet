@@ -28,6 +28,25 @@ Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as ten numbered sections. Sections 1-4 are the core: what AI-assisted engineering means, where it fits in SRE work, how to write prompts, and which tasks you should not automate blindly. Sections 5-8 cover productivity wins, overreliance risks, team rollout, and a checklist you can reuse. Section 9 is interview practice, and section 10 is a one-line summary. New to this topic? Start with the [AI-Assisted Engineering cheat sheet](/cheatsheets/ai-assisted-engineering-workflows), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **AI coding assistant** | A tool such as Claude Code, GitHub Copilot, or Cursor that suggests or writes code and commands for you. |
+| **Agentic tool** | An assistant that works in several steps on its own: it reads your repo, edits files, runs commands, and tries again. |
+| **Inline completion** | A suggestion that appears as you type in your editor, usually a line or a few lines of code. |
+| **Prompt** | The instructions and context you give an AI tool, such as the task, constraints, and the output format you want. See [section 3](#3-prompt-engineering-basics-for-engineering-tasks). |
+| **Guardrail** | A rule or check that limits what AI output can do, such as requiring human review before anything reaches production. See [section 4](#4-guardrails-what-not-to-automate-blindly). |
+| **Hallucination** | Output that sounds confident but is wrong or invented, such as a command flag or API that does not exist. |
+| **MCP** (Model Context Protocol) | A standard way for AI tools to connect to outside systems and tools, which lets assistants act as agents. |
+| **Runbook** | A written set of steps for handling a known operational task or incident. |
+| **Blast radius** | How much of a system is affected if a change goes wrong. |
+| **Diff** | A view of exactly which lines a change adds, removes, or edits, which you review before accepting it. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Say where AI assistants help SRE work and where they don't

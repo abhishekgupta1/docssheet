@@ -28,6 +28,25 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+The sections are numbered and build on each other. Sections 1–4 are the core: how Appium works, capabilities, the Android and iOS drivers, and locators. Sections 5–9 go deeper into devices, contexts, gestures, flakiness, and CI, and section 10 is interview practice. New to Appium? Read the [Appium cheat sheet](/cheatsheets/appium) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Appium server** | A program that receives your test commands and passes them to the phone or emulator. |
+| **WebDriver protocol** | The standard set of commands, shared with Selenium, that test code uses to drive an app. |
+| **Capabilities** | Key-value settings that tell Appium which device, OS version, and app to use for a session. |
+| **UiAutomator2** | The Appium driver that automates Android apps. |
+| **XCUITest** | The Appium driver that automates iOS apps, built on Apple's testing framework. |
+| **Locator** | The way a test finds an element on screen, such as by accessibility id or XPath. |
+| **Accessibility id** | A label set on an element for screen readers that also works as a reliable test locator. |
+| **Emulator / simulator** | A virtual Android phone (emulator) or iOS phone (simulator) running on your computer. |
+| **Device farm** | A cloud service that gives you remote access to many real devices. |
+| **Context (WebView)** | The mode a test is in, native or web. A WebView is a web page embedded inside a native app. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain how the Appium client, server, and platform driver interact

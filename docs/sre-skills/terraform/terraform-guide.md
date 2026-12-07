@@ -28,6 +28,25 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–4 are the core: infrastructure as code, the init, plan and apply workflow, HCL syntax, and state management. Sections 5–7 cover modules, workspaces versus directory-per-environment, and providers. Sections 8–11 are deeper: common pitfalls, a realistic AWS example, drift and import, and a safe-apply checklist. Section 12 is interview practice and section 13 is a one-line summary. New to Terraform? Read the [Terraform cheat sheet](/cheatsheets/terraform) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **HCL** | The configuration language Terraform files are written in. |
+| **Provider** | A plugin that lets Terraform manage one platform, such as AWS. See [Providers](#7-providers). |
+| **Resource** | One piece of infrastructure Terraform manages, like a server or a bucket. |
+| **Plan** | A preview of what Terraform would create, change or destroy. |
+| **Apply** | Carrying out the changes shown in a plan. |
+| **State** | Terraform's record of what it has created. See [State Management](#4-state-management). |
+| **Remote state** | State stored in shared storage so a team uses one copy. |
+| **State locking** | Stopping two people from changing the same state at once. |
+| **Module** | A reusable bundle of Terraform configuration. |
+| **Drift** | When real infrastructure no longer matches what the code says. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain why infrastructure is defined as code and what the plan/apply loop guarantees
