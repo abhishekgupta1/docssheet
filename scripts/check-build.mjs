@@ -86,11 +86,14 @@ for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
 
   // Redirect stubs (meta refresh) — the root `/` → /docs/intro is one.
-  const isRedirect = /http-equiv="refresh"/i.test(html);
+  const isRedirect = /http-equiv=["']?refresh/i.test(html);
 
-  const canon = [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map(
-    (m) => (m[0].match(/href="([^"]+)"/) || [])[1],
-  );
+  // Attribute values may be quoted or not: the Docusaurus Faster (Rspack)
+  // HTML minifier drops quotes where HTML allows it.
+  const canon = [...html.matchAll(/<link[^>]+rel=["']?canonical["'\s>][^>]*>/g)].map((m) => {
+    const h = m[0].match(/href=(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))/) || [];
+    return h[1] || h[2] || h[3];
+  });
   if (!isRedirect) {
     if (canon.length !== 1) err(rel, 'canonical', `expected 1 canonical link, found ${canon.length}`);
     else if (canon[0] !== SITE && !canon[0].startsWith(`${SITE}/`)) {
@@ -98,7 +101,7 @@ for (const file of pages) {
     }
   }
 
-  for (const m of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+  for (const m of html.matchAll(/<script[^>]+type=["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/g)) {
     jsonLdCount++;
     try {
       const data = JSON.parse(m[1]);
@@ -109,7 +112,7 @@ for (const file of pages) {
     }
   }
 
-  if (/^(docs|cheatsheets)\//.test(rel) && !/\/tags(\/|\.html$)/.test(rel) && !/<meta[^>]+name="description"[^>]+content="[^"]+"/.test(html)) {
+  if (/^(docs|cheatsheets)\//.test(rel) && !/\/tags(\/|\.html$)/.test(rel) && !/<meta[^>]+name=["']?description["'\s][^>]*content=(?:"[^"]+"|'[^']+'|[^\s"'>]+)/.test(html)) {
     warn(rel, 'description', 'no meta description');
   }
 }

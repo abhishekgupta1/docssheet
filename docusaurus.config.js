@@ -105,6 +105,14 @@ const config = {
   // Renders ```mermaid fences (used in the tooling-landscape guide).
   markdown: {
     mermaid: true,
+    // Docusaurus 3.10's `future.v4` turns MDX1 compat off by default; the
+    // content relies on `{#custom-id}` headings, HTML comments and `:::`
+    // admonitions, so keep it on explicitly.
+    mdx1Compat: {
+      comments: true,
+      admonitions: true,
+      headingIds: true,
+    },
   },
 
   headTags: conditionalHeadTags,
