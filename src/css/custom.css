@@ -1183,3 +1183,82 @@ a:hover {
     max-width: 100% !important;
   }
 }
+
+/* ============================================
+   Reading typography (backlog B4, Plan/editorial-quality-guidelines.md)
+   Long-form articles read at publication size: 17px / 1.7, comfortable
+   line length (≤ ~75 characters) even on wide layouts (cheat sheets have no
+   TOC column; focus mode removes both side navs). Code, tables, diagrams
+   and card grids keep the full content width.
+   ============================================ */
+.theme-doc-markdown {
+  --reading-measure: 75ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.theme-doc-markdown > p,
+.theme-doc-markdown > ul,
+.theme-doc-markdown > ol,
+.theme-doc-markdown > blockquote,
+.theme-doc-markdown > h1,
+.theme-doc-markdown > h2,
+.theme-doc-markdown > h3,
+.theme-doc-markdown > h4,
+.theme-doc-markdown .cheat-card > p,
+.theme-doc-markdown .cheat-card > ul,
+.theme-doc-markdown .cheat-card > ol,
+.theme-doc-markdown .theme-admonition {
+  max-width: var(--reading-measure);
+}
+
+/* Heading rhythm: more air above a section than below its heading */
+.theme-doc-markdown > h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.theme-doc-markdown > h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.theme-doc-markdown > p,
+.theme-doc-markdown li {
+  margin-bottom: 0.9rem;
+}
+
+.theme-doc-markdown li > p {
+  margin-bottom: 0.4rem;
+}
+
+/* Code stays at a reference size so long lines still fit */
+.theme-doc-markdown pre,
+.theme-doc-markdown table {
+  font-size: 0.9375rem;
+}
+
+/* The fixed Focus-mode button (bottom-left) covered the last sidebar
+   items; leave room so every item can scroll clear of it. */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-menu {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* Focus mode: centre a readable column instead of hugging the left edge
+   (wide tables / card grids still get up to 1100px). */
+@media (min-width: 997px) {
+  /* When a TOC exists the doc column is capped at 75% by a theme rule that
+     lives in an earlier CSS cascade layer (future.v4 useCssCascadeLayers),
+     so its !important can't be overridden from here. Centre that column
+     instead: a ~855px reading column in the middle of the page. */
+  html.focus-mode [class*='docItemCol'] {
+    margin-inline: auto;
+  }
+
+  html.focus-mode [class*='docItemContainer'] {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+}
