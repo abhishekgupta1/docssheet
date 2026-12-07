@@ -57,5 +57,17 @@
   },
   "engines": {
     "node": ">=20.0"
+  },
+  "overrides": {
+    "brace-expansion@<1.1.22": "1.1.22",
+    "websocket-driver": "^0.8.3",
+    "tinypool": "^2.2.0",
+    "serialize-javascript": "^7.1.5",
+    "sockjs": {
+      "uuid": "^11.1.1"
+    },
+    "linkinator": {
+      "glob": "^14.0.7"
+    }
   }
 }
