@@ -22,6 +22,26 @@ mindset → practice → structured learning → reference.
 
 </TenMinute>
 
+:::tip How to use this page
+This page is an index, not a lesson. The chapters run from process, to mindset and practice, to a structured 90-day path, to reference deep-dives. Read in this order: [Incident Management Setup](./incident-management-setup), [Incident Response Mindset](./incident-response-mindset), [Incident Simulation Labs](./incident-simulation-labs), then the [90-Day Linux/SRE Roadmap](./linux-sre-90-day-roadmap). The Linux debugging, process, filesystem, interview and kernel pages are reference material to look things up in. New to incident response? Start with the [Incident Response cheat sheet](/cheatsheets/incident-response-mastery).
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Incident** | An unplanned event that harms or threatens a service. |
+| **Severity** | A rating of how bad an incident is, which decides how fast and how widely to respond. |
+| **IC** (Incident Commander) | The person who coordinates the response and makes the calls. |
+| **Comms** | The person who updates stakeholders and customers during an incident. |
+| **Scribe** | The person who records what happens and when. |
+| **On-call** | Being the engineer who gets paged when something breaks. |
+| **Postmortem** | A written review after an incident that covers what happened and how to prevent it. |
+| **Runbook** | Step-by-step instructions for handling a known problem. |
+| **Mitigation** | An action that reduces user impact, even before the cause is known. |
+| **Root cause** | The underlying reason an incident happened. |
+| **USE method** | Check Utilisation, Saturation and Errors for each resource to find a bottleneck. |
+
 <div class="mental-model">
 <span class="mental-model__label">🧭 Mental model</span>
 

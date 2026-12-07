@@ -29,6 +29,27 @@ lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+The sections are numbered and build on each other. Sections 1–4 are the core: what JMeter is, test plan structure, thread groups, and the types of load testing. Sections 5–8 go deeper into correlation, distributed testing, metrics, and non-GUI mode for CI. Section 9 lists common pitfalls and section 10 is interview practice. New to JMeter? Read the [JMeter cheat sheet](/cheatsheets/jmeter) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Test plan** | The `.jmx` file that holds everything JMeter will do in a test. |
+| **Thread group** | A set of virtual users that all run the same steps. |
+| **Sampler** | An element that sends one request, such as an HTTP call, and records the response. |
+| **Listener** | An element that collects and shows results, such as tables or graphs. |
+| **Ramp-up** | The time JMeter takes to start all the virtual users, so load builds gradually. |
+| **Think time** | A deliberate pause between actions that imitates a real user reading or typing. |
+| **Correlation** | Capturing a changing value from one response, like a session token, and reusing it in later requests. |
+| **Parameterization** | Replacing fixed values with variables, often read from a data file, so each user sends different data. |
+| **Assertion** | A check that a response is correct, for example that it contains expected text. |
+| **Throughput** | The number of requests the system handles per unit of time. |
+| **Percentile (p95)** | The response time that 95 percent of requests were faster than. |
+| **Non-GUI mode** | Running JMeter from the command line without the interface, which is how it is run in CI. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Build a test plan with thread groups and samplers

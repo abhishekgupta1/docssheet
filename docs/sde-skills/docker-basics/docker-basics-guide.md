@@ -37,6 +37,21 @@ first, then practise with the [Docker learning path](/docs/learning-path/docker/
 
 </TenMinute>
 
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Image** | A read-only package containing an app and everything it needs to run; containers are started from it. |
+| **Container** | A running instance of an image, isolated from other processes on the machine. |
+| **Layer** | One step of an image build; Docker caches layers so unchanged steps are not rebuilt. |
+| **Dockerfile** | A text file of instructions that tells Docker how to build an image. |
+| **Multi-stage build** | A Dockerfile that uses several build stages and copies only the final results into a small image. |
+| **Volume** | Storage managed by Docker that keeps data after a container is removed. |
+| **Bind mount** | A folder from your own machine made visible inside a container. |
+| **Registry** | A server that stores and distributes images, such as Docker Hub. |
+| **docker-compose** | A tool that starts several containers together from one YAML file. |
+| **Namespace / cgroup** | Linux features that isolate what a container can see (namespace) and limit what it can use (cgroup). |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain images, layers, and the container lifecycle

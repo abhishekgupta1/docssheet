@@ -44,8 +44,14 @@ The main guide shows how everyday Python (functions, classes, files, errors)
 applies to your role. The advanced guide covers the bigger topics you'll meet
 on the job.
 
-**Learning Java instead?** SDETs start with [Java for SDET](/docs/role-guides/sdet/java-for-sdet)
-after the [Java learning path](/docs/learning-path/java/implementation-roadmap).
+**Learning Java instead?** Finish the [Java learning path](/docs/learning-path/java/implementation-roadmap)
+(Milestones 1–7), then read your role's two Java guides in the same order:
+
+| Role | Start with | Then |
+|---|---|---|
+| SDET | [Java for SDET](/docs/role-guides/sdet/java-for-sdet) | [Advanced Java for SDET](/docs/role-guides/sdet/advanced-java-for-sdet) |
+| SDE | [Java for SDE](/docs/role-guides/sde/java-for-sde) | [Advanced Java for SDE](/docs/role-guides/sde/advanced-java-for-sde) |
+| SRE | [Java for SRE](/docs/role-guides/sre/java-for-sre) | [Advanced Java for SRE](/docs/role-guides/sre/advanced-java-for-sre) |
 
 **Working with databases?** After the [SQL learning path](/docs/learning-path/sql/implementation-roadmap),
 SDETs read [SQL for SDET](/docs/role-guides/sdet/sql-for-sdet).

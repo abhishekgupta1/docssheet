@@ -29,6 +29,25 @@ you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–5 are the core: the layered models, IP addressing, TCP and UDP, DNS, and HTTP with TLS. Sections 6–9 are applied topics: load balancing, troubleshooting tools, firewalls and NAT, and the failures an SRE debugs most often. Section 10 is interview practice and section 11 is a one-line summary. New to networking? Read the [Networking cheat sheet](/cheatsheets/networking-fundamentals) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **OSI model** | A seven-layer way of describing how data moves from an application down to the wire. |
+| **CIDR** | Notation like `10.0.0.0/24` that says how many bits of an IP address name the network. |
+| **Subnet** | A smaller slice of a network, with its own range of addresses. |
+| **TCP** | A transport protocol that makes sure data arrives complete and in order. |
+| **UDP** | A transport protocol that sends data without checking it arrived, so it is faster but less reliable. |
+| **Three-way handshake** | The SYN, SYN-ACK, ACK exchange that opens a TCP connection. |
+| **DNS** | The system that turns a name like `example.com` into an IP address. |
+| **TLS** | The encryption layer that makes HTTP into HTTPS and proves the server's identity. |
+| **L4 / L7 load balancer** | L4 spreads connections by IP and port. L7 reads the HTTP request and routes on its contents. |
+| **NAT** | Rewriting addresses so many private machines can share one public IP. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Trace a request through OSI/TCP-IP layers, DNS, TCP, and TLS

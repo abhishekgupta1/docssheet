@@ -32,6 +32,25 @@ you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–2 are the core: the USE method and the standard toolkit in the order to run it. Sections 3–6 look at CPU, memory, disk and network in turn. Section 7 is a worked "the server is slow" example, section 8 lists common mistakes, and section 9 covers advanced usage. Section 10 is interview practice and section 11 is a one-line summary. New to performance debugging? Read the [System Performance cheat sheet](/cheatsheets/system-performance) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **USE method** | Check Utilisation, Saturation and Errors for every resource. See [The USE Method](#1-the-use-method). |
+| **RED method** | For services, check Rate, Errors and Duration of requests. |
+| **Utilisation** | How busy a resource is, for example CPU at 80%. |
+| **Saturation** | Work waiting because a resource is full, such as a queue of tasks. |
+| **Load average** | The average number of tasks running or waiting to run, shown by `uptime`. |
+| **iowait** | Time the CPU sits idle waiting for disk or network I/O. |
+| **D-state** | A process stuck waiting on I/O that cannot be interrupted. |
+| **Swap** | Disk space used as overflow when RAM is full, which is much slower. |
+| **Bottleneck** | The one resource that limits how fast the whole system runs. |
+| **Latency** | How long a single operation takes. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Apply the USE method to CPU, memory, disk, and network

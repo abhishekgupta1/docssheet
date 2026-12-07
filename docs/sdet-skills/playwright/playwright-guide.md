@@ -27,6 +27,25 @@ top-to-bottom as a course.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-8 are the core: setup, anatomy of a test, locators, auto-waiting, assertions, fixtures, and the Page Object Model. Sections 9-18 cover real-world UI problems, network mocking, authentication, API and component testing, parallelism, debugging, visual testing, CI, and framework design. Section 19 compares Playwright with other tools, section 20 is interview practice, and section 21 is a one-line summary. New to Playwright? Read the [Playwright cheat sheet](/cheatsheets/playwright) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Locator** | An object that describes how to find an element on the page and re-finds it each time you use it. |
+| **Auto-waiting** | Playwright waits for an element to be ready before acting, so you rarely need `sleep()`. |
+| **Actionability** | The checks (visible, stable, enabled) an element must pass before Playwright clicks or types. |
+| **Fixture** | A reusable piece of setup, such as a logged-in page, that Playwright hands to your test. |
+| **Page Object Model (POM)** | A pattern that puts a page's locators and actions in one class so tests stay short. See [section 8](#8-page-object-model-pom). |
+| **Browser context** | An isolated, fresh browser profile (cookies, storage) inside one browser, cheap to create per test. |
+| **Network interception** | Catching browser requests so a test can block, change, or fake the response. |
+| **Sharding** | Splitting the test suite into parts that run on different machines. |
+| **Trace** | A recording of a test run (steps, screenshots, network) that you can replay to debug. |
+| **Visual regression** | Comparing screenshots against a saved baseline to catch unintended look changes. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Write and run a Playwright test end to end

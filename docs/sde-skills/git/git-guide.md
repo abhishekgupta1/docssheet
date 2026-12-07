@@ -36,6 +36,21 @@ Come back here when you want to understand what a command really does.
 
 </TenMinute>
 
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Repository** | A project folder together with its full saved history, stored in a hidden `.git` directory. |
+| **Commit** | A saved snapshot of your project with a message and a pointer to the previous snapshot. |
+| **SHA (hash)** | The long fingerprint Git computes from an object's content and uses as its name. |
+| **Blob** | The Git object that stores the contents of one file. |
+| **Staging area (index)** | The place where you gather the changes that will go into the next commit. |
+| **Branch** | A movable label that points at a commit, so you can work on a line of history separately. |
+| **HEAD** | The pointer to where you currently are, usually the latest commit on your checked-out branch. |
+| **Rebase** | Replaying your commits on top of another commit to give a straighter history. |
+| **Reflog** | A private log of where HEAD has been, used to recover commits that seem lost. |
+| **Stash** | A shelf where you temporarily put uncommitted changes so you can switch tasks. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain Git's object model and the three trees

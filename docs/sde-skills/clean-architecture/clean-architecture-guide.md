@@ -29,6 +29,25 @@ top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+The sections are numbered and build on each other. Sections 1–4 are the core ideas: the Dependency Rule, the four layers, dependency inversion, and the Hexagonal and Onion equivalence. Sections 5–7 are worked Python and Go examples and ways to enforce the boundary. Sections 8–10 cover DDD-lite, common mistakes, and why this matters, and section 11 is interview practice. New to this? Read the [Clean Architecture cheat sheet](/cheatsheets/clean-architecture) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Dependency Rule** | Source code may only depend on code in the same or an inner layer, never on an outer one. |
+| **Entity** | An object that holds core business rules and doesn't depend on any framework or database. |
+| **Use case (interactor)** | A class that carries out one application task, such as "place an order", by coordinating entities. |
+| **Interface adapter** | Code that converts data between the format used inside (use cases) and the format used outside (web, database). |
+| **Port** | An interface, owned by the inner layer, that describes what it needs from the outside world. |
+| **Adapter** | An outer-layer class that implements a port, for example by talking to a real database. |
+| **Dependency inversion** | Making a high-level module depend on an interface it owns, so the low-level detail depends on it instead of the reverse. |
+| **Hexagonal architecture** | Another name for the ports-and-adapters idea: the core sits in the middle and everything else plugs in through ports. |
+| **Onion architecture** | A similar layered design with the domain in the centre and dependencies pointing inward. |
+| **DDD** (Domain-Driven Design) | A way of designing software around the business domain and its vocabulary. |
+
 <KeyTakeaways title="After this guide you can">
 
 - State the Dependency Rule and apply it

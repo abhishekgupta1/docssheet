@@ -37,6 +37,25 @@ is organized around those five ideas.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as eleven numbered sections and is provider-agnostic. Sections 1-5 are the core design topics: high availability, network topology, compute choice, load balancing, and autoscaling. Sections 6-8 cover infrastructure as code, disaster recovery, and cost. Section 9 is a worked 3-tier reference architecture, section 10 is interview Q&A, and section 11 is a one-line summary. New to this topic? Start with the [Cloud Infrastructure cheat sheet](/cheatsheets/cloud-infrastructure), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Availability Zone (AZ)** | A separate data center location within a cloud region, with its own power and networking. |
+| **Failure domain** | A part of the system that can fail as one unit, such as a server, a rack, or a whole zone. |
+| **Blast radius** | How much of the system is affected when something fails or a change goes wrong. |
+| **Single point of failure** | One component whose failure takes the whole system down. |
+| **RTO** (Recovery Time Objective) | How long you can accept being down before service is restored. See [section 7](#7-disaster-recovery-rto-rpo-and-dr-patterns). |
+| **RPO** (Recovery Point Objective) | How much recent data you can accept losing, measured as time, such as the last 5 minutes. |
+| **Stateless** | A service that keeps no user data on itself, so any copy can handle any request and copies are easy to add or replace. |
+| **Autoscaling** | Automatically adding or removing servers as load changes. |
+| **Subnet** | A slice of a private network, often public or private, that you place resources in. |
+| **Infrastructure as code (IaC)** | Defining servers and networks in files that tools apply, so environments are repeatable. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Design for high availability across zones

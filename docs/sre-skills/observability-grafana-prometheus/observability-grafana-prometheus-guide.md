@@ -29,6 +29,25 @@ this doc focuses on Prometheus and Grafana specifically.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–4 are the core: where metrics fit, how Prometheus works, its data model, and PromQL. Sections 5–8 cover the golden signals, SLOs and error budgets, alerting, and Grafana. Sections 9–12 go deeper into long-term storage, logs, commercial APM and common pitfalls. Section 13 is interview practice and section 14 is a one-line summary. New to Prometheus? Read the [Prometheus & Grafana cheat sheet](/cheatsheets/observability-grafana-prometheus) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Metric** | A number measured over time, such as requests per second. |
+| **Scrape** | Prometheus fetching the current metric values from a service over HTTP. |
+| **Exporter** | A helper program that exposes metrics from something that doesn't provide them itself. |
+| **PromQL** | Prometheus's query language. See [PromQL Essentials](#4-promql-essentials). |
+| **Label** | A key and value attached to a metric, like `method="GET"`, used to filter and group. |
+| **Recording rule** | A query Prometheus runs on a schedule and saves as a new metric. |
+| **SLI** (Service Level Indicator) | A measurement of how well a service is doing, such as the share of successful requests. |
+| **SLO** (Service Level Objective) | The target for an SLI, such as 99.9% of requests succeed. |
+| **Error budget** | The amount of failure the SLO allows before you miss the target. |
+| **Alertmanager** | The component that groups, deduplicates and routes alerts to people. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain how Prometheus scrapes, stores, and queries metrics

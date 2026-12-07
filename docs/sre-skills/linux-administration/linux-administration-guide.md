@@ -26,6 +26,25 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as fifteen numbered sections. Sections 1-5 are the core: the filesystem, permissions, processes, packages, and users with `sudo`. Sections 6-12 cover disks, logs, networking, shell scripting, cron, SSH, and shell configuration. Section 13 covers text-processing tools, section 14 is interview Q&A, and section 15 is a one-line summary. New to Linux? Start with the [Linux Administration cheat sheet](/cheatsheets/linux-administration), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Filesystem hierarchy** | The standard layout of directories on Linux, all under one root `/`, such as `/etc` for config and `/var` for logs. |
+| **Permissions** | Read, write, and execute rights set separately for a file's owner, its group, and everyone else. See [section 2](#2-permissions). |
+| **`chmod`** | The command that changes a file's permissions. |
+| **`umask`** | A setting that decides which permissions new files and directories do not get. |
+| **PID** (process ID) | The number Linux gives each running process, used to inspect or stop it. |
+| **Signal** | A message sent to a process, such as SIGTERM, which asks it to shut down cleanly. |
+| **Daemon** | A background process that runs without a terminal, such as a web server or `sshd`. |
+| **`systemd`** | The service manager on most Linux systems, which starts, stops, and supervises daemons. |
+| **`sudo`** | A command that runs a single command with administrator (root) rights. |
+| **Cron** | The scheduler that runs commands at set times. See [section 10](#10-cron). |
+
 <KeyTakeaways title="After this guide you can">
 
 - Navigate the filesystem hierarchy and set correct permissions

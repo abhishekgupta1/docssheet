@@ -29,6 +29,25 @@ top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-5 are the core: what Robot Framework is, suite file structure, built-in libraries, data-driven testing, and custom keywords. Sections 6-8 cover tags, reporting, and when to choose Robot Framework over a code-first framework. Section 9 is interview practice and section 10 is a one-line summary. New to Robot Framework? Read the [Robot Framework cheat sheet](/cheatsheets/robot-framework) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Keyword** | A named step, such as `Click Button`, that you call from a test; the building block of every Robot test. |
+| **Test case** | A list of keyword calls that together check one behaviour. |
+| **Suite** | A `.robot` file (or a folder of them) that groups test cases. |
+| **Resource file** | A `.resource` file that holds shared keywords and variables you import into suites. |
+| **Library** | A collection of ready-made keywords, such as `BuiltIn`, `Collections`, or `SeleniumLibrary`. |
+| **Variable** | A named value written like `${NAME}` that you can reuse across tests. |
+| **Template** | A way to run one keyword with many rows of data, which is how data-driven tests are written. |
+| **Tag** | A label on tests used to select or skip them when running. |
+| **Setup / Teardown** | Keywords that run before and after a test or suite, for preparation and cleanup. |
+| **`log.html` / `report.html`** | The detailed step log and the summary report that Robot writes after each run. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Read and write `.robot` suite files

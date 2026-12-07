@@ -37,6 +37,21 @@ Section 9's testing uses are expanded in [SQL for SDET](/docs/role-guides/sdet/s
 
 </TenMinute>
 
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Table** | A grid of data made of rows (records) and columns (fields). |
+| **Primary key** | A column whose value uniquely identifies each row in a table. |
+| **Foreign key** | A column that points to the primary key of another table, linking the two. |
+| **DDL** (Data Definition Language) | SQL that defines structure, such as `CREATE TABLE`. |
+| **DML** (Data Manipulation Language) | SQL that reads or changes data, such as `SELECT`, `INSERT`, `UPDATE`, `DELETE`. |
+| **Join** | Combining rows from two tables based on a matching column. |
+| **Aggregate function** | A function such as `COUNT` or `SUM` that turns many rows into one value. |
+| **CTE** (Common Table Expression) | A named, temporary query defined with `WITH` that you can reuse in the main query. |
+| **Index** | A lookup structure that lets the database find rows faster without scanning the whole table. |
+| **Transaction / ACID** | A group of changes that succeed or fail together, with guarantees called Atomicity, Consistency, Isolation, and Durability. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Query data with joins, aggregates, and subqueries

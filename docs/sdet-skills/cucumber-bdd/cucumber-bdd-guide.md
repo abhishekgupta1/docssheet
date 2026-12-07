@@ -29,6 +29,26 @@ as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+The sections are numbered and build on each other. Sections 1–4 are the core: what BDD is, Gherkin syntax, feature files and step definitions, and data tables with scenario outlines. Sections 5–7 cover hooks, tags, and Cucumber implementations, section 8 lists anti-patterns, and section 9 is interview practice. New to BDD? Read the [Cucumber and BDD cheat sheet](/cheatsheets/cucumber-bdd) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **BDD** (Behavior-Driven Development) | Describing what software should do in plain language that business and technical people share, then turning it into tests. |
+| **Gherkin** | The plain-text language, using words like Given, When, and Then, in which scenarios are written. |
+| **Feature file** | A text file holding one feature's description and its scenarios. |
+| **Scenario** | One concrete example of behaviour, written as a short list of steps. |
+| **Given / When / Then** | Setup (Given), action (When), and expected result (Then). |
+| **Step definition** | A piece of code that runs when a matching step in a scenario is executed. |
+| **Scenario Outline** | A scenario template that runs once for each row of an Examples table. |
+| **Background** | Steps that run before every scenario in a feature file. |
+| **Hook** | Code that runs automatically before or after each scenario, for setup and cleanup. |
+| **Tag** | A label such as `@smoke` placed on a scenario so you can select or filter it. |
+| **Three amigos** | A meeting of business, development, and testing people to agree on a feature's examples before building it. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Write scenarios in Gherkin

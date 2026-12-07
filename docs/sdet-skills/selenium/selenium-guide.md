@@ -28,6 +28,25 @@ interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-4 are the core: how Selenium works, locators, waits, and the Page Object Model. Sections 5-9 go deeper into frames and alerts, Selenium Grid, the Actions API, flakiness pitfalls, and CI integration. Section 10 is interview practice and section 11 is a one-line summary. New to Selenium? Read the [Selenium cheat sheet](/cheatsheets/selenium) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **WebDriver** | The API and protocol Selenium uses to control a real browser from your code. |
+| **Locator** | A rule (id, CSS, XPath, and so on) that tells Selenium which element on the page to use. |
+| **XPath** | A query language for picking elements by their position or attributes in the page structure. |
+| **Implicit wait** | A global setting that makes Selenium keep retrying to find an element for a set time. |
+| **Explicit wait** | A wait for one specific condition, such as an element becoming clickable. See [section 3](#3-waits--and-the-classic-flakiness-bug). |
+| **Flaky test** | A test that sometimes passes and sometimes fails without any code change. |
+| **Page Object Model (POM)** | A pattern that puts each page's locators and actions in a class so tests stay readable. |
+| **Frame (iframe)** | A web page embedded inside another page; Selenium must switch into it before using its elements. |
+| **Selenium Grid** | A setup that runs tests on many browsers and machines at the same time. |
+| **Headless** | Running a browser without a visible window, common in CI. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain how WebDriver talks to the browser

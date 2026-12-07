@@ -32,6 +32,25 @@ on, see the
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1–3 are the core: why MCP exists, how hosts, clients and servers fit together, and how an agent differs from a single LLM call. Sections 4–7 cover design patterns, dev-automation uses, safety guardrails and MCP versus plain tool calling. Section 8 is interview practice and section 9 is a one-line summary. New to MCP? Read the [MCP & AI Agents cheat sheet](/cheatsheets/mcp-ai-agents) first, then come back here, and read section 6 before giving any agent write access.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **MCP** (Model Context Protocol) | A standard way for an AI application to connect to tools and data sources. |
+| **Host** | The AI application the user runs, which contains the model and manages MCP clients. |
+| **Client** | The part inside the host that keeps one connection open to one MCP server. |
+| **Server** | A small program that exposes tools, data or prompts to the AI through MCP. |
+| **Tool** | An action the model can ask for, such as "search tickets" or "create a branch". |
+| **Transport** | How client and server exchange messages, for example over local standard input/output or over HTTP. See [Transport](#transport). |
+| **Agent** | A model that runs in a loop, choosing tools and acting on results until a goal is met. |
+| **ReAct** | A loop where the model alternates between reasoning about the next step and acting with a tool. |
+| **Human-in-the-loop** | A person must approve certain steps before the agent carries them out. |
+| **Guardrail** | A limit that keeps an agent safe, such as read-only access or an approval step. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain MCP's host, client, and server roles

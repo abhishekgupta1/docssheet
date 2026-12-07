@@ -38,6 +38,21 @@ and its practice cluster first, then practise with the
 
 </TenMinute>
 
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Pod** | The smallest unit Kubernetes runs: one or more containers that share a network address and storage. |
+| **Node** | A machine, physical or virtual, that runs your pods. |
+| **Control plane** | The part of the cluster that makes decisions, such as scheduling pods and tracking desired state. |
+| **kubelet** | The agent on each node that starts the containers for the pods assigned to it. |
+| **etcd** | The database where the cluster stores all of its configuration and state. |
+| **Namespace** | A named group inside a cluster that separates resources, such as one per team or environment. |
+| **ReplicaSet** | An object that keeps a set number of identical pods running. Deployments manage ReplicaSets for you. |
+| **Label / selector** | A label is a key-value tag on an object. A selector finds objects by their labels, which is how Services find pods. |
+| **Probe** | A health check Kubernetes runs against a container. See [section 6](#6-health-checks-probes). |
+| **Taint / toleration** | A taint keeps pods off a node unless the pod has a matching toleration. See [section 5](#5-scheduling). |
+
 <KeyTakeaways title="After this guide you can">
 
 - Describe the control-plane and node architecture

@@ -28,6 +28,25 @@ into an SRE interview. Organized as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as eleven numbered sections. Sections 1-3 are the core: what CI/CD is, pipeline concepts, and deployment strategies. Sections 4-6 are tool-specific (Jenkins, GitLab CI, GitHub Actions), so read only the one you use. Section 7 compares the three tools, and sections 8-9 cover secrets management and common pitfalls. Section 10 is interview Q&A and section 11 is a one-line summary. New to CI/CD? Start with the [CI/CD cheat sheet](/cheatsheets/ci-cd-pipelines), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Pipeline** | An automated series of steps, such as build, test, and deploy, that runs when code changes. |
+| **Stage** | One phase of a pipeline, such as build or test, which groups related jobs. |
+| **Artifact** | A file produced by a pipeline step, such as a built package or container image, that later steps use or store. |
+| **Runner / agent** | The machine or process that actually executes pipeline jobs. GitLab and GitHub call it a runner, and Jenkins calls it an agent. |
+| **Jenkinsfile** | A file in your repository that defines a Jenkins pipeline as code. |
+| **Webhook** | An HTTP call one system sends to another when an event happens, such as a push triggering a pipeline. |
+| **Canary deployment** | Releasing a change to a small share of users first, then widening it if it looks healthy. See [section 3](#3-deployment-strategies). |
+| **Blue-green deployment** | Running old and new versions side by side and switching traffic from one to the other. |
+| **Rollback** | Returning to the previous working version after a bad release. |
+| **OIDC** (OpenID Connect) | A way for a pipeline to prove its identity to a cloud provider and get short-lived credentials, so no stored keys are needed. See [section 8](#8-secrets-management). |
+
 <KeyTakeaways title="After this guide you can">
 
 - Describe the stages of a delivery pipeline

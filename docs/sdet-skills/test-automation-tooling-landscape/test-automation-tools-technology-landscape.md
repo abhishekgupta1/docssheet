@@ -30,6 +30,25 @@ image: /img/social/test-automation-tools-technology-landscape.png
 
 </TenMinute>
 
+:::tip How to use this page
+This page is a map of tools, organised by kind of testing. Start with the Executive Summary, Introduction, and Test Automation Pyramid (section 2), then jump to the sections for your area, such as web UI (3), mobile (4), API (5), unit (6), and performance (8). Sections 15-21 cover CI/CD, cloud, Kubernetes, observability, reporting, AI, and architecture. Sections 22-30 help you choose a stack and avoid common mistakes. New here? Read the [Tooling Landscape cheat sheet](/cheatsheets/test-automation-tooling-landscape) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Test automation pyramid** | A model saying you should have many fast unit tests, fewer integration tests, and fewest slow UI tests. See [section 2](#2-test-automation-pyramid). |
+| **E2E (end-to-end) test** | A test that drives the whole application the way a user would. |
+| **Contract testing** | Checking that two services agree on the shape of the messages they exchange. |
+| **Load testing** | Checking how a system behaves under many simultaneous users. |
+| **Visual regression** | Comparing screenshots with a saved baseline to catch unintended look changes. |
+| **Chaos engineering** | Deliberately breaking parts of a system to check it recovers. |
+| **CI/CD** | Automation that builds, tests, and releases code on every change. |
+| **Observability** | Being able to understand what a system is doing from its logs, metrics, and traces. |
+| **SDET** | Software Development Engineer in Test, an engineer who writes code to test software. |
+| **SRE** | Site Reliability Engineer, who keeps services reliable and available in production. |
+
 ---
 
 <div class="mental-model">

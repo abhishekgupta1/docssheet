@@ -28,6 +28,25 @@ as a lookup you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as thirteen numbered sections. Sections 1-4 are the core: why chaos engineering exists, the steady-state hypothesis, the experiment lifecycle, and the types of failure you can inject. Sections 5-7 cover tools, Game Days, and safety controls. Sections 8-9 are worked examples, and sections 10-12 cover common mistakes, advanced usage, and interview Q&A. New to this topic? Start with the [Chaos Engineering cheat sheet](/cheatsheets/chaos-engineering), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Chaos engineering** | Deliberately causing controlled failures in a system to find weaknesses before real outages do. |
+| **Steady state** | The normal, measurable behaviour of your system, such as error rate and latency, that you compare against during an experiment. |
+| **Hypothesis** | A prediction you write down before the experiment, such as "the service stays within its target if one pod is killed". See [section 2](#2-the-steady-state-hypothesis). |
+| **Blast radius** | How much of the system and how many users an experiment can affect. See [section 7](#7-blast-radius-control-and-safety-mechanisms). |
+| **Stop condition** | A limit that automatically ends an experiment when things get worse than you agreed, such as an alarm firing. |
+| **Game Day** | A planned session where a team runs failure experiments together and practises its response. See [section 6](#6-game-days). |
+| **SLO** (Service Level Objective) | A target for how reliable a service should be, such as 99.9% of requests succeeding. |
+| **LitmusChaos** | An open-source chaos framework that runs experiments inside Kubernetes. |
+| **AWS FIS** (Fault Injection Service) | The AWS service for running failure experiments against AWS resources. |
+| **ChaosEngine** | The Kubernetes resource in LitmusChaos that ties an experiment to the application it targets. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Write a steady-state hypothesis and run an experiment through its lifecycle

@@ -29,6 +29,25 @@ top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+Sections 1-4 are the core: what Rest Assured is, the `given()/when()/then()` pattern, reusable request specifications, and JSON assertions. Sections 5-12 go deeper into XML, authentication, POJO serialization, schema validation, TestNG/JUnit integration, logging, filters, and a comparison with Postman. Section 13 is interview practice and section 14 is a one-line summary. New to Rest Assured? Read the [Rest Assured cheat sheet](/cheatsheets/rest-assured) first, then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **DSL** (domain-specific language) | A readable chain of method calls, here `given().when().then()`, that reads like a sentence. |
+| **Request specification** | A reusable bundle of request settings (base URL, headers, auth) shared across tests. |
+| **Hamcrest matcher** | A readable check such as `equalTo` or `hasItems` used to compare values in assertions. |
+| **JSON Path** | A short expression such as `data.items[0].id` that picks one value out of a JSON response. |
+| **POJO** | A plain Java class with fields and getters, used to turn JSON to objects and back. |
+| **Serialization** | Turning a Java object into JSON or XML to send in a request. |
+| **Deserialization** | Turning a JSON or XML response back into a Java object. |
+| **JSON Schema** | A document that describes the allowed shape of a JSON body, used to validate responses. |
+| **Filter** | Code that sits in the request path and can inspect or change requests and responses. |
+| **Multipart** | A request format used to upload files together with other form fields. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Write API tests with the given/when/then DSL

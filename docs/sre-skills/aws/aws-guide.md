@@ -29,6 +29,25 @@ you can also read top-to-bottom.
 
 </TenMinute>
 
+:::tip How to use this page
+This guide is organised as fourteen numbered sections. Sections 1-6 are the core building blocks: shared responsibility, compute, storage, networking, IAM, and databases. Sections 7-10 cover high availability, monitoring, cost, and common architecture patterns. Section 11 lists exam and interview gotchas, section 12 is the AWS CLI, and sections 13-14 are interview Q&A and a one-line summary. New to AWS? Start with the [AWS cheat sheet](/cheatsheets/aws), then come back here.
+:::
+
+### Words you'll meet on this page {#glossary}
+
+| Term | Plain meaning |
+|---|---|
+| **Shared responsibility model** | The split of security duties: AWS secures the cloud itself, and you secure what you put in it. See [section 1](#1-the-shared-responsibility-model). |
+| **Availability Zone (AZ)** | One isolated data center location inside an AWS region. Spreading across AZs keeps you running if one fails. |
+| **VPC** (Virtual Private Cloud) | Your own private network inside AWS, where you place your servers and databases. |
+| **Security group** | A virtual firewall attached to a resource that controls which traffic is allowed in and out. |
+| **NAT gateway** | A service that lets resources in a private subnet reach the internet without being reachable from it. |
+| **IAM** (Identity and Access Management) | The AWS service that controls who can do what. See [section 5](#5-iam-identity-and-access-management). |
+| **Role** | A temporary identity that users or services assume, using short-lived credentials instead of permanent keys. |
+| **S3** | AWS object storage, where you keep files in buckets. |
+| **EBS** | Block storage volumes that attach to EC2 instances, like a virtual hard disk. |
+| **Multi-AZ** | Running a resource, such as a database, in more than one Availability Zone so it can fail over. |
+
 <KeyTakeaways title="After this guide you can">
 
 - Explain the Shared Responsibility Model
