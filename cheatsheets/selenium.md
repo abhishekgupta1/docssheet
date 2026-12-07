@@ -5,6 +5,7 @@ level: beginner
 tags: [selenium, sdet, e2e, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/selenium.png
+sync: local
 ---
 
 # Selenium cheatsheet
@@ -37,17 +38,30 @@ of copying them.
 [What Selenium is](#what-is-selenium) ·
 [Your first script](#first-script) ·
 [Finding elements (locators)](#locators) ·
-[Waiting for the page](#waits)
+[Relative locators](#relative-locators) ·
+[Interacting with elements](#interact) ·
+[Dropdowns, checkboxes & radios](#select) ·
+[Working with many elements](#find-many) ·
+[Waiting for the page](#waits) ·
+[Navigation, window & cookies](#navigation)
 
 **[Part 2 — Core](#part-2)**:
+[Fluent waits & custom conditions](#fluent-wait) ·
 [Frames, alerts & windows](#frames-windows) ·
 [Page Object Model](#pom) ·
 [Actions API](#actions) ·
+[JavaScript executor & screenshots](#javascript) ·
+[Assertions](#assertions) ·
+[Data-driven tests](#data-driven) ·
+[Shadow DOM & file upload](#shadow-files) ·
 [Common mistakes](#gotchas)
 
 **[Part 3 — Advanced](#part-3)**:
 [Selenium Grid](#grid) ·
-[Framework & CI notes](#ci)
+[Parallel runs with `ThreadLocal`](#parallel) ·
+[Framework & CI notes](#ci) ·
+[Selenium vs Playwright](#vs-playwright) ·
+[Rules of thumb](#rules)
 
 ## Part 1 — Beginner {#part-1}
 
@@ -121,7 +135,117 @@ by CSS. Compare how short each is.
 
 <div class="cheat-card">
 
-#### 4. Waiting for the page {#waits}
+#### 4. Relative locators {#relative-locators}
+
+**In short:** Selenium 4 can find an element by where it sits next to another
+one: above, below, left of, right of, or near.
+
+```java
+import static org.openqa.selenium.support.locators.RelativeLocator.with;
+
+WebElement password = driver.findElement(
+    with(By.tagName("input")).below(By.id("email")));         // the input under the email field
+
+WebElement cancel = driver.findElement(
+    with(By.tagName("button")).toLeftOf(By.id("submit")));    // the button left of Submit
+
+WebElement hint = driver.findElement(
+    with(By.className("hint")).near(By.id("phone")));         // within ~50px of the phone field
+```
+
+Use them when an element has no good id or test attribute but a stable
+neighbour does. Layout changes, such as a mobile view, can change the answer.
+
+**Try it:** on a form, find the field directly below the email field with
+`below()`.
+
+</div>
+
+<div class="cheat-card">
+
+#### 5. Interacting with elements {#interact}
+
+**In short:** once you have a `WebElement`, you can type into it, click it, and
+read its text or state.
+
+```java
+WebElement email = driver.findElement(By.id("email"));
+email.clear();                                  // empty the field first
+email.sendKeys("ada@site.com");                 // type text
+email.sendKeys(Keys.ENTER);                     // press a key
+
+String label  = driver.findElement(By.id("greeting")).getText();   // visible text
+String value  = email.getDomProperty("value");  // what is in the box right now
+String type   = email.getDomAttribute("type");  // the attribute as written in the HTML
+
+email.isDisplayed();                            // true if visible on screen
+email.isEnabled();                              // false if disabled
+```
+
+`getText()` returns only **visible** text. A hidden element gives an empty
+string, which is a common surprise.
+
+**Try it:** type into a search box, press Enter, and print the first result's
+text.
+
+</div>
+
+<div class="cheat-card">
+
+#### 6. Dropdowns, checkboxes & radios {#select}
+
+**In short:** native `<select>` menus have a helper class, `Select`;
+checkboxes and radio buttons are clicked, and checked with `isSelected()`.
+
+```java
+Select country = new Select(driver.findElement(By.id("country")));
+country.selectByVisibleText("India");          // by the text the user sees
+country.selectByValue("in");                   // by the option's value attribute
+country.selectByIndex(2);                      // by position (0 = first)
+String chosen = country.getFirstSelectedOption().getText();
+
+WebElement terms = driver.findElement(By.id("terms"));
+if (!terms.isSelected()) terms.click();        // tick it only if it isn't ticked yet
+```
+
+`Select` only works on a real `<select>` tag. Custom dropdowns built from
+`<div>`s are clicked like any other element: open the list, then click the
+option.
+
+**Try it:** pick an option from a dropdown, then assert that it is the
+selected one.
+
+</div>
+
+<div class="cheat-card">
+
+#### 7. Working with many elements {#find-many}
+
+**In short:** `findElements` (plural) returns a list. It is empty, not an
+error, when nothing matches.
+
+```java
+List<WebElement> rows = driver.findElements(By.cssSelector("#orders tbody tr"));
+int count = rows.size();                        // how many rows the table has
+
+for (WebElement row : rows) {
+    String total = row.findElement(By.cssSelector("td.total")).getText();  // search inside one row
+    System.out.println(total);
+}
+
+boolean hasError = !driver.findElements(By.cssSelector(".error")).isEmpty();  // "is it there?" without an exception
+```
+
+`findElement` (singular) throws `NoSuchElementException` when nothing is found.
+To check whether something exists, use `findElements` and test `isEmpty()`.
+
+**Try it:** count the links on a page, then print the text of the first five.
+
+</div>
+
+<div class="cheat-card">
+
+#### 8. Waiting for the page {#waits}
 
 **In short:** Selenium does not wait for elements by itself, so you must tell it
 what to wait for.
@@ -146,6 +270,34 @@ long (slow).
 
 </div>
 
+<div class="cheat-card">
+
+#### 9. Navigation, window & cookies {#navigation}
+
+**In short:** the driver also controls the browser itself: history, window
+size, and cookies.
+
+```java
+driver.navigate().to("https://example.com/cart");  // same as get()
+driver.navigate().back();                          // browser Back button
+driver.navigate().refresh();                       // reload
+String url = driver.getCurrentUrl();               // where are we now?
+
+driver.manage().window().setSize(new Dimension(1280, 800));   // a fixed size makes runs repeatable
+
+driver.manage().addCookie(new Cookie("consent", "accepted"));  // pre-set a cookie (open the site first)
+Cookie session = driver.manage().getCookieNamed("session");
+driver.manage().deleteAllCookies();                // start clean
+```
+
+You can only add a cookie for the site that is currently open, so call
+`get()` on the site before `addCookie()`.
+
+**Try it:** add a cookie that hides a site's cookie banner, refresh, and check
+the banner is gone.
+
+</div>
+
 </div>
 
 ## Part 2 — Core {#part-2}
@@ -154,7 +306,33 @@ long (slow).
 
 <div class="cheat-card">
 
-#### 5. Frames, alerts & windows {#frames-windows}
+#### 10. Fluent waits & custom conditions {#fluent-wait}
+
+**In short:** when the ready-made `ExpectedConditions` don't fit, wait for
+any condition you can write as a lambda.
+
+```java
+Wait<WebDriver> wait = new FluentWait<>(driver)
+    .withTimeout(Duration.ofSeconds(30))           // give up after 30 s
+    .pollingEvery(Duration.ofMillis(500))          // check twice a second
+    .ignoring(NoSuchElementException.class);       // "not there yet" is not an error
+
+WebElement result = wait.until(d -> d.findElement(By.id("result")));            // returns the element
+wait.until(d -> d.findElements(By.cssSelector(".row")).size() >= 5);           // at least 5 rows loaded
+```
+
+Useful ready-made conditions: `visibilityOfElementLocated`,
+`invisibilityOfElementLocated` (a spinner has gone), `textToBePresentInElementLocated`,
+`urlContains`, `numberOfElementsToBe`.
+
+**Try it:** wait until a loading spinner disappears, then read the first
+result.
+
+</div>
+
+<div class="cheat-card">
+
+#### 11. Frames, alerts & windows {#frames-windows}
 
 **In short:** Selenium only sees one context at a time. To work inside a frame,
 a dialog, or another tab, switch to it first.
@@ -179,7 +357,7 @@ it, and return to the first tab.
 
 <div class="cheat-card">
 
-#### 6. Page Object Model {#pom}
+#### 12. Page Object Model {#pom}
 
 **In short:** put one page's locators and actions in one class, so tests read
 like steps and a UI change is fixed in one place.
@@ -205,7 +383,7 @@ public class LoginPage {
 
 <div class="cheat-card">
 
-#### 7. Actions API {#actions}
+#### 13. Actions API {#actions}
 
 **In short:** use `Actions` for mouse and keyboard gestures a plain `click()`
 can't do.
@@ -224,7 +402,120 @@ Nothing happens until you call `.perform()`.
 
 <div class="cheat-card">
 
-#### 8. Common mistakes {#gotchas}
+#### 14. JavaScript executor & screenshots {#javascript}
+
+**In short:** run JavaScript in the page when WebDriver has no command for
+it, and take screenshots of the page or a single element.
+
+```java
+JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("arguments[0].scrollIntoView({block: 'center'});", element);  // scroll it into view
+String state = (String) js.executeScript("return document.readyState;");      // read a value back
+
+File page = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);      // whole visible page
+File chart = driver.findElement(By.id("chart")).getScreenshotAs(OutputType.FILE);  // one element
+```
+
+Avoid a JavaScript `click()` to "fix" an element that won't click: it skips
+the checks a real user hits (overlays, disabled buttons), so the test passes
+while the page is broken.
+
+**Try it:** scroll to the page footer with JavaScript and screenshot just
+the footer.
+
+</div>
+
+<div class="cheat-card">
+
+#### 15. Assertions {#assertions}
+
+**In short:** Selenium finds and drives elements; your test framework
+(JUnit 5, TestNG, AssertJ) checks the results.
+
+```java
+import static org.junit.jupiter.api.Assertions.*;
+
+assertEquals("Dashboard", driver.getTitle());                     // exact match
+assertTrue(driver.findElement(By.id("welcome")).isDisplayed());   // a condition
+
+assertAll("order summary",                                        // check several things, report all failures
+    () -> assertEquals("3", driver.findElement(By.id("items")).getText()),
+    () -> assertEquals("$42.00", driver.findElement(By.id("total")).getText()));
+```
+
+Wait first, then assert. Asserting on text that is still loading is the
+classic flaky test: `wait.until(textToBe(By.id("status"), "Paid"))` and only
+then compare.
+
+**Try it:** after logging in, assert the page title and the welcome text in
+one `assertAll`.
+
+</div>
+
+<div class="cheat-card">
+
+#### 16. Data-driven tests {#data-driven}
+
+**In short:** run the same test with many inputs. Each row becomes its own
+test result.
+
+```java
+// JUnit 5
+@ParameterizedTest(name = "login as {0} -> success: {1}")
+@CsvSource({
+    "standard_user,   true",
+    "locked_out_user, false",
+})
+void login(String user, boolean shouldSucceed) {
+    new LoginPage(driver).login(user, "secret_sauce");
+    assertEquals(shouldSucceed, driver.getCurrentUrl().contains("inventory"));
+}
+```
+
+```java
+// TestNG
+@DataProvider(name = "users")
+public Object[][] users() {
+    return new Object[][] { {"standard_user", true}, {"locked_out_user", false} };
+}
+
+@Test(dataProvider = "users")
+public void login(String user, boolean shouldSucceed) { /* same body */ }
+```
+
+**Try it:** add a third row with an empty user name and give the test a
+readable name.
+
+</div>
+
+<div class="cheat-card">
+
+#### 17. Shadow DOM & file upload {#shadow-files}
+
+**In short:** web components hide their insides in a *shadow root*, which you
+open with `getShadowRoot()`. File inputs take a file path through
+`sendKeys`.
+
+```java
+SearchContext shadow = driver.findElement(By.cssSelector("app-header")).getShadowRoot();
+shadow.findElement(By.cssSelector("button.menu")).click();     // CSS works inside; XPath doesn't
+
+WebElement upload = driver.findElement(By.cssSelector("input[type=file]"));
+upload.sendKeys(Path.of("files/report.pdf").toAbsolutePath().toString());   // must be an absolute path
+```
+
+On a remote Grid browser the file lives on another machine, so add
+`((RemoteWebDriver) driver).setFileDetector(new LocalFileDetector());` and
+Selenium uploads it for you.
+
+**Try it:** upload a file on a practice upload page and assert the file name
+is shown.
+
+</div>
+
+<div class="cheat-card">
+
+#### 18. Common mistakes {#gotchas}
 
 **In short:** most flaky Selenium tests come from the same few causes.
 
@@ -246,7 +537,7 @@ Nothing happens until you call `.perform()`.
 
 <div class="cheat-card">
 
-#### 9. Selenium Grid {#grid}
+#### 19. Selenium Grid {#grid}
 
 **In short:** Grid runs your tests on browsers hosted on other machines, so you
 can test more browsers and run tests in parallel.
@@ -270,7 +561,44 @@ A shared static driver leaks state between tests.
 
 <div class="cheat-card">
 
-#### 10. Framework & CI notes {#ci}
+#### 20. Parallel runs with `ThreadLocal` {#parallel}
+
+**In short:** every parallel test needs its own browser. A `ThreadLocal`
+gives each thread its own driver.
+
+```java
+public abstract class BaseTest {
+    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+
+    @BeforeMethod
+    public void start() { DRIVER.set(new ChromeDriver()); }    // one browser per test thread
+
+    protected WebDriver driver() { return DRIVER.get(); }
+
+    @AfterMethod(alwaysRun = true)
+    public void stop() {
+        DRIVER.get().quit();                                    // close this thread's browser
+        DRIVER.remove();                                        // avoid leaks in reused threads
+    }
+}
+```
+
+```xml
+<!-- testng.xml -->
+<suite name="UI" parallel="methods" thread-count="4">
+```
+
+Parallel tests must not share data either: give each test its own user or
+records.
+
+**Try it:** run four tests with `thread-count="2"` and watch two browsers open
+at a time.
+
+</div>
+
+<div class="cheat-card">
+
+#### 21. Framework & CI notes {#ci}
 
 **In short:** pair Selenium with a test framework, run headless in CI, and
 capture evidence when a test fails.
@@ -285,7 +613,48 @@ File shot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);  // scr
 - Create the driver in `@BeforeEach` (JUnit) or `@BeforeMethod` (TestNG), and call `quit()` in the matching `After` method.
 - Take a screenshot in a failure listener (`ITestListener` or `TestWatcher`). It is the most useful CI debugging aid.
 
-For architecture details and interview questions, see the [complete guide](/docs/sdet-skills/selenium/selenium-guide).
+</div>
+
+<div class="cheat-card">
+
+#### 22. Selenium vs Playwright {#vs-playwright}
+
+**In short:** both drive real browsers. Selenium is the long-standing W3C
+standard with the widest language and browser reach; Playwright adds
+built-in waiting and a full test runner.
+
+| | Selenium | Playwright |
+|---|---|---|
+| Languages | Java, Python, C#, JavaScript, Ruby | TypeScript/JS, Python, Java, .NET |
+| Waiting | You write explicit waits | Waits automatically before every action |
+| Browsers | Chrome, Firefox, Edge, Safari via their drivers | Chromium, Firefox, WebKit builds, plus Chrome and Edge |
+| Scaling out | Selenium Grid | Workers and sharding in the runner |
+| Test runner | Bring your own (JUnit, TestNG, pytest…) | Built in (fixtures, retries, traces, reports) |
+
+Choose Selenium for an existing Java suite, real Safari, or a Grid you
+already run. For a new web project, Playwright usually gets you to stable
+tests faster. See the [Playwright cheat sheet](/cheatsheets/playwright).
+
+**Try it:** list which row matters most for your team, and why.
+
+</div>
+
+<div class="cheat-card">
+
+#### 23. Rules of thumb {#rules}
+
+**In short:** a short checklist for a Selenium suite that stays green.
+
+- Explicit waits only; implicit wait at zero; no `Thread.sleep()`.
+- Locators in page objects: `id` or `data-testid` first, XPath last.
+- One driver per test, always `quit()` it, `ThreadLocal` when parallel.
+- Fixed window size and headless in CI; screenshot every failure.
+- Set up data through the API, not by clicking through screens.
+- Each test independent: it can run alone, in any order.
+
+**Try it:** check one of your tests against each rule.
+
+For WebDriver internals, Grid architecture, and interview questions, see the [complete guide](/docs/sdet-skills/selenium/selenium-guide).
 
 </div>
 
