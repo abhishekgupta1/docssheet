@@ -26,6 +26,23 @@ export const PERSON = {
 export const GOATCOUNTER_CODE = '';
 
 /**
+ * Google Analytics 4 measurement ID (`G-XXXXXXXXXX`, GA4 → Admin → Data
+ * streams → Web). Empty = off: no GA script, no events. When set, GA4 loads
+ * only after the visitor accepts in the ConsentBanner (or immediately when
+ * CONSENT_REQUIRED is false, i.e. a Google CMP governs consent instead).
+ * Loader + learning events: src/utils/analytics.js, src/clientModules/analytics.js.
+ * Before switching on, update privacy.md / cookie-policy.md — see Plan/ANALYTICS.md.
+ */
+export const GA4_ID = '';
+
+/**
+ * Google Search Console HTML-tag verification token (the `content` value of
+ * the `google-site-verification` meta tag). Optional — a DNS TXT record on a
+ * Domain property is the preferred method and needs nothing here.
+ */
+export const GSC_VERIFICATION = '';
+
+/**
  * Google AdSense.
  *
  * ADSENSE_CLIENT is the real publisher ID, so the loader script is emitted

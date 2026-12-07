@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {ADS_ENABLED, CONSENT_REQUIRED, CONSENT_KEY} from '@site/src/data/site';
+import {loadAnalytics} from '@site/src/utils/analytics';
 import styles from './styles.module.css';
 
 /**
@@ -64,6 +65,8 @@ export default function ConsentBanner() {
     } catch (e) {
       /* AdSense not on the page */
     }
+    // GA4 only ever loads after an explicit accept (no-op while GA4_ID is empty).
+    if (accepted) loadAnalytics();
     setChoice(value);
   }
 
