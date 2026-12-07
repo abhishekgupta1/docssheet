@@ -32,7 +32,7 @@ Three working areas. There is no landing page — `/` redirects to `/docs/intro`
    `cheatsheets/intro.md` is a hand-maintained tile grid — add a tile when you
    add a sheet.
 
-3. **Learn** (navbar dropdown; pages in `src/pages/`) — client-side tools over the
+3. **Explore** (navbar dropdown, formerly "Learn"; pages in `src/pages/`) — client-side tools over the
    cheat-sheet catalogue: `/library` (every guide by track/level/reading time,
    fed by `plugins/docs-index`), `/roadmap`, `/skills`, `/dashboard`
    (per-browser progress, `src/utils/progress.js`), `/start`. Data lives in
@@ -105,7 +105,7 @@ recovery: `Plan/RECOVERY.md`. Agents open PRs only; a human merges.
   from `../abhishekgupta1.github.io` into the existing structure.
 - Don't refactor core components (`src/components/*`, `src/theme/*`,
   `docusaurus.config.js`, `sidebars*.js`, page files) unless asked.
-- Keep the navbar to **Docs / Cheat Sheets / Learn**. New nav entries need a deliberate
+- Keep the navbar to **Docs / Cheat Sheets / Explore**. New nav entries need a deliberate
   ask.
 - Planning docs live in `Plan/` — `GO-LIVE.md` (hosting steps), `NEXT-SESSION.md`
   (handoff), `docssheet-launch-spec.md` / `-plan.md`, `adsense-content-shortlist.md`.
