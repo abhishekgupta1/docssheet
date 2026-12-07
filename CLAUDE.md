@@ -11,8 +11,26 @@ a curated subset of its content. Two import batches so far: the AdSense
 "shortlist" (15 flagship guides + 8 cheat sheets), then a second batch bringing
 the totals to **~42 guides + ~32 cheat sheets** across four tracks. The source
 repo still holds more (the MBA/leadership library, the ~60-page
-test-automation-tooling-landscape subtree, the blog) — import more from there if
-needed; don't hand-write new topics.
+test-automation-tooling-landscape subtree, the blog) and can still be imported
+from. Since Dec 2026 **docssheet is the source of truth for its own content**
+(it is newer than the parent for ~105 files). See *Content direction* below.
+
+## Content direction (Dec 2026)
+
+docssheet is **consumption-first**: visitors discover, read, understand and
+explore. They are never required to do exercises or quizzes. The standard is
+`Plan/editorial-quality-guidelines.md` (formats, page anatomy, CCQS rubric,
+PR checklist); the ranked work is `Plan/content-improvement-backlog.md`; the
+evidence is `Plan/content-experience-audit.md`.
+
+- **New formats built from existing content are allowed** (Quick Reads,
+  Comparisons, Visual Explainers distilled from current guides). **Brand-new
+  topics** come only through the PR-reviewed Content Creator workflow, never
+  as unrequested hand-written pages. (Decision D2.)
+- **Never change a slug or delete a page.** Retitle and restructure in place.
+- Exercises / "Try it" / learning-path pages stay as they are until the owner
+  decides how to treat them (decision D3 pending).
+- No "Trending" / "Popular" labels without real GA4 / Search Console data.
 
 ## How this project is used
 
@@ -41,12 +59,19 @@ Three working areas. There is no landing page — `/` redirects to `/docs/intro`
 
 ### Syncing from the parent
 
-Run `node scripts/sync-from-parent.mjs` (add `--dry-run` to preview). It
-overwrites every existing `docs/**` / `cheatsheets/**` file (except the two
-`intro.md` files), plus the shared components, Learn pages/data/utils and the
-`docs-index` plugin, copies the `image:` social images those pages reference,
-prunes MBA out of the Learn data and de-links references to pages not imported
-here. Anything docssheet-specific is left alone and merged by hand:
+Run `node scripts/sync-from-parent.mjs` (add `--dry-run` to preview). By
+default it is **import-only**: it copies files that don't exist here yet
+(`EXTRA_SHEETS`, the `image:` social images they reference, missing shared
+code), prunes MBA out of the Learn data and de-links references to pages not
+imported here. It never touches existing files. `--overwrite` also refreshes existing
+`docs/**` / `cheatsheets/**` files (except both `intro.md`) and the shared
+components, Learn pages/data/utils and `docs-index` plugin from the parent.
+**Don't use it without a `--dry-run` first**, because the parent is older for
+most files. Even with `--overwrite`, pages with `sync: local` in front matter
+and paths in the script's `LOCAL_CODE` list are never overwritten. **Every
+page or component improved in docssheet gets `sync: local` / a `LOCAL_CODE`
+entry in the same PR** (decision D1). Anything docssheet-specific is left alone
+and merged by hand:
 `docusaurus.config.js`, `sidebars*.js`, `src/data/site.js`, `src/theme/*`,
 `src/css/custom.css`, the legal pages, `ConsentBanner`, `AdSlot`, both
 `intro.md`. To import another sheet, add it to `EXTRA_SHEETS` in the script;
@@ -101,11 +126,15 @@ recovery: `Plan/RECOVERY.md`. Agents open PRs only; a human merges.
 
 ## Working agreement
 
-- Default to adding/organizing **content** (docs, cheat sheets) by importing
-  from `../abhishekgupta1.github.io` into the existing structure.
+- Content work follows *Content direction* above: improve existing pages to
+  the editorial guidelines first, and import from `../abhishekgupta1.github.io`
+  when a whole topic is missing.
 - Don't refactor core components (`src/components/*`, `src/theme/*`,
   `docusaurus.config.js`, `sidebars*.js`, page files) unless asked.
 - Keep the navbar to **Docs / Cheat Sheets / Learn**. New nav entries need a deliberate
   ask.
-- Planning docs live in `Plan/` — `GO-LIVE.md` (hosting steps), `NEXT-SESSION.md`
-  (handoff), `docssheet-launch-spec.md` / `-plan.md`, `adsense-content-shortlist.md`.
+- Planning docs live in `Plan/`: `GO-LIVE.md` (hosting steps), `NEXT-SESSION.md`
+  (handoff), `docssheet-launch-spec.md` / `-plan.md`, `adsense-content-shortlist.md`,
+  `ANALYTICS.md` (GA4 / Search Console), `RECOVERY.md`, and the content trio
+  `content-experience-audit.md` / `editorial-quality-guidelines.md` /
+  `content-improvement-backlog.md`.
