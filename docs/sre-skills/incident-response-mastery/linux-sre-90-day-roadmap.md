@@ -1,10 +1,11 @@
 ---
 title: "90-Day Linux/SRE Mastery Roadmap"
-description: "A 12-week phased learning plan from Linux comfort to production-grade SRE debugging skill — filesystem, processes, networking, CPU/memory, containers, and observability."
+description: "A 12-week plan from Linux comfort to production SRE debugging: filesystem, processes, networking, CPU and memory, containers and observability."
 sidebar_position: 5
 level: beginner
 tags: [sre, linux, roadmap, learning-plan, performance, containers, observability]
 image: /img/social/linux-sre-90-day-roadmap.png
+sync: local
 ---
 
 <LevelBadge level="beginner" />

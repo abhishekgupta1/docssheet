@@ -1,10 +1,11 @@
 ---
 title: "Docker Basics: The Complete Guide"
-description: "End-to-end reference for Docker — images and layers, Dockerfile essentials, the container lifecycle, networking and volumes, docker-compose, a debugging playbook, and interview-ready Q&A."
+description: "How Docker really works: images and layers, Dockerfile essentials, the container lifecycle, networking, volumes, Compose and a debugging playbook."
 sidebar_position: 1
 level: beginner
 tags: [docker, sde, containers]
 image: /img/social/docker-basics-guide.png
+sync: local
 ---
 
 # Docker Basics — The Complete Guide

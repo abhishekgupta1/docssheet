@@ -1,9 +1,10 @@
 ---
 title: "Security Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for authorised security testing — permission and scope, the OWASP Top 10, HTTP and auth, injection, broken access control, security headers, secrets and dependencies, scanners (ZAP, Semgrep, Trivy), CVSS and reporting."
+description: "Security testing cheat sheet for authorised work: scope and permission, OWASP Top 10, injection, access control, security headers, scanners and CVSS."
 level: intermediate
 tags: [security-testing, owasp, appsec, sdet, sre, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Security testing cheatsheet

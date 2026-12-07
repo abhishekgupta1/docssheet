@@ -1,10 +1,11 @@
 ---
 title: "System Performance: The Complete Guide"
-description: "End-to-end reference for diagnosing Linux system performance with the USE and RED methods — CPU, memory, disk I/O, network, the standard toolkit, and interview-ready Q&A."
+description: "How to diagnose slow Linux systems with the USE and RED methods: CPU, memory, disk I/O and network, and which standard tool answers each question."
 sidebar_position: 1
 level: intermediate
 tags: [system-performance, sre, linux, troubleshooting, use-method]
 image: /img/social/system-performance-guide.png
+sync: local
 ---
 
 # System Performance — The Complete Guide

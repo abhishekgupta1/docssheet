@@ -1,11 +1,12 @@
 ---
 title: "Kubernetes Cheat Sheet"
-description: "A beginner-to-advanced reference for Kubernetes — pods, deployments, services, config, probes, resources, rollouts, storage, jobs, troubleshooting, scheduling, autoscaling, RBAC, and network policies."
+description: "Kubernetes cheat sheet: pods, deployments, services, config, probes, resources, rollouts, storage, jobs, troubleshooting, autoscaling and RBAC."
 sidebar_position: 3
 level: intermediate
 tags: [kubernetes, sre, sde, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/kubernetes.png
+sync: local
 ---
 
 # Kubernetes cheatsheet

@@ -1,10 +1,11 @@
 ---
 title: "Git Learning Path"
-description: "Learn Git in six hands-on milestones — first commits, branches, remotes and teamwork, conflicts and undo, clean history, and investigating bugs — each with checkable results and a runnable solution."
+description: "Learn Git in six hands-on milestones: first commits, branches, remotes, conflicts and undo, clean history and bug hunting, with runnable solutions."
 sidebar_position: 1
 level: beginner
 tags: [git, learning-path, projects]
 image: /img/social/git-learning-path.png
+sync: local
 ---
 
 # Git Learning Path

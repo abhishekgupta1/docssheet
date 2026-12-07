@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing as a Service"
-description: "How to deliver performance testing — test types, workload models, SLOs and percentiles, a working k6 load test with thresholds, bottleneck analysis, and the performance report."
+description: "How to deliver performance testing: test types, workload models, SLOs and percentiles, a working k6 test with thresholds, bottleneck analysis, the report."
 sidebar_position: 8
 level: intermediate
 tags: [qa, performance-testing, load-testing, k6, jmeter, slo]
+sync: local
 ---
 
 # Performance Testing as a Service

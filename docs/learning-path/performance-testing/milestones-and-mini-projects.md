@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing Milestones & Mini-Projects"
-description: "Tasks with expected results for each of the six performance testing milestones on a local practice app — smoke, load at peak, stress and capacity, spike and recovery, soak and a memory leak, and a CI gate with a full report."
+description: "Six performance testing milestones with tasks and expected results: smoke, peak load, stress, spike recovery, a soak test that finds a leak, CI gates."
 sidebar_position: 2
 level: beginner
 tags: [performance-testing, k6, learning-path, projects]
+sync: local
 ---
 
 # Performance Testing Milestones & Mini-Projects

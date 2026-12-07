@@ -1,10 +1,11 @@
 ---
 title: "AI-Assisted Engineering Cheat Sheet"
-description: "A beginner-to-advanced reference for AI-assisted engineering workflows — prompting, verifying output, human-in-the-loop approval, guardrails, and overreliance risks."
+description: "AI-assisted engineering cheat sheet: prompting, verifying AI output, human approval, guardrails for production changes, and the risks of overreliance."
 level: beginner
 tags: [ai-assisted-engineering, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/ai-assisted-engineering-workflows.png
+sync: local
 ---
 # AI-assisted engineering cheatsheet
 

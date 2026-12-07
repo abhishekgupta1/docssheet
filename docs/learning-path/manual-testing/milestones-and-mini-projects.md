@@ -1,9 +1,10 @@
 ---
 title: "Manual Testing Milestones & Mini-Projects"
-description: "A practice project with an answer key for each of the six manual testing milestones — login test suite, problem_user bug hunt, test design from a spec, exploratory sessions, risk and regression, and a full test cycle."
+description: "Six manual testing practice projects with answer keys: a login suite, a bug hunt, test design from a spec, exploratory sessions and a full test cycle."
 sidebar_position: 2
 level: beginner
 tags: [manual-testing, learning-path, projects]
+sync: local
 ---
 
 # Manual Testing Milestones & Mini-Projects

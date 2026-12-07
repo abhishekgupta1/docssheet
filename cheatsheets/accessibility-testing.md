@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for accessibility testing — WCAG 2.2 and POUR, semantic HTML, names and labels, contrast, keyboard and focus, forms and errors, ARIA and live regions, axe automation, screen readers, zoom, motion, WCAG 2.2 criteria and audits."
+description: "Accessibility testing cheat sheet: WCAG 2.2 and POUR, semantic HTML, labels, contrast, keyboard and focus, ARIA, axe automation and screen readers."
 level: beginner
 tags: [accessibility, a11y, wcag, axe-core, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Accessibility testing cheatsheet

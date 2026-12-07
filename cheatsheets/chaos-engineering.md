@@ -1,10 +1,11 @@
 ---
 title: "Chaos Engineering Cheat Sheet"
-description: "A beginner-to-advanced reference for chaos engineering — steady state, the experiment lifecycle, failure injection types, tools, blast-radius control, and game days."
+description: "Chaos engineering cheat sheet: steady state, the experiment lifecycle, failure injection types, tools, blast-radius control and running a game day."
 level: advanced
 tags: [chaos-engineering, sre, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/chaos-engineering.png
+sync: local
 ---
 # Chaos engineering cheatsheet
 Learn chaos engineering step by step, from defining "normal" to running team

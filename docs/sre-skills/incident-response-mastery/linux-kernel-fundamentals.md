@@ -1,10 +1,11 @@
 ---
 title: "Linux Kernel Fundamentals"
-description: "Conceptual foundation of how the Linux kernel manages processes, memory, I/O, and hardware — scheduling, user/kernel space, syscalls, interrupts, context switching, and modules."
+description: "How the Linux kernel manages processes, memory and I/O: scheduling, user and kernel space, system calls, interrupts, context switching and modules."
 sidebar_position: 10
 level: advanced
 tags: [linux, sre, kernel, syscalls, interrupts, context-switching, kernel-modules]
 image: /img/social/linux-kernel-fundamentals.png
+sync: local
 ---
 
 Understand how Linux actually works before debugging it.

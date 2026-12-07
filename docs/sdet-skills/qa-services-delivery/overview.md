@@ -1,9 +1,10 @@
 ---
 title: "QA Services Delivery: Overview and Service Map"
-description: "A map of every service a full-stack QA company offers — manual, automation, API, mobile, performance, security, accessibility, AI/LLM testing, consulting and QA management — and what it takes to deliver each one."
+description: "A map of every service a full-stack QA company offers, from manual and automation to security, accessibility and AI testing, and what each one takes."
 sidebar_position: 1
 level: intermediate
 tags: [qa, sdet, qa-services, test-strategy, playbook]
+sync: local
 ---
 
 # QA Services Delivery — Overview and Service Map

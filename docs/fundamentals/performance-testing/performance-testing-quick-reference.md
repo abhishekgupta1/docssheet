@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing Quick Reference"
-description: "Copy-paste performance testing reference — test types and shapes, metric formulas, k6 CLI, options, executors, thresholds, checks, custom metrics, tags, test-data loading, bottleneck signs, SLO examples and report outline."
+description: "Copy-paste performance testing reference: test types, metric formulas, k6 CLI, executors, thresholds, checks, custom metrics and SLO examples."
 sidebar_position: 1
 level: beginner
 tags: [performance-testing, k6, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Performance Testing Quick Reference

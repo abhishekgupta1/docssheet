@@ -1,10 +1,11 @@
 ---
 title: "Filesystem & Storage Playbook"
-description: "Deep filesystem, storage, and disk-incident debugging knowledge for production SRE work — FHS, inodes, LVM, RAID, permissions, and a full storage incident debugging playbook."
+description: "Filesystem and disk incidents for SREs: the Linux directory layout, inodes, LVM, RAID, permissions, and a step-by-step storage debugging playbook."
 sidebar_position: 8
 level: intermediate
 tags: [linux, sre, filesystem, storage, inodes, lvm, raid, permissions, disk-full]
 image: /img/social/filesystem-storage-playbook.png
+sync: local
 ---
 
 From an SRE perspective, filesystem & storage knowledge is not theoretical. It directly impacts:

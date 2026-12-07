@@ -1,9 +1,10 @@
 ---
 title: "QA Management, Dedicated Teams and Hiring"
-description: "How to deliver QA management, dedicated QA teams, QA hiring and outstaffing — process governance, metrics and dashboards, defect triage, team models, onboarding, skills matrices and a hiring loop for QA engineers."
+description: "How to deliver QA management and dedicated QA teams: governance, metrics, defect triage, team models, onboarding and a hiring loop for QA engineers."
 sidebar_position: 13
 level: advanced
 tags: [qa, qa-management, team-building, hiring, metrics, leadership]
+sync: local
 ---
 
 # QA Management, Dedicated Teams and Hiring

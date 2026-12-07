@@ -1,9 +1,10 @@
 ---
 title: "API Testing Best Practices"
-description: "Habits that make API tests find real bugs and stay reliable — start from the contract, test every layer of a response, negative and auth tests, data ownership, schemas, environments and secrets, idempotency, contracts and mocks, CI, reporting, and a pre-merge checklist."
+description: "Habits that make API tests find real bugs: start from the contract, check every layer of a response, negative and auth tests, schemas, mocks and CI."
 sidebar_position: 2
 level: intermediate
 tags: [api-testing, rest, fundamentals, best-practices]
+sync: local
 ---
 
 # API Testing Best Practices

@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing Quick Reference"
-description: "Copy-paste accessibility testing reference — WCAG 2.2 AA criteria by check, contrast ratios, keyboard expectations, screen-reader commands, ARIA patterns, axe rules and tags, Playwright accessibility assertions, issue template and tools."
+description: "Copy-paste accessibility testing reference: WCAG 2.2 AA checks, contrast ratios, keyboard and screen-reader commands, ARIA patterns and axe rules."
 sidebar_position: 1
 level: beginner
 tags: [accessibility, a11y, wcag, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Accessibility Testing Quick Reference

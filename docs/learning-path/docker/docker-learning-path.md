@@ -1,10 +1,11 @@
 ---
 title: "Docker Learning Path"
-description: "Learn Docker in six hands-on milestones — running containers, containerising an app, fast builds, data and networks, Compose, and production-ready images — each with checkable results and a runnable solution."
+description: "Learn Docker in six hands-on milestones: containers, Dockerfiles, fast builds, data and networks, Compose and production images, with runnable solutions."
 sidebar_position: 1
 level: beginner
 tags: [docker, learning-path, projects]
 image: /img/social/docker-learning-path.png
+sync: local
 ---
 
 # Docker Learning Path

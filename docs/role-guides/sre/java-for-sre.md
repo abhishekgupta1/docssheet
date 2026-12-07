@@ -1,10 +1,11 @@
 ---
 title: "Java for SRE"
-description: "How Java fundamentals map to keeping systems reliable: JVM health, heap and thread dumps, GC logs, metrics, structured logs, health checks, SLOs, and safe automation."
+description: "How Java fundamentals map to reliability work: JVM health, heap and thread dumps, GC logs, metrics, structured logs, health checks and SLOs."
 sidebar_position: 3
 level: intermediate
 tags: [java, sre]
 image: /img/social/java-guide.png
+sync: local
 ---
 
 # Java for SRE

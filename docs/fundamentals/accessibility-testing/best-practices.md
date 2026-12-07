@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing Best Practices"
-description: "Habits that make accessibility testing accurate and useful — shift left into design, native HTML first, test with people and assistive technology, combine automation with manual checks, test states and journeys, write fixable issues, prioritise by user impact, and a pre-release checklist."
+description: "Habits that make accessibility testing accurate: native HTML first, real assistive technology, automation plus manual checks, and a pre-release checklist."
 sidebar_position: 2
 level: intermediate
 tags: [accessibility, a11y, wcag, fundamentals, best-practices]
+sync: local
 ---
 
 # Accessibility Testing Best Practices

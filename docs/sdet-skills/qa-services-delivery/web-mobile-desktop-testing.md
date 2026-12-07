@@ -1,9 +1,10 @@
 ---
 title: "Web, Mobile and Desktop Application Testing"
-description: "How to deliver testing by platform — web (cross-browser, responsive), mobile (iOS, Android, device matrix, real devices vs emulators, app store readiness) and desktop (installers, OS differences, automation options)."
+description: "How to deliver testing by platform: cross-browser and responsive web, iOS and Android device matrices, real devices vs emulators, and desktop installers."
 sidebar_position: 7
 level: intermediate
 tags: [qa, web-testing, mobile-testing, ios, android, desktop-testing, appium]
+sync: local
 ---
 
 # Web, Mobile and Desktop Application Testing

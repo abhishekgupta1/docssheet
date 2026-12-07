@@ -1,10 +1,11 @@
 ---
 title: "Java Milestones & Mini-Projects"
-description: "A working, tested Java mini-project for each of the seven core milestones — converter, word counter, validator, retry helper, bank accounts, log analyzer, and a concurrent health checker."
+description: "A tested Java mini-project for each of seven milestones: converter, word counter, validator, retry helper, bank accounts, log analyzer, health checker."
 sidebar_position: 2
 level: beginner
 tags: [java, learning-path, projects]
 image: /img/social/java-milestones.png
+sync: local
 ---
 
 # Java Milestones & Mini-Projects

@@ -1,10 +1,11 @@
 ---
 title: "Cloud Infrastructure: The Complete Guide"
-description: "Provider-agnostic architecture patterns — HA design, network topology, compute choice, load balancing, autoscaling, and DR — complementing the AWS-specific and Terraform-specific guides elsewhere in this site."
+description: "Provider-agnostic cloud architecture patterns: high availability, network topology, compute choices, load balancing, autoscaling and disaster recovery."
 sidebar_position: 1
 level: intermediate
 tags: [cloud-infrastructure, sre, architecture, high-availability]
 image: /img/social/cloud-infrastructure-guide.png
+sync: local
 ---
 
 # Cloud Infrastructure — The Complete Guide

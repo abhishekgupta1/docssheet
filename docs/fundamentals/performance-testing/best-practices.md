@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing Best Practices"
-description: "Habits that make performance test results trustworthy and useful — agree targets first, model real traffic, realistic data and environments, healthy load generators, measure the server, one change at a time, baselines, CI gates, safety, and a pre-report checklist."
+description: "Habits that make performance test results trustworthy: agree targets first, model real traffic, realistic data, one change at a time and CI gates."
 sidebar_position: 2
 level: intermediate
 tags: [performance-testing, k6, fundamentals, best-practices]
+sync: local
 ---
 
 # Performance Testing Best Practices

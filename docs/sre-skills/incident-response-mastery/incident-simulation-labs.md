@@ -1,10 +1,11 @@
 ---
 title: "Incident Simulation Labs"
-description: "10 timed production incident simulations plus 6 hands-on labs — CPU saturation, disk-full, OOM kills, SYN backlog exhaustion, cgroup throttling, DNS breakage, and more."
+description: "Ten timed production incident simulations and six hands-on labs: CPU saturation, disk full, OOM kills, SYN backlog, cgroup throttling and DNS failures."
 sidebar_position: 4
 level: advanced
 tags: [sre, linux, simulation, chaos-engineering, incident-response]
 image: /img/social/incident-simulation-labs.png
+sync: local
 ---
 
 <LevelBadge level="advanced" />

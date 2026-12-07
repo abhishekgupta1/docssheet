@@ -1,10 +1,11 @@
 ---
 title: "Java for SDE"
-description: "How Java fundamentals map to building software: data models, configuration, REST APIs, repositories, dependency injection, retries, concurrency, caching, and packaging."
+description: "How Java fundamentals map to building software: data models, configuration, REST APIs, repositories, dependency injection, retries and concurrency."
 sidebar_position: 3
 level: intermediate
 tags: [java, sde]
 image: /img/social/java-guide.png
+sync: local
 ---
 
 # Java for SDE

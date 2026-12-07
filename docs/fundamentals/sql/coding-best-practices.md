@@ -1,10 +1,11 @@
 ---
 title: "SQL Best Practices"
-description: "Habits that make SQL easier to read, faster, and safe to run — formatting, naming, NULLs, joins, index-friendly filters, safe changes, schema design, migrations, security, testing, and a pre-merge checklist."
+description: "Habits that make SQL easier to read, faster and safe to run: formatting, NULLs, joins, index-friendly filters, safe migrations and a pre-merge checklist."
 sidebar_position: 2
 level: intermediate
 tags: [sql, fundamentals, best-practices]
 image: /img/social/sql-best-practices.png
+sync: local
 ---
 
 # SQL Best Practices

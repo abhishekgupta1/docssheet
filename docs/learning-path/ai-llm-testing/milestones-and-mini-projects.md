@@ -1,9 +1,10 @@
 ---
 title: "AI & LLM Testing Milestones & Mini-Projects"
-description: "Tasks with expected results for each of the six AI/LLM testing milestones — the harness and golden set, attacks and injection, structured output and promptfoo, RAG, agents and judges, and a CI eval with a report — runnable offline."
+description: "Six AI and LLM testing milestones with tasks and expected results: golden sets, injection attacks, promptfoo, RAG, agents and a CI evaluation report."
 sidebar_position: 2
 level: intermediate
 tags: [ai-testing, llm, evaluation, learning-path, projects]
+sync: local
 ---
 
 # AI & LLM Testing Milestones & Mini-Projects

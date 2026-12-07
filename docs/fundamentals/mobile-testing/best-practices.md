@@ -1,9 +1,10 @@
 ---
 title: "Mobile Testing Best Practices"
-description: "Habits that make mobile testing effective — choose devices from data, test on real hardware, cover interruptions and permissions, test updates not just installs, prefer accessibility ids, handle flaky networks, automate the stable core, watch performance on low-end devices, and pre-release and store checklists."
+description: "Habits that make mobile testing effective: pick devices from data, test real hardware, interruptions and permissions, flaky networks and low-end phones."
 sidebar_position: 2
 level: intermediate
 tags: [mobile-testing, appium, fundamentals, best-practices]
+sync: local
 ---
 
 # Mobile Testing Best Practices

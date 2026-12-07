@@ -1,10 +1,11 @@
 ---
 title: "Kubernetes Learning Path"
-description: "Learn Kubernetes in six hands-on milestones on a local kind cluster — workloads, services, configuration, health and rollouts, storage and jobs, and operating a namespace — each with checkable results and a runnable solution."
+description: "Learn Kubernetes in six hands-on milestones on a local kind cluster: workloads, services, config, rollouts, storage and jobs, with runnable solutions."
 sidebar_position: 1
 level: intermediate
 tags: [kubernetes, learning-path, projects]
 image: /img/social/kubernetes-learning-path.png
+sync: local
 ---
 
 # Kubernetes Learning Path

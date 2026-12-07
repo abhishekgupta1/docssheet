@@ -1,9 +1,10 @@
 ---
 title: "AI & LLM Testing Best Practices"
-description: "Habits that make AI feature testing trustworthy — evaluate not assert, build golden and attack sets with experts, test meaning not text, pin versions and run regression, calibrate judges, enforce agent limits in code, watch cost and data handling, keep humans accountable, and a pre-release checklist."
+description: "Habits that make AI feature testing trustworthy: evaluate rather than assert, golden and attack sets, calibrated judges, version pinning and agent limits."
 sidebar_position: 2
 level: advanced
 tags: [ai-testing, llm, evaluation, fundamentals, best-practices]
+sync: local
 ---
 
 # AI & LLM Testing Best Practices

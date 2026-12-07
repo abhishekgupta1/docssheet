@@ -1,9 +1,10 @@
 ---
 title: "Mobile Testing Quick Reference"
-description: "Copy-paste mobile testing reference — device matrix template, mobile checklists, Playwright device emulation, adb and simctl commands, Appium capabilities and locators, gesture commands, network/permission controls, and store-readiness checks."
+description: "Copy-paste mobile testing reference: device matrix template, checklists, Playwright emulation, adb and simctl commands, Appium capabilities and gestures."
 sidebar_position: 1
 level: intermediate
 tags: [mobile-testing, appium, android, ios, fundamentals, cheat-sheet]
+sync: local
 ---
 
 # Mobile Testing Quick Reference

@@ -1,10 +1,11 @@
 ---
 title: "JMeter Cheat Sheet"
-description: "A beginner-to-advanced reference for JMeter — test plan structure, thread groups, load test types, correlation, key metrics, distributed testing, and CI execution."
+description: "JMeter cheat sheet: test plan structure, thread groups, load test types, correlation, the metrics that matter, distributed testing and CI runs."
 level: intermediate
 tags: [jmeter, sdet, performance-testing, cheat-sheet]
 hide_table_of_contents: true
 image: /img/social/jmeter.png
+sync: local
 ---
 
 # JMeter cheatsheet

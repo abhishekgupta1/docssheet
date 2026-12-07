@@ -1,9 +1,10 @@
 ---
 title: "Manual Testing Learning Path: Start Here"
-description: "How to learn manual testing and test design in six milestones — what to learn in each, the practice project you work on, how to check yourself against an answer key, and what comes next."
+description: "Learn manual testing and test design in six milestones: what to learn in each, a practice project, an answer key to check yourself, and what comes next."
 sidebar_position: 1
 level: beginner
 tags: [manual-testing, test-design, learning-path]
+sync: local
 ---
 
 # Manual Testing Learning Path: Start Here

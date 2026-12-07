@@ -1,9 +1,10 @@
 ---
 title: "Accessibility Testing and WCAG Audits"
-description: "How to deliver accessibility testing — WCAG 2.2 principles, the laws that use it (EAA, ADA, Section 508), automated scans with axe-core, manual keyboard and screen-reader testing, and the full audit report."
+description: "How to deliver accessibility testing: WCAG 2.2, the laws behind it (EAA, ADA, Section 508), axe scans, keyboard and screen-reader testing, the report."
 sidebar_position: 10
 level: intermediate
 tags: [qa, accessibility, a11y, wcag, axe-core, compliance]
+sync: local
 ---
 
 # Accessibility Testing and WCAG Audits

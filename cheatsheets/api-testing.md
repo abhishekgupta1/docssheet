@@ -1,9 +1,10 @@
 ---
 title: "API Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for API testing — HTTP, curl, status codes, JSON, auth, CRUD flows, negative and schema tests, Postman and Newman, tests in TypeScript and Python, contracts, mocking, GraphQL, API security and performance."
+description: "API testing cheat sheet: HTTP, curl, status codes, auth, CRUD flows, negative and schema tests, Postman and Newman, contracts, mocking and GraphQL."
 level: beginner
 tags: [api-testing, rest, http, postman, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # API testing cheatsheet

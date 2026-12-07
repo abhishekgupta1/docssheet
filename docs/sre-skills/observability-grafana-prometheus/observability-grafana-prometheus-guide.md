@@ -1,10 +1,11 @@
 ---
 title: "Observability (Grafana & Prometheus): The Complete Guide"
-description: "End-to-end reference for Observability (Grafana & Prometheus) — Prometheus architecture and PromQL, SLIs/SLOs and error budgets, alerting and dashboards, long-term storage, ELK/EFK and commercial APM tradeoffs, and interview-ready Q&A."
+description: "Observability with Prometheus and Grafana explained: PromQL, SLIs, SLOs and error budgets, alerting, dashboards, long-term storage and APM trade-offs."
 sidebar_position: 1
 level: intermediate
 tags: [observability, grafana, prometheus, sre, sli, slo, error-budget, elk, datadog]
 image: /img/social/observability-grafana-prometheus-guide.png
+sync: local
 ---
 
 # Observability (Grafana & Prometheus) — The Complete Guide

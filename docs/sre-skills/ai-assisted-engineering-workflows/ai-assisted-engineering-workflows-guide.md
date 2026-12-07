@@ -1,10 +1,11 @@
 ---
 title: "AI-Assisted Engineering Workflows: The Complete Guide"
-description: "End-to-end reference for AI-Assisted Engineering Workflows — where coding assistants fit in SRE work, prompt engineering basics, guardrails for production changes, and interview-ready Q&A."
+description: "How AI coding assistants fit into engineering and SRE work: prompting that works, verifying output, and guardrails before anything reaches production."
 sidebar_position: 1
 level: beginner
 tags: [ai, sre, developer-productivity, automation]
 image: /img/social/ai-assisted-engineering-workflows-guide.png
+sync: local
 ---
 
 # AI-Assisted Engineering Workflows — The Complete Guide

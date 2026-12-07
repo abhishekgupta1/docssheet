@@ -1,10 +1,11 @@
 ---
 title: "Incident Response Mastery: Overview & Study Path"
-description: "Navigation map for the Incident Response Mastery series — org-level incident management setup, mindset, hands-on simulations, a 90-day roadmap, and deep Linux/kernel/interview references."
+description: "A map of the Incident Response series: incident management setup, the responder mindset, hands-on simulations, a 90-day plan and Linux deep dives."
 sidebar_position: 1
 level: beginner
 tags: [sre, linux, incident-response, index]
 image: /img/social/overview.png
+sync: local
 ---
 
 A complete SRE and Linux debugging knowledge base, organized by depth:

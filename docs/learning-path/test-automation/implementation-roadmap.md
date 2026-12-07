@@ -1,9 +1,10 @@
 ---
 title: "Test Automation Learning Path: Start Here"
-description: "How to learn test automation in six milestones — build a real Playwright + TypeScript framework step by step, with what to learn in each milestone, tested solutions, self-checks and a final project."
+description: "Learn test automation in six milestones by building a real Playwright + TypeScript framework step by step, with tested solutions and a final project."
 sidebar_position: 1
 level: beginner
 tags: [test-automation, playwright, learning-path]
+sync: local
 ---
 
 # Test Automation Learning Path: Start Here

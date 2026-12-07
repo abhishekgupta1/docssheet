@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing Learning Path: Start Here"
-description: "How to learn performance testing in six milestones on a local practice app with deliberate bottlenecks — metrics, load, stress, spike, soak, CI gates and reporting — with answer keys and a final project."
+description: "Learn performance testing in six milestones on a practice app with built-in bottlenecks: load, stress, spike and soak tests, CI gates and reporting."
 sidebar_position: 1
 level: beginner
 tags: [performance-testing, k6, learning-path]
+sync: local
 ---
 
 # Performance Testing Learning Path: Start Here

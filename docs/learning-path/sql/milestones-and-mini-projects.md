@@ -1,10 +1,11 @@
 ---
 title: "SQL Milestones & Mini-Projects"
-description: "A small dataset and a set of tasks with expected results for each of the seven core SQL milestones — library catalogue, weather report, loans, a to-do schema, customer segments, a leaderboard, and a bank ledger."
+description: "A small dataset and tasks with expected results for seven SQL milestones: catalogue, weather report, loans, a schema, segments, leaderboard and ledger."
 sidebar_position: 2
 level: beginner
 tags: [sql, learning-path, projects]
 image: /img/social/sql-milestones.png
+sync: local
 ---
 
 # SQL Milestones & Mini-Projects

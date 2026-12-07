@@ -1,9 +1,10 @@
 ---
 title: "API Testing Milestones & Mini-Projects"
-description: "Tasks with expected results for each of the six API testing milestones — exploring with curl, a booking's CRUD life cycle, a Restful Booker bug hunt with a 9-bug answer key, a Postman collection run by Newman, an automated suite, and GraphQL, security and performance investigations."
+description: "Six API testing milestones with tasks and expected results: curl, a CRUD life cycle, a 9-bug hunt with answer key, Newman, automation and GraphQL."
 sidebar_position: 2
 level: beginner
 tags: [api-testing, learning-path, projects]
+sync: local
 ---
 
 # API Testing Milestones & Mini-Projects

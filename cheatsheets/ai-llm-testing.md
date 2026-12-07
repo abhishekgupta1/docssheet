@@ -1,9 +1,10 @@
 ---
 title: "AI & LLM Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for testing AI and LLM features — why they differ, golden datasets, hallucination, prompt injection and the OWASP LLM Top 10, structured output, RAG and agents, LLM-as-judge, an evaluation harness in pytest and promptfoo, regression and AI-augmented QA."
+description: "AI and LLM testing cheat sheet: golden datasets, hallucination, prompt injection, OWASP LLM Top 10, RAG and agents, LLM-as-judge and promptfoo."
 level: intermediate
 tags: [ai-testing, llm, evaluation, prompt-injection, rag, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # AI & LLM testing cheatsheet

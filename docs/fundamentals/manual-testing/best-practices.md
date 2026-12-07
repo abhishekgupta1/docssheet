@@ -1,9 +1,10 @@
 ---
 title: "Manual Testing Best Practices"
-description: "Habits that make manual testing faster, sharper and more trusted — requirements review, test design, test cases, exploratory sessions, bug reports, evidence, test data, regression, working with developers, reporting, and a sign-off checklist."
+description: "Habits that make manual testing sharper and more trusted: requirements review, test design, exploratory sessions, clear bug reports and sign-off."
 sidebar_position: 2
 level: intermediate
 tags: [manual-testing, test-design, fundamentals, best-practices]
+sync: local
 ---
 
 # Manual Testing Best Practices

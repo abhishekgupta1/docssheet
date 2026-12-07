@@ -1,9 +1,10 @@
 ---
 title: "Performance Testing Cheat Sheet"
-description: "A beginner-to-advanced reference for performance testing with k6 — test types, metrics and percentiles, virtual users and arrival rates, workload models, load, stress, spike and soak tests, bottlenecks, CI gates and reporting."
+description: "Performance testing cheat sheet with k6: test types, percentiles, virtual users, workload models, load, stress, spike and soak tests, and CI gates."
 level: beginner
 tags: [performance-testing, load-testing, k6, sre, sdet, cheat-sheet]
 hide_table_of_contents: true
+sync: local
 ---
 
 # Performance testing cheatsheet
