@@ -26,20 +26,20 @@
     "@docusaurus/plugin-pwa": "^3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@docusaurus/theme-mermaid": "3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.1",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "simple-icons": "^16.30.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.2",
     "@resvg/resvg-js": "^2.6.2",
     "linkinator": "^8.1.0"
   },
